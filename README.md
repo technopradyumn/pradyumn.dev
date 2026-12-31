@@ -1,60 +1,51 @@
-# Pradyumn.dev — Portfolio
+# Pradyumn.dev — Rust Portfolio
 
-AI Engineer & Full-Stack Mobile Developer portfolio featuring **Bloomi** (main project, live on Google Play Store), **Lume**, **Resume IQ**, **CopyClip**, **Agentic AI System**, **AiToXr Mobile App**, and **EV Station Map**.
+Single, zero-dependency, multi-threaded **Rust** portfolio server serving **Pradyumn.dev** straight from RAM with pre-compressed gzip-9, HTTP/1.1 Keep-Alive, `TCP_NODELAY`, `ETag`/`304`, and `Range`/`206` audio streaming.
 
-## Repository Structure
+## Project Structure
 
 ```text
 .
-├── Cargo.toml                 # Zero-dependency multi-threaded Rust static server
+├── Cargo.toml                 # Zero-dependency Rust release build (opt-level 3, LTO, strip)
 ├── .cargo/config.toml         # Self-contained GNU target + bundled rust-lld config
-├── src/                       # Modular Rust HTTP/1.1 server (RAM cache, gzip, Range, ETag)
-│   ├── main.rs
-│   ├── config.rs
-│   ├── cache.rs
-│   └── http.rs
+├── .cache/gz/                 # Pre-compressed gzip-9 cache (gitignored)
+├── src/                       # Modular Rust HTTP/1.1 server
+│   ├── main.rs                # CLI bootstrap, listener & worker thread pool
+│   ├── config.rs              # MIME types, Cache-Control & compression rules
+│   ├── cache.rs               # Arc<[u8]> RAM cache & clean-URL aliases
+│   └── http.rs                # HTTP/1.1 Keep-Alive, ETag/304, Range/206, gzip
 ├── scripts/
-│   ├── compress-assets.py     # Generates .cache/gz/ (gzip-9) from public/
-│   └── start.bat              # One-click Windows launcher for Rust server
-├── public/                    # Interactive WebGL/GSAP static portfolio served by Rust
-│   ├── index.html
-│   ├── css/
-│   ├── js/site-data.js        # Single source of truth for static site content
-│   ├── projects/              # Bloomi (9-screen gallery) + all 6 case studies
-│   └── assets/                # Only active Pradyumn & project assets (unused assets removed)
-└── web/                       # Modular Vite + React 18 + CSS Modules portfolio app
+│   ├── compress-assets.py     # Generates .cache/gz/ from public/
+│   └── start.bat              # One-click build & launch script (Windows)
+└── public/                    # Portfolio site (only active assets)
     ├── index.html
-    ├── vite.config.js         # @/ aliases, CSS Modules, vendor chunking
-    ├── package.json
-    ├── public/assets/         # Minimal active media only
-    └── src/
-        ├── main.jsx
-        ├── App.jsx            # React Router + lazy/Suspense code-splitting
-        ├── styles/            # tokens.css & globals.css
-        ├── data/              # profile.js, projects.js, services.js, skills.js
-        ├── hooks/             # useDocumentTitle, useInView, usePointerTilt
-        ├── components/        # layout/ (Navbar, Footer) & ui/ (Button, SectionHeader)
-        ├── sections/          # Hero, ProjectReel, About (3D voxel), WhyMe, Services, Toolkit
-        └── pages/             # HomePage, ProjectsPage, ProjectDetailPage, NotFoundPage
+    ├── 404.html
+    ├── favicon.ico / robots.txt / sitemap.xml
+    ├── css/                   # All 17 stylesheets
+    ├── js/                    # All scripts + centralized site-data.js
+    ├── projects/              # /projects + all 7 case studies (Bloomi #1 with 9-screen gallery)
+    └── assets/                # 3D voxel portrait, Bloomi, Resume IQ, project WebPs, audio, vendor JS
 ```
 
 ## Quick Start
 
-### 1. Vite + React + CSS Modules (`web/`)
 ```powershell
-cd web
-npm install
-npm run dev       # http://localhost:5173
-npm run build     # production build in web/dist/
+# One-click start
+.\scripts\start.bat
 ```
 
-### 2. High-Performance Rust Server (`public/`)
+Or manually:
+
 ```powershell
-.\scripts\start.bat   # http://localhost:8000 (RAM cache + gzip-9 + Keep-Alive + Range)
+python scripts/compress-assets.py
+cargo +stable-x86_64-pc-windows-gnu build --release
+.\target\x86_64-pc-windows-gnu\release\kevjsx-portfolio.exe public 8000
 ```
 
-## Featured Project Order
-1. **★ Bloomi** — Live on [Google Play Store](https://play.google.com/store/apps/details?id=com.bloomi.app.bloomi)
+Open **http://localhost:8000**.
+
+## Projects Order (Single Source: `public/js/site-data.js`)
+1. **★ Bloomi** — Main Project · Live on [Google Play Store](https://play.google.com/store/apps/details?id=com.bloomi.app.bloomi)
 2. **Lume** — Node.js video streaming backend
 3. **Resume IQ** — AI resume analyzer & ATS scorer
 4. **CopyClip** — 7-feature offline-first Play Store app
