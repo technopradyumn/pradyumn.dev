@@ -1,0 +1,98 @@
+/* ---------- Loader (loader.js), after Airtree's: the screen starts green, and as the page loads the green
+   shrinks into a wobbly liquid dot between "Binit" and "Design"; the dot becomes a star, the visitor
+   picks sound on / off, and the star bursts into the hero's stars as the page shows ---------- */
+.loader {
+  --l-green: #3ed39a;                           /* = --green, the site's main green */
+  --l-paper: #f2f2ee;                           /* = --page */
+  --l-ink: #111312;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  color: var(--l-ink);
+  /* failsafe: if the scripts never get going, the page still shows */
+  animation: loader-failsafe 0s 10s forwards;
+}
+@keyframes loader-failsafe { to { visibility: hidden; opacity: 0; pointer-events: none; } }
+.loader__bg { position: absolute; inset: 0; background: var(--l-paper); }
+.loader__blob { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.loader__blob path { fill: var(--l-green); }
+
+/* the two words either side of the dot (the gap follows the dot's size: --gap, set by loader.js) */
+.loader__words {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  gap: var(--gap, 40px);
+  font: 400 clamp(18px, 1.5vw, 24px)/1 var(--serif);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+.loader__star {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  fill: var(--l-ink);
+  transform: scale(0);
+}
+.loader__count {
+  position: absolute;
+  right: clamp(16px, 3vw, 40px);
+  bottom: clamp(16px, 3vw, 36px);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: .14em;
+  opacity: .5;
+}
+
+/* sound on / off, quietly under the words */
+.loader__enter {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 46px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  transform: translateX(-50%);
+  animation: loader-ask .6s cubic-bezier(.2, .8, .2, 1) both;
+}
+.loader__enter[hidden] { display: none; }
+@keyframes loader-ask { from { opacity: 0; transform: translate(-50%, 10px); } }
+.loader__go {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid rgba(17, 19, 18, .22);
+  border-radius: 999px;
+  background: none;
+  color: var(--l-ink);
+  font: 500 13px/1 var(--sans);
+  cursor: pointer;
+  transition: background .25s, color .25s, border-color .25s, transform .25s;
+}
+.loader__go:hover { border-color: var(--l-ink); transform: translateY(-2px); }
+.loader__go--sound { background: var(--l-ink); border-color: var(--l-ink); color: var(--l-paper); }
+.loader__go--sound:hover { background: var(--l-green); border-color: var(--l-green); color: var(--l-ink); }
+.loader__go:focus-visible { outline: 2px solid var(--l-green); outline-offset: 3px; }
+
+/* the stars flying out to the hero */
+.loader__fly { position: absolute; left: 0; top: 0; width: 22px; height: 22px; fill: var(--l-ink); pointer-events: none; will-change: transform; }
+
+/* the hero's stars wait for the burst (each shows as its flying star lands) */
+html.is-starring .sparkle:not(.is-lit) { visibility: hidden; }
+
+body.is-loading { overflow: hidden; animation: loader-unlock 0s 10s forwards; }
+@keyframes loader-unlock { to { overflow: auto; } }
+.loader.is-done { display: none; }
+
+/* no animation wanted: no loader */
+@media (prefers-reduced-motion: reduce) {
+  .loader { display: none; }
+  body.is-loading { overflow: auto; }
+}

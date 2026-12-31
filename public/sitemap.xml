@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>http://localhost:8000/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>http://localhost:8000/projects</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>http://localhost:8000/projects/bloomi</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>http://localhost:8000/projects/lume-video-backend</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>http://localhost:8000/projects/resume-iq</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>http://localhost:8000/projects/copyclip</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>http://localhost:8000/projects/agentic-ai-platform</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>http://localhost:8000/projects/aitoxr-mobile-app</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>http://localhost:8000/projects/ev-station-map</loc><lastmod>2026-12-31</lastmod></url>
+</urlset>

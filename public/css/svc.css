@@ -1,0 +1,449 @@
+/* ---------- Services: a giant header, then a pinned index where each service takes the stage
+   (services.js), then about / process / questions / call to action as plain readable text ---------- */
+.svc {
+  --svc-dim: #c9cac4;                           /* names that aren't on stage */
+  position: relative;
+  z-index: 3;
+  padding: 130px 4.5vw 120px;
+  color: var(--ink);
+}
+
+/* ---------- header: "Services (04)" across the page ---------- */
+.svc__display {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4vw;
+  padding-bottom: clamp(14px, 2vw, 26px);
+  font: 500 clamp(64px, 12.2vw, 220px)/.86 var(--sans);
+  letter-spacing: -0.06em;
+}
+/* the rule under the title (drawn across on scroll by services.js: --svc-line 0 → 1) */
+.svc__display::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: rgba(17, 19, 18, .16);
+  transform: scaleX(var(--svc-line, 1));
+  transform-origin: 0 50%;
+}
+.svc__display > span:last-child { font-weight: 400; letter-spacing: -0.05em; }
+/* "Services" split into letters, each rising out of its own mask */
+.svc__word { display: inline-flex; }
+.svc__mask { display: inline-block; overflow: hidden; padding: .08em .02em; margin: -.08em -.02em; }
+.svc__ch { display: inline-block; transform-origin: 0 100%; }
+.svc__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-top: 14px;
+  font: 500 11px/1.4 var(--sans);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--muted, #5d6360);
+}
+.svc__top span { color: #157a52; margin-right: 10px; }
+html.theme-red .svc__top span { color: #c42a19; }
+
+/* ---------- the stage: tall enough to give each service about a screen of scroll; its pin stays put ---------- */
+.svc__stage { position: relative; height: calc(100vh + 200vh); margin-top: 4vh; }   /* half a screen of scroll per service */
+.svc__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  column-gap: 5vw;
+  align-items: center;
+  padding: 96px 0 48px;
+  overflow: hidden;
+  /* the paper the ring of words blends against (a sticky box is its own layer: without a backdrop of its
+     own, "difference" would have nothing to invert). It matches the section behind it. */
+  background: var(--page);
+}
+
+/* the active service's number, huge and faint behind everything (rolls as the service changes) */
+.svc__bignum {
+  position: absolute;
+  left: -0.04em;
+  bottom: -0.12em;
+  display: flex;
+  font: 600 min(46vh, 30vw)/.8 var(--sans);
+  letter-spacing: -0.07em;
+  color: rgba(17, 19, 18, .045);
+  pointer-events: none;
+  user-select: none;
+}
+.svc__roll { display: block; height: .8em; overflow: hidden; }
+.svc__roll span { display: block; height: .8em; transition: transform .9s cubic-bezier(.7, 0, .2, 1); transform: translateY(calc(var(--k, 0) * -100%)); }
+
+/* ---------- the index ---------- */
+.svc__index { position: relative; padding-left: 26px; }
+.svc__progress { position: absolute; left: 0; top: .4em; bottom: 3.4em; width: 1px; background: rgba(17, 19, 18, .12); }
+.svc__progress i { position: absolute; inset: 0; background: var(--ink); transform: scaleY(var(--p, 0)); transform-origin: 50% 0; }
+.svc__names { list-style: none; }
+.svc__names h3 { font: inherit; }
+.svc__names button {
+  display: grid;
+  grid-template-columns: 2.1em minmax(0, 1fr);
+  align-items: baseline;
+  width: 100%;
+  padding: .1em 0;
+  border: 0;
+  background: none;
+  color: #878983;                              /* off-stage names: still dim, but readable (3.1:1, large text) */
+  font: 500 clamp(28px, 3.15vw, 56px)/1.1 var(--sans);
+  letter-spacing: -0.035em;
+  text-align: left;
+  cursor: pointer;
+  transition: color .45s ease;
+}
+.svc__names li:not(.is-on) .svc__n { color: #666964; }
+.svc__names .svc__n { font: 500 .36em/1 var(--mono); letter-spacing: .04em; align-self: start; padding-top: .5em; }
+.svc__names .svc__name { white-space: nowrap; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.svc__names li.is-on button { color: var(--ink); }
+.svc__names li.is-on .svc__name { transform: translateX(.14em); }
+.svc__names button:hover { color: rgba(17, 19, 18, .78); }
+.svc__names li.is-on button:hover { color: var(--ink); }
+.svc__names button:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.svc__hint { margin-top: 22px; font: 500 10px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- the panel: picture (+ the ring of words orbiting it), then the service's details ---------- */
+.svc__panel { position: relative; width: 100%; max-width: 560px; justify-self: end; }
+.svc__visual { position: relative; }
+.svc__frame {
+  position: relative;
+  aspect-ratio: 2 / 1;                         /* = the project screenshots: shown whole, never cropped */
+  margin-left: auto;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e6e6e1;
+}
+.svc__frame img, .svc__fx { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.svc__fx { opacity: 0; }
+.svc.has-fx .svc__fx { opacity: 1; }
+.svc.has-fx .svc__img { visibility: hidden; }
+
+/* words on a tilted ring around the picture's top-left corner, turning as you scroll; drawn in
+   "difference", so they read dark over the paper and light over a dark picture */
+.svc__ring {
+  position: absolute;
+  z-index: 2;
+  left: 4%;
+  top: 6%;
+  width: 0;
+  height: 0;
+  perspective: 900px;
+  pointer-events: none;
+  transform: rotateZ(-14deg);
+  mix-blend-mode: difference;
+}
+.svc__spin { position: absolute; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(var(--a, 0deg)); }
+.svc__spin b {
+  position: absolute;
+  left: -.3em;
+  top: -.6em;
+  width: .6em;
+  text-align: center;
+  font: 600 clamp(17px, 1.9vw, 30px)/1.2 var(--mono);
+  text-transform: lowercase;
+  color: #fff;
+  transform: rotateY(var(--r)) translateZ(var(--R));
+}
+.svc__orbit {
+  position: absolute;
+  left: calc(var(--R) * -1);
+  top: calc(var(--R) * -1);
+  width: calc(var(--R) * 2);
+  height: calc(var(--R) * 2);
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  transform: translateY(.9em) rotateX(90deg);
+  opacity: .85;
+}
+
+.svc__details { position: relative; display: grid; margin-top: 20px; }
+.svc__detail {
+  grid-area: 1 / 1;                             /* all four share one spot; the one on stage shows */
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity .35s ease, transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+.svc__detail.is-on { opacity: 1; transform: none; pointer-events: auto; transition-delay: .18s; }
+.svc__desc { max-width: 38em; font-size: 15px; line-height: 1.55; color: #2f3431; }
+.svc__tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.svc__tags li {
+  padding: 6px 10px;
+  border: 1px solid rgba(17, 19, 18, .16);
+  border-radius: 999px;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #3b413e;
+}
+.svc__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #f3f1ea;
+  font: 500 14px/1 var(--sans);
+  letter-spacing: -0.01em;
+  transition: background .25s, color .25s, transform .25s;
+}
+.svc__go:hover { background: var(--accent); color: #0d1411; transform: translateY(-2px); }
+.svc__go:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* ---------- about / process / questions / call to action ---------- */
+.svc__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 6vw;
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(17, 19, 18, .16);
+  align-items: start;
+}
+.svc__title {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: clamp(36px, 5vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.svc__about { display: grid; gap: 18px; font-size: 16px; line-height: 1.65; color: #3b413e; }
+.svc__lead { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: var(--ink); }
+
+.svc__steps {
+  list-style: none;
+  counter-reset: s;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 72px;
+  border-top: 1px solid rgba(17, 19, 18, .16);
+}
+.svc__steps li {
+  counter-increment: s;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 22px 22px 26px 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4a504d;
+}
+.svc__steps li + li { padding-left: 22px; border-left: 1px solid rgba(17, 19, 18, .1); }
+.svc__steps li::before { content: "0" counter(s); font: 500 clamp(40px, 4.4vw, 72px)/.9 var(--sans); letter-spacing: -0.05em; color: var(--svc-dim); margin-bottom: 18px; }
+.svc__steps b { font: 500 20px/1.2 var(--sans); color: var(--ink); letter-spacing: -0.02em; }
+
+/* questions: a pinned heading on the left, numbered rows on the right */
+/* testimonials (index.html: hidden until filled with real quotes) */
+.svc__quotes[hidden] { display: none !important; }
+.svc__quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 3vw; margin-top: 110px; }
+.svc__quotes-title { grid-column: 1 / -1; font: 400 clamp(40px, 5vw, 76px)/.95 var(--serif); letter-spacing: -0.02em; }
+.svc__quotes-title em { font-style: italic; }
+.svc__quote { display: grid; gap: 18px; align-content: start; padding-top: 18px; border-top: 1px solid currentColor; }
+.svc__quote blockquote p { font: 400 clamp(20px, 1.7vw, 26px)/1.3 var(--serif); }
+.svc__quote figcaption { display: grid; gap: 4px; font: 500 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.svc__quote figcaption span { opacity: .65; }
+@media (max-width: 760px) { .svc__quotes { grid-template-columns: 1fr; margin-top: 88px; } }
+.svc__faq {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.45fr);
+  gap: 6vw;
+  align-items: start;
+  margin-top: 110px;
+}
+.svc__faq-side { position: sticky; top: 110px; }
+.svc__faq-eyebrow { display: flex; align-items: center; gap: 10px; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted, #5d6360); }
+.svc__faq-eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.svc__faq-title { margin-top: 22px; font: 400 clamp(44px, 5.2vw, 84px)/.92 var(--serif); letter-spacing: -0.02em; }
+.svc__faq-title em { display: block; color: var(--accent); }
+.svc__faq-note { max-width: 30ch; margin-top: 22px; font-size: 15px; line-height: 1.6; color: #4a504d; }
+.svc__faq-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.svc__faq-ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 13px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font: 500 14px/1 var(--sans);
+  transition: background .25s, color .25s, transform .25s;
+}
+.svc__faq-ask:hover { background: var(--ink); color: var(--page, #f3f1ea); transform: translateY(-2px); }
+.svc__faq-ask:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+.svc__faq-list { border-top: 1px solid rgba(17, 19, 18, .16); }
+.svc__q { position: relative; border-bottom: 1px solid rgba(17, 19, 18, .14); }
+/* a soft wash slides in under the row on hover; the open row gets an accent bar on its left edge */
+.svc__q::before {
+  content: "";
+  position: absolute;
+  inset: 0 -14px;
+  border-radius: 10px;
+  background: rgba(17, 19, 18, .035);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+  pointer-events: none;
+}
+.svc__q:hover::before { transform: none; }
+.svc__q::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1);
+}
+.svc__q[open]:not(.is-closing)::after { transform: none; }
+.svc__q summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.4em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.svc__q summary::-webkit-details-marker { display: none; }
+.svc__q summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 6px; }
+.svc__q-n { font: 500 11px/1 var(--mono); letter-spacing: .08em; color: var(--muted, #5d6360); transition: color .3s; }
+.svc__q-t {
+  font: 500 clamp(18px, 1.55vw, 24px)/1.3 var(--sans);
+  letter-spacing: -0.02em;
+  color: #2f3431;
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), color .3s;
+}
+.svc__q:hover .svc__q-t { transform: translateX(6px); color: var(--ink); }
+.svc__q[open]:not(.is-closing) .svc__q-t { color: var(--ink); }
+.svc__q:hover .svc__q-n, .svc__q[open]:not(.is-closing) .svc__q-n { color: var(--accent); }
+/* + in a ring; open, the ring fills and the + becomes a − */
+.svc__q-icon {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(17, 19, 18, .2);
+  border-radius: 50%;
+  transition: background .35s, border-color .35s, transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+.svc__q-icon::before, .svc__q-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 1.5px;
+  margin: -.75px 0 0 -6px;
+  background: var(--ink);
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), background .35s;
+}
+.svc__q-icon::after { transform: rotate(90deg); }
+.svc__q:hover .svc__q-icon { border-color: var(--ink); transform: rotate(90deg); }
+.svc__q[open]:not(.is-closing) .svc__q-icon { background: var(--ink); border-color: var(--ink); transform: rotate(180deg); }
+.svc__q[open]:not(.is-closing) .svc__q-icon::before,
+.svc__q[open]:not(.is-closing) .svc__q-icon::after { background: var(--page, #f3f1ea); }
+.svc__q[open]:not(.is-closing) .svc__q-icon::after { transform: rotate(0deg); }
+.svc__q-a { overflow: hidden; }
+.svc__q-a p {
+  max-width: 58ch;
+  padding: 0 56px 28px calc(3.4em + 14px);
+  font-size: 16px;
+  line-height: 1.65;
+  color: #4a504d;
+}
+
+.svc__cta { margin-top: 56px; }
+.svc__cta a {
+  display: inline-block;
+  padding: 16px 26px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #f3f1ea;
+  font: 600 13px/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: background .25s, color .25s, transform .25s;
+}
+.svc__cta a:hover { background: var(--accent); color: #0d1411; transform: translateY(-2px); }
+
+/* ---------- smaller screens: the index above, the panel below, all inside the pinned screen ---------- */
+@media (max-width: 1000px) {
+  .svc__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc__steps li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .svc__intro { grid-template-columns: 1fr; gap: 28px; }
+  .svc__faq { grid-template-columns: 1fr; gap: 36px; margin-top: 88px; }
+  .svc__faq-side { position: static; }
+  .svc__faq-note { max-width: 46ch; }
+}
+@media (max-width: 900px) {
+  .svc__pin {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    row-gap: 3vh;
+    padding: 84px 0 24px;
+  }
+  .svc__names button { font-size: clamp(21px, 6vw, 40px); grid-template-columns: 2.2em minmax(0, 1fr); }
+  .svc__hint { display: none; }
+  .svc__panel { justify-self: stretch; max-width: none; align-self: start; }
+  .svc__frame { width: 100%; }
+  .svc__ring { left: auto; right: 24%; top: 30%; }
+  .svc__spin b { font-size: 13px; }            /* (a smaller ring, kept clear of the names above) */
+  .svc__details { margin-top: 14px; }
+  .svc__desc { font-size: 14px; }
+  .svc__bignum { font-size: 42vw; }
+}
+@media (max-width: 640px) {
+  .svc { padding: 100px 18px 90px; }
+  /* (64 px, the title's minimum above, is wider than a small phone: this one line was widening the whole page) */
+  .svc__display { font-size: 16.4vw; }
+  .svc__top { flex-direction: column; gap: 6px; }
+  .svc__steps { grid-template-columns: 1fr; }
+  .svc__steps li, .svc__steps li + li { padding: 20px 0; border-left: 0; }
+  .svc__q summary { grid-template-columns: 2.4em minmax(0, 1fr) auto; gap: 10px; padding: 20px 0; }
+  .svc__q-t { font-size: 17px; }
+  .svc__q-icon { width: 34px; height: 34px; }
+  .svc__q-a p { padding: 0 0 22px calc(2.4em + 10px); font-size: 15px; }
+  .svc__q::before { inset: 0 -8px; }
+  .svc__q::after { left: -8px; top: 18px; bottom: 18px; }
+}
+/* the narrowest phones: the longest names ("Motion & 3D on the web") still fit on one line */
+@media (max-width: 374px) {
+  .svc__names button { font-size: 5.3vw; }
+}
+@media (max-width: 900px) and (max-height: 720px) {
+  .svc__tags { display: none; }
+}
+/* phones: the tags are reading text, not decoration, so they get 11px */
+@media (max-width: 640px) {
+  .svc__tags li { font-size: 11px; letter-spacing: .06em; }
+}
+@media (pointer: coarse) { .svc__cta a { padding: 18px 26px; } }
+/* touch: no hover states (they'd stick after a tap) */
+@media (hover: none) {
+  .svc__q:hover::before { transform: scaleX(0); }
+  .svc__q:hover .svc__q-t { transform: none; }
+  .svc__q:hover .svc__q-icon { transform: none; border-color: rgba(17, 19, 18, .2); }
+  .svc__q[open]:not(.is-closing) .svc__q-icon { transform: rotate(180deg); border-color: var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc__roll span, .svc__detail, .svc__names button, .svc__names .svc__name, .svc__go, .svc__cta a,
+  .svc__q::before, .svc__q::after, .svc__q-t, .svc__q-icon, .svc__q-icon::before, .svc__q-icon::after, .svc__faq-ask { transition: none; }
+}

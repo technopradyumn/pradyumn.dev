@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-project="ev-station-map">
+<head>
+  <meta charset="UTF-8" />
+  <!-- page transition (pagetrans.js): arriving from the other page, start under its colour -->
+  <script>try{var pt=sessionStorage.getItem("pt");if(pt&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("pt-in");document.documentElement.style.setProperty("--pt",pt);window.__ptArrive=true}}catch(e){}</script>
+  <style>html.pt-in::after{content:"";position:fixed;inset:0;z-index:2147483647;background:var(--pt,#3ed39a)}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EV Station Map — case study | Pradyumn</title>
+  <meta name="description" content="Real-time EV station locator app with Google Maps API and precise geolocation tracking." />
+  <link rel="canonical" href="https://kevjsx.in/projects" />
+  <meta name="theme-color" content="#f1f3f2" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pradyumn" />
+  <meta property="og:title" content="EV Station Map | Pradyumn" />
+  <meta property="og:description" content="Real-time EV station locator app with Google Maps API and precise geolocation tracking." />
+  <meta property="og:url" content="https://kevjsx.in/projects" />
+  <meta property="og:image" content="/assets/projects/ev-station-map.webp" />
+  <meta property="og:image:width" content="1440" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="EV Station Map — Mobile · Real-time Android locator app" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@technopradyumn" />
+  <meta name="twitter:title" content="EV Station Map | Pradyumn" />
+  <meta name="twitter:description" content="Real-time EV station locator app with Google Maps API and precise geolocation tracking." />
+  <meta name="twitter:image" content="/assets/projects/ev-station-map.webp" />
+  <link rel="icon" href="/favicon.ico?v=20261231e" sizes="any" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png?v=20261231e" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261231e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- fonts load without blocking the first paint (system fonts show until they arrive), as on the homepage -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400..600&family=Geist+Mono:wght@500&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400..600&family=Geist+Mono:wght@500&display=swap" /></noscript>
+  <link rel="stylesheet" href="/css/projects.css?v=20261231e" />
+  <script defer src="/js/site-data.js?v=20261231e"></script>
+  <script defer src="/js/projects-data.js?v=20261231e"></script>
+  <script defer src="/js/pixfield.js?v=20261231e"></script>
+  <script defer src="/js/a11y.js?v=20261231e"></script>
+  <script defer src="/js/projects.js?v=20261231e"></script>
+  <script defer src="/js/pagetrans.js?v=20261231e"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "EV Station Map", "description": "Real-time EV station locator app with Google Maps API and precise geolocation tracking.", "genre": "Mobile \u00b7 Real-time Android locator app", "dateCreated": "2023", "author": {"@type": "Person", "name": "Pradyumn", "url": "https://github.com/technopradyumn"}}</script>
+</head>
+<body>
+  <a class="skip" href="#stack">Skip to projects</a>
+
+  <!-- nav: three dark pills melted together by liquid necks (the dark shapes are a copy of the
+       row behind a "goo" filter, built by projects.js; the real links sit on top, crisp) -->
+  <header class="top" data-goo-nav>
+    <div class="top__goo" aria-hidden="true"></div>
+    <div class="top__row">
+      <a class="top__item top__logo" href="/" aria-label="Pradyumn, back to home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+      </a>
+      <nav class="top__item top__links" aria-label="Main">
+        <span class="top__in">
+          <span class="top__hl" aria-hidden="true"></span>
+          <a href="/">Home</a>
+          <a href="/#services">Services</a>
+          <a class="top__extra" href="/#contact">Contact</a>
+        </span>
+      </nav>
+      <a class="top__item top__cta" href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener"><span class="top__in">Contact Me ↗</span></a>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="goo" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b" />
+        <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" />
+      </filter>
+    </svg>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">Selected work · <span data-count>7</span> projects</p>
+      <h1 id="intro-title">Things I built,<br />and <em>why.</em></h1>
+      <p class="intro__lead">Production AI systems, LangGraph agentic workflows, RAG pipelines, Flutter apps shipped on the Play Store, and scalable backends. Open any project for the story, challenge, and solution.</p>
+    </section>
+
+    <!-- stacking cards, filled from projects-data.js: each header sticks under the one before -->
+    <section class="stack" id="stack" aria-label="Projects" data-stack></section>
+  </main>
+
+  <footer class="foot">
+    <p>Have a project in mind?</p>
+    <a class="foot__big" href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener">Contact Me ↗</a>
+    <p class="foot__small"><a href="/">← Back to the portfolio</a><a href="mailto:technopradyumn@gmail.com">technopradyumn@gmail.com</a><span>© <span data-year>2026</span> Pradyumn</span></p>
+  </footer>
+
+  <!-- the story window: slides up from the bottom when a project is opened -->
+  <div class="sheet" data-sheet hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+      <header class="sheet__bar">
+        <p class="sheet__crumb"><span class="sheet__icon" data-s="icon" aria-hidden="true"></span><span data-s="kind"></span></p>
+        <button type="button" class="sheet__close" data-close aria-label="Close story">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </header>
+      <div class="sheet__scroll" data-sheet-scroll>
+        <div class="sheet__bgfx" aria-hidden="true"><canvas></canvas></div>
+        <div class="sheet__inner" data-sheet-inner></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- without JavaScript (or if projects-data.js fails) the stack stays empty: this plain list is the fallback.
+       Keep it in step with projects-data.js. -->
+  <noscript><div class="noscript">
+    <p>The interactive project stack needs JavaScript. Here are the projects:</p>
+    <ol>
+      <li><a href="https://play.google.com/store/apps/details?id=com.bloomi.app.bloomi" rel="noopener">★ Bloomi</a> — Main Project · Live on Google Play Store</li>
+      <li><a href="/projects/lume-video-backend">Lume</a> — Backend · Node.js video streaming API</li>
+      <li><a href="/projects/resume-iq">Resume IQ</a> — AI / SaaS · Intelligent resume analyzer &amp; ATS scorer</li>
+      <li><a href="/projects/copyclip">CopyClip</a> — Mobile · Published on Google Play Store</li>
+      <li><a href="/projects/agentic-ai-platform">Agentic AI System</a> — AI Systems · Multi-LLM stateful agent platform</li>
+      <li><a href="/projects/aitoxr-mobile-app">AiToXr — Production Mobile App</a> — Mobile · Real-time Flutter app at AiToXr</li>
+      <li><a href="/projects/ev-station-map">EV Station Map</a> — Mobile · Real-time Android locator app</li>
+    </ol>
+  </div></noscript>
+</body>
+</html>

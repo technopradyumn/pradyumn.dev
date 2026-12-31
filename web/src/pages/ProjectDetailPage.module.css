@@ -1,0 +1,143 @@
+.page {
+  padding: calc(var(--nav-h) + 40px) 0 96px;
+  min-height: 100vh;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+.hero {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.kind {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 6vw, 78px);
+  font-weight: 400;
+  line-height: 0.98;
+}
+
+.summary {
+  max-width: 720px;
+  font-size: clamp(16px, 1.5vw, 20px);
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.bannerWrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 48px;
+}
+
+.banner {
+  width: 100%;
+  height: auto;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.box {
+  padding: 28px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  display: grid;
+  gap: 10px;
+}
+
+.boxTitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+.boxText {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 56px;
+}
+
+.chip {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.galleryTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.shot {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--rule);
+  background: #e5f4ec;
+}
+
+.shotImg {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 780px) {
+  .cols {
+    grid-template-columns: 1fr;
+  }
+}

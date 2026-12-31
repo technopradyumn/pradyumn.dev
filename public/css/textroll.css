@@ -1,0 +1,24 @@
+/* ---------- Text roll on hover (textroll.js): letters roll up and a copy rolls in from below ---------- */
+.roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  white-space: nowrap;
+  padding-bottom: .08em;                       /* (room for descenders inside the clip) */
+  margin-bottom: -.08em;
+}
+.roll__a { display: inline-block; font-kerning: none; }   /* (no kerning: the same width before and after it is split into letters) */
+.roll__a > span {
+  position: relative;
+  display: inline-block;
+  transition: transform .22s cubic-bezier(.65, 0, .35, 1) var(--d, 0s);
+}
+/* each letter's copy, 110% below it: moving the letter up 110% brings its copy exactly into place */
+.roll__a > span::after { content: attr(data-ch); position: absolute; left: 0; top: 110%; }
+@media (hover: hover) {
+  .roll-host.roll-arm:hover .roll__a > span { transform: translateY(-110%); }
+}
+.roll-host.roll-arm:focus-visible .roll__a > span { transform: translateY(-110%); }
+/* the original text, for screen readers only */
+.roll__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

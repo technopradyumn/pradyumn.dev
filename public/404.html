@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found | Pradyumn</title>
+  <meta name="description" content="This page doesn't exist. Head back to Pradyumn, the portfolio of Pradyumn, freelance web designer and creative developer." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#f2f2ee" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png?v=20261231e" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=20261231e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400..600&family=Geist+Mono:wght@500&display=swap" />
+  <!-- self-contained, so it works at any broken address, however deep -->
+  <style>
+    :root { --page: #f2f2ee; --ink: #111312; --muted: #5d6360; --green: #3ed39a; --accent: #1f8f63; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 24px;
+      padding: clamp(20px, 4vw, 44px);
+      background: var(--page);
+      color: var(--ink);
+      font-family: "Geist", system-ui, -apple-system, sans-serif;
+    }
+    a { color: inherit; }
+    .logo { justify-self: start; padding: 10px 6px; margin: -10px -6px; font: 400 28px/1 "Instrument Serif", Georgia, serif; text-decoration: none; }
+    .logo span { color: var(--green); }
+    main { align-self: center; max-width: 760px; }
+    .code { font: 500 12px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+    h1 { margin-top: 18px; font: 400 clamp(52px, 12vw, 132px)/.92 "Instrument Serif", Georgia, serif; letter-spacing: -0.03em; }
+    h1 em { color: var(--accent); }
+    p.lead { max-width: 34em; margin-top: 22px; font-size: 17px; line-height: 1.55; color: #3b413e; }
+    .go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .go a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid var(--ink); border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; transition: background .2s, color .2s; }
+    .go a:first-child, .go a:hover { background: var(--ink); color: var(--page); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    footer { font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a class="logo" href="/">Pradyumn<span>.</span></a>
+  <main>
+    <p class="code">Error 404</p>
+    <h1>This page <em>wandered off.</em></h1>
+    <p class="lead">The address may be mistyped, or the page may have moved. Everything I've made is still on the main site.</p>
+    <nav class="go" aria-label="Where to next">
+      <a href="/">Back to home</a>
+      <a href="/#reel">See projects</a>
+      <a href="/#services">Services</a>
+      <a href="https://wa.me/919453283619" target="_blank" rel="noopener">Message me on WhatsApp</a>
+      <a href="mailto:technopradyumn@gmail.com">Email me</a>
+    </nav>
+  </main>
+  <footer>© <span id="y">2026</span> Pradyumn</footer>
+  <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+</body>
+</html>

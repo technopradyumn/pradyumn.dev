@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- page transition (pagetrans.js): arriving from the other page, start under its colour -->
+  <script>try{var pt=sessionStorage.getItem("pt");if(pt&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("pt-in");document.documentElement.style.setProperty("--pt",pt);window.__ptArrive=true}}catch(e){}</script>
+  <style>html.pt-in::after{content:"";position:fixed;inset:0;z-index:2147483647;background:var(--pt,#3ed39a)}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pradyumn — AI Engineer &amp; Full-Stack Mobile Developer</title>
+  <meta name="author" content="Pradyumn" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://kevjsx.in/" />
+  <meta name="theme-color" content="#f2f2ee" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pradyumn" />
+  <meta property="og:title" content="Pradyumn — AI Engineer &amp; Full-Stack Mobile Developer" />
+  <meta name="description" content="I build production-grade AI systems and high-performance mobile apps — from LangGraph agentic workflows and RAG pipelines to Flutter apps shipped on the Play Store." />
+  <meta property="og:url" content="https://kevjsx.in/" />
+  <meta property="og:image" content="https://kevjsx.in/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pradyumn — AI Engineer and Full-Stack Mobile Developer" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@technopradyumn" />
+  <meta name="twitter:title" content="Pradyumn — AI Engineer &amp; Full-Stack Mobile Developer" />
+  <meta name="twitter:description" content="I build production-grade AI systems and high-performance mobile apps — from LangGraph agentic workflows and RAG pipelines to Flutter apps shipped on the Play Store." />
+  <meta name="twitter:image" content="https://kevjsx.in/assets/og-image.jpg" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://github.com/technopradyumn#website",
+      "url": "https://github.com/technopradyumn",
+      "name": "Pradyumn",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://github.com/technopradyumn#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://github.com/technopradyumn#person",
+      "name": "Pradyumn",
+      "jobTitle": "AI Engineer & Full-Stack Mobile Developer",
+      "email": "technopradyumn@gmail.com",
+      "telephone": "+919453283619",
+      "description": "B.Tech CSE graduate certified by Anthropic. Building production-grade AI systems, LangGraph agentic workflows, RAG pipelines, and Flutter mobile apps.",
+      "knowsAbout": [
+        "Python",
+        "LangGraph",
+        "LangChain",
+        "RAG",
+        "FastAPI",
+        "Qdrant",
+        "Docker",
+        "Flutter",
+        "Dart",
+        "Kotlin",
+        "MCP Servers",
+        "OpenAI",
+        "Gemini",
+        "Claude"
+      ],
+      "sameAs": [
+        "https://github.com/technopradyumn",
+        "https://www.linkedin.com/in/technopradyumn/"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Indra Nagar, Orai",
+        "addressLocality": "Jalaun",
+        "addressRegion": "Uttar Pradesh",
+        "addressCountry": "IN"
+      }
+    }
+  ]
+}
+</script>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=20261231e" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20261231e" />
+  <!-- the hero stone: AVIF (WebP fallback below), sized to the screen; this must match the <picture> exactly -->
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="assets/stone-2-560.avif 560w, assets/stone-2-800.avif 800w, assets/stone-2-1100.avif 1100w, assets/stone-2.avif 1400w"
+        imagesizes="(max-width: 640px) 74vw, (max-width: 1024px) 40vw, min(34vw, 600px)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- fonts load without blocking the first paint (system fonts show until they arrive) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400..700&family=Architects+Daughter&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400..700&family=Architects+Daughter&display=swap" /></noscript>
+  <link rel="stylesheet" href="css/style.css?v=20261231e" />
+  <link rel="stylesheet" href="css/line-sidebar.css?v=20261231e" />
+  <link rel="stylesheet" href="css/jungle.css?v=20261231e" />
+  <link rel="stylesheet" href="css/head.css?v=20261231e" />
+  <link rel="stylesheet" href="css/reel.css?v=20261231e" />
+  <link rel="stylesheet" href="css/lab.css?v=20261231e" />
+  <link rel="stylesheet" href="css/why.css?v=20261231e" />
+  <link rel="stylesheet" href="css/svc.css?v=20261231e" />
+  <link rel="stylesheet" href="css/stack.css?v=20261231e" />
+  <link rel="stylesheet" href="css/muse.css?v=20261231e" />
+  <link rel="stylesheet" href="css/foot.css?v=20261231e" />
+  <link rel="stylesheet" href="css/blend.css?v=20261231e" />
+  <link rel="stylesheet" href="css/loader.css?v=20261231e" />
+  <link rel="stylesheet" href="css/autoplay.css?v=20261231e" />
+  <link rel="stylesheet" href="css/textroll.css?v=20261231e" />
+  <link rel="stylesheet" href="css/responsive.css?v=20261231e" />
+</head>
+<body class="is-loading">
+  <!-- without JavaScript there's no loader to dismiss: skip it -->
+  <noscript><style>.loader { display: none; } body.is-loading { overflow: auto; }</style></noscript>
+  <!-- Loader: a green screen shrinks into a wobbly liquid dot between "Binit" and "Design" as the page
+       loads; the dot becomes a star, which bursts into the hero's stars (loader.js) -->
+  <div class="loader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="loader__bg"></div>
+    <svg class="loader__blob" aria-hidden="true"><path /></svg>
+    <p class="loader__words" aria-hidden="true"><span>Pradyumn</span><span>Dev</span></p>
+    <svg class="loader__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z" /></svg>
+    <p class="loader__count" aria-hidden="true"><span data-count>0</span>%</p>
+    <!-- once loaded: the visitor's choice (that click is what lets the browser play the site's sounds) -->
+    <div class="loader__enter" hidden>
+      <button type="button" class="loader__go loader__go--sound" data-sound="1">Enter with sound</button>
+      <button type="button" class="loader__go" data-sound="0">Enter without</button>
+    </div>
+  </div>
+
+  <!-- keyboard: the first stop once the gate closes; hidden until focused (style.css .skip-link) -->
+  <a class="skip-link" href="#reel">Skip to work</a>
+
+  <!-- SVG filter: grainy "out of focus" blur used on the second half of the hero word -->
+  <svg class="sr-filters" aria-hidden="true">
+    <filter id="grain-blur" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="noise" />
+      <feDisplacementMap id="grain-disp" in="blur" in2="noise" scale="38" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <!-- Background -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__blob bg__blob--1"></div>
+    <div class="bg__blob bg__blob--2"></div>
+    <div class="bg__blob bg__blob--3"></div>
+    <div class="bg__cursor"></div>
+    <div class="bg__lines">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="bg__noise"></div>
+  </div>
+
+  <!-- Sparkles -->
+  <div class="sparkles" aria-hidden="true">
+    <svg class="sparkle" style="--x:33%;--y:14%;--s:16px;--d:0s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:10.5%;--y:50%;--s:14px;--d:.8s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:17.3%;--y:69%;--s:13px;--d:1.6s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:82.5%;--y:48.5%;--s:14px;--d:.4s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:89.2%;--y:65.5%;--s:13px;--d:1.2s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:60%;--y:80%;--s:10px;--d:2s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:6%;--y:18%;--s:12px;--d:0.3s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:21%;--y:8%;--s:10px;--d:1.4s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:44%;--y:6%;--s:9px;--d:2.2s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:57%;--y:13%;--s:12px;--d:0.9s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:69%;--y:7%;--s:10px;--d:1.9s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:93%;--y:16%;--s:14px;--d:0.6s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:76%;--y:24%;--s:9px;--d:2.6s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:97%;--y:36%;--s:10px;--d:1.1s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:3%;--y:34%;--s:9px;--d:2.9s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:25%;--y:40%;--s:8px;--d:0.2s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:7%;--y:82%;--s:11px;--d:1.7s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:27%;--y:90%;--s:9px;--d:2.4s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:42%;--y:94%;--s:8px;--d:0.7s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:73%;--y:90%;--s:11px;--d:2.1s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:95%;--y:88%;--s:9px;--d:1.3s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:86%;--y:77%;--s:8px;--d:2.8s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:36%;--y:76%;--s:9px;--d:1.5s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+    <svg class="sparkle" style="--x:66%;--y:68%;--s:9px;--d:0.5s" viewBox="0 0 24 24"><path d="M12 0C12.6 7.6 16.4 11.4 24 12 16.4 12.6 12.6 16.4 12 24 11.4 16.4 7.6 12.6 0 12 7.6 11.4 11.4 7.6 12 0Z"/></svg>
+  </div>
+
+  <!-- Crosshair cursor (inspired by heronaiapp.com) -->
+  <div class="xhair" aria-hidden="true">
+    <div class="xhair__line xhair__line--h"></div>
+    <div class="xhair__line xhair__line--v"></div>
+    <div class="xhair__point">
+      <span class="xhair__plus"></span>
+      <span class="xhair__dot"></span>
+      <div class="xhair__coords">
+        <span>X:<b data-xhair="x">0</b>PX</span>
+        <span>Y:<b data-xhair="y">0</b>PX</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation: logo · actions · menu button that opens the LineSidebar window -->
+  <header class="nav">
+    <a href="#" class="nav__logo" aria-label="Pradyumn, back to top">Pradyumn<span>.</span></a>
+
+    <div class="nav__actions">
+      <button class="nav__play" type="button" aria-label="Autoplay: watch the site play itself"><i aria-hidden="true"></i><span>Autoplay</span></button>
+      <a href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener" class="nav__quote">View GitHub</a>
+      <a href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener" class="nav__cta">
+        <span>Contact Me</span>
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </a>
+      <button class="nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+        <span class="nav__burger-lines" aria-hidden="true"><i></i><i></i></span>
+        <span class="nav__burger-label" aria-hidden="true">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu window: the site's sections as a LineSidebar (line-sidebar.js) -->
+  <div class="menu" id="site-menu" inert>
+    <div class="menu__backdrop" aria-hidden="true"></div>
+    <!-- (a named section, not a dialog: its Close button is the burger up in the header, outside this panel;
+         nav__burger carries aria-expanded + aria-controls, and script.js makes the page behind inert) -->
+    <section class="menu__panel" aria-label="Site menu">
+      <p class="menu__head"><span>Navigation</span><span>Pradyumn ©<span data-year>2026</span></span></p>
+      <nav class="line-sidebar line-sidebar--markers line-sidebar--scale-tick" aria-label="Primary" data-proximity="90" data-falloff="smooth" data-smoothing="100">
+        <ul class="line-sidebar__list">
+          <li class="line-sidebar__item" style="--i:0"><span class="line-sidebar__marker" aria-hidden="true"></span><a class="line-sidebar__label" href="#" data-spy="top" aria-current="location"><span class="line-sidebar__index">01</span><span class="line-sidebar__text">Home</span></a></li>
+          <li class="line-sidebar__item" style="--i:1"><span class="line-sidebar__marker" aria-hidden="true"></span><a class="line-sidebar__label" href="#intro" data-spy="intro"><span class="line-sidebar__index">02</span><span class="line-sidebar__text">Pradyumn.dev</span></a></li>
+          <li class="line-sidebar__item" style="--i:2"><span class="line-sidebar__marker" aria-hidden="true"></span><a class="line-sidebar__label" href="#reel" data-spy="reel"><span class="line-sidebar__index">03</span><span class="line-sidebar__text">Projects</span></a></li>
+          <li class="line-sidebar__item" style="--i:3"><span class="line-sidebar__marker" aria-hidden="true"></span><a class="line-sidebar__label" href="#about" data-spy="about"><span class="line-sidebar__index">04</span><span class="line-sidebar__text">About</span></a></li>
+          <li class="line-sidebar__item" style="--i:4"><span class="line-sidebar__marker" aria-hidden="true"></span><a class="line-sidebar__label" href="#lab" data-spy="lab"><span class="line-sidebar__index">05</span><span class="line-sidebar__text">Work</span></a></li>
+          <li class="line-sidebar__item" style="--i:5"><span class="line-sidebar__marker" aria-hidden="true"></span><a class="line-sidebar__label" href="#why" data-spy="why"><span class="line-sidebar__index">06</span><span class="line-sidebar__text">Why me</span></a></li>
+          <li class="line-sidebar__item" style="--i:6"><span class="line-sidebar__marker" aria-hidden="true"></span><a class="line-sidebar__label" href="#services" data-spy="services"><span class="line-sidebar__index">07</span><span class="line-sidebar__text">Services</span></a></li>
+          <li class="line-sidebar__item" style="--i:7"><span class="line-sidebar__marker" aria-hidden="true"></span><a class="line-sidebar__label" href="#stack" data-spy="stack"><span class="line-sidebar__index">08</span><span class="line-sidebar__text">Toolkit</span></a></li>
+          <li class="line-sidebar__item" style="--i:8"><span class="line-sidebar__marker" aria-hidden="true"></span><a class="line-sidebar__label" href="#muses" data-spy="muses"><span class="line-sidebar__index">09</span><span class="line-sidebar__text">Muses</span></a></li>
+          <li class="line-sidebar__item" style="--i:9"><span class="line-sidebar__marker" aria-hidden="true"></span><a class="line-sidebar__label" href="#contact" data-spy="contact"><span class="line-sidebar__index">10</span><span class="line-sidebar__text">Contact</span></a></li>
+          <li class="line-sidebar__item" style="--i:10"><span class="line-sidebar__marker" aria-hidden="true"></span><a class='line-sidebar__label' href='/projects'><span class="line-sidebar__index" aria-hidden="true">↗</span><span class="line-sidebar__text">All projects</span></a></li>
+        </ul>
+      </nav>
+      <div class="menu__foot">
+        <p class="menu__social"><a href="https://github.com/technopradyumn" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/technopradyumn/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:technopradyumn@gmail.com">Email</a></p>
+        <a class="menu__cta" href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener">Contact Me ↗</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Hero -->
+  <main class="hero">
+    <h1 class="hero__title" aria-label="Pradyumn — AI Engineer and Full-Stack Mobile Developer">
+      <span class="hero__sharp"><span class="char">P</span><span class="char">r</span><span class="char">a</span><span class="char">d</span><span class="char">y</span><span class="char">u</span><span class="char">m</span><span class="char">n</span></span><span class="hero__design">
+        <span class="hero__blur">Dev</span>
+        <span class="hero__stone"><picture>
+          <source type="image/avif" srcset="assets/stone-2-560.avif 560w, assets/stone-2-800.avif 800w, assets/stone-2-1100.avif 1100w, assets/stone-2.avif 1400w" sizes="(max-width: 640px) 74vw, (max-width: 1024px) 40vw, min(34vw, 600px)" />
+          <img src="assets/stone-2.webp" srcset="assets/stone-2-560.webp 560w, assets/stone-2-800.webp 800w, assets/stone-2-1100.webp 1100w, assets/stone-2.webp 1400w" sizes="(max-width: 640px) 74vw, (max-width: 1024px) 40vw, min(34vw, 600px)" alt="" width="1400" height="700" decoding="async" fetchpriority="high" />
+        </picture></span>
+      </span>
+    </h1>
+
+    <div class="hero__copy">
+      <p class="hero__lead">I build production-grade AI systems and high-performance mobile apps — from LangGraph agentic workflows and RAG pipelines to Flutter apps shipped on the Play Store.</p>
+      <p class="hero__sub">B.Tech CSE graduate certified by Anthropic. Currently building AI-native products at AiToXr.</p>
+    </div>
+
+    <!-- availability: edit this one line when your status changes (no date, so it never goes stale) -->
+    <div class="hero__meta">
+      <span class="dot"></span> ★ Bloomi Live on Play Store · Anthropic Certified
+    </div>
+
+    <a href="#intro" class="scroll-cue" aria-label="Scroll down">
+      <span>Scroll</span>
+      <i></i>
+    </a>
+  </main>
+
+  <!-- Branches: contour-line trees drifting in parallax -->
+  <section class="jungle" id="intro" aria-label="Pradyumn.dev">
+    <div class="jungle__stage">
+      <div class="jungle__scene" aria-hidden="true">
+        <canvas class="jungle__layer" data-layer="back"></canvas>
+        <canvas class="jungle__layer" data-layer="mid"></canvas>
+        <canvas class="jungle__layer" data-layer="front"></canvas>
+      </div>
+      <div class="jungle__grain" aria-hidden="true"></div>
+
+      <div class="jungle__dots" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <i></i>
+      </div>
+
+      <p class="jungle__corner">Pradyumn — Portfolio</p>
+
+      <div class="jungle__mark">
+        <span class="jungle__mark-name">Pradyumn <em>Dev</em></span>
+        <span class="jungle__mark-meta">Chapter 02 · <span data-year>2026</span></span>
+      </div>
+
+      <div class="jungle__title-wrap">
+        <h2 class="jungle__title" aria-label="Pradyumn.dev">Pradyumn<span class="jungle__ext">.dev</span></h2>
+      </div>
+
+      <!-- right rail: one column so nothing overlaps -->
+      <aside class="jungle__rail">
+        <div class="jungle__follow">
+          <span class="jungle__vlabel">Follow</span>
+          <ul class="jungle__social" aria-label="Social">
+            <li><a href="https://github.com/technopradyumn" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 4.5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/technopradyumn/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10v6M8 7.5v.1M12 16v-6M12 13c0-2 4-3 4 0v3"/></svg></a></li>
+            <li><a href="mailto:technopradyumn@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="jungle__counter" aria-hidden="true">
+          <span class="jungle__total"><i></i>2</span>
+          <span class="jungle__num">2</span>
+        </div>
+        <button class="jungle__scroll" type="button">Scroll</button>
+
+        <div class="jungle__rail-foot">
+          <button class="jungle__vlabel jungle__vlabel--sound" aria-pressed="false">Sound</button>
+          <a href="#contact" class="jungle__vlabel jungle__vlabel--legal">Contact</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Reel: the projects on a bending glass carousel (port of React Bits FlexCarousel). It comes straight
+       after the Kev.jsx title card, so the work is the first thing the story arrives at -->
+  <section class="reel" id="reel" aria-labelledby="reel-title" tabindex="-1">
+    <header class="reel__top">
+      <h2 class="reel__eyebrow" id="reel-title"><span aria-hidden="true">03</span> Project reel</h2>
+      <p class="reel__hint">Drag, swipe or use the arrow keys · click a card to open it</p>
+      <a class='reel__all' href='/projects'>See all projects ↗</a>
+    </header>
+    <!-- the reel is a WebGL canvas: this list is the same 18 projects as plain links (each opens its story on
+         projects.html), for screen readers and keyboards. Hidden until a link in it has focus (style.css .reel__list) -->
+    <nav class="reel__list" aria-label="Projects in the reel">
+      <ul>
+        <li><a href="projects/bloomi">★ Bloomi — Main Project, live on Google Play Store</a></li>
+        <li><a href="projects/lume-video-backend">Lume, Node.js video streaming backend</a></li>
+        <li><a href="projects/resume-iq">Resume IQ, AI resume analyzer &amp; ATS scorer</a></li>
+        <li><a href="projects/copyclip">CopyClip, published Play Store productivity app</a></li>
+        <li><a href="projects/agentic-ai-platform">Agentic AI System, multi-LLM stateful agents</a></li>
+        <li><a href="projects/aitoxr-mobile-app">AiToXr Mobile App, real-time Flutter + AI</a></li>
+        <li><a href="projects/ev-station-map">EV Station Map, real-time Android locator</a></li>
+      </ul>
+    </nav>
+    <p class="vh" id="reel-keys">Use the left and right arrow keys to move between projects, Home and End to jump to the first or last, and Enter to bring the current card forward.</p>
+    <div class="flex-carousel reel__carousel" role="region" aria-roledescription="carousel" aria-label="Project carousel" aria-describedby="reel-keys" tabindex="0"></div>
+  </section>
+
+  <!-- About: 3D head that spins with the scroll -->
+  <section class="me" id="about" aria-labelledby="about-title">
+    <div class="me__sticky">
+      <header class="me__top">
+        <h2 class="me__eyebrow" id="about-title"><span aria-hidden="true">04</span> About</h2>
+        <p class="me__meta">Proof — live projects, tools &amp; promises</p>
+      </header>
+
+      <!-- proof wall: columns of real, checkable things that scroll at different speeds around the head -->
+      <div class="me__wall" role="group" aria-label="Proof of work: live projects, tools and promises"></div>
+      <div class="me__strip" aria-hidden="true"></div>
+
+      <div class="me__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="me__stage">
+        <img class="me__canvas me__voxel" src="assets/pradyumn-voxel.webp" alt="3D voxel sculpture portrait of Pradyumn" width="905" height="927" decoding="async" />
+      </div>
+      <p class="me__caption"><em>Pradyumn</em>, AI engineer</p>
+
+      <footer class="me__bottom">
+        <p class="me__copy">I'm Pradyumn — an AI Engineer and Full-Stack Mobile Developer turning cutting-edge AI research into real, shipped products. Anthropic certified. Currently at AiToXr (Sep 2025 – Present).</p>
+        <ul class="me__facts">
+          <li><b>Agentic AI</b> LangGraph · RAG · MCP</li>
+          <li><b>Mobile</b> Flutter · Kotlin · Play Store</li>
+          <li><b>Backend</b> FastAPI · Redis · Docker</li>
+        </ul>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Lab: selected work around a floating stone that turns with the scroll (inspired by Sutéra) -->
+  <section class="lab" id="lab" aria-label="Selected work">
+    <div class="lab__pin">
+      <!-- the ending's dying sky + heartbeat monitor, behind the stone (lab.js) -->
+      <div class="lab__sky" aria-hidden="true"></div>
+      <canvas class="lab__ecg" aria-hidden="true"></canvas>
+      <div class="lab__stage" role="img" aria-label="A floating limestone island with moss, crystals and flowers, turning as you scroll"></div>
+      <svg class="lab__wires" aria-hidden="true"></svg>
+
+      <h2 class="lab__title"><span class="lab__line">Work,<span class="lab__tag" aria-hidden="true" data-label="Selected work"></span></span><br />by design.</h2>
+      <a class="lab__pill" href="/projects"><span class="lab__pill-label">All work</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>
+      </a>
+      <p class="lab__time"><span>Local time</span><b data-lab-time>--:--</b></p>
+
+      <p class="lab__callout lab__callout--top" data-i="0">★ Bloomi — live on Google Play Store: workouts, nutrition, water &amp; health</p>
+      <p class="lab__callout lab__callout--left" data-i="1">Lume — Node.js video streaming backend with JWT &amp; aggregation</p>
+      <p class="lab__callout lab__callout--bottom" data-i="2">Resume IQ &amp; CopyClip — AI ATS scoring &amp; Play Store productivity</p>
+      <div class="lab__box" data-i="3">
+        <p class="lab__box-head"><b>Bloomi ★</b><span>/04</span></p>
+        <p>Main Project · Live on Play Store<br />+ Lume · Resume IQ · CopyClip</p>
+        <p>→ Hover the stone to explore</p>
+      </div>
+
+      <div class="lab__threads">
+        <p class="lab__threads-title">[ Core threads of my work ]</p>
+        <ol>
+          <li><i></i><span>01.<s></s></span>Bloomi · Play Store</li>
+          <li><i></i><span>02.<s></s></span>Agentic AI &amp; RAG</li>
+          <li><i></i><span>03.<s></s></span>Flutter Mobile</li>
+          <li><i></i><span>04.<s></s></span>FastAPI Backends</li>
+        </ol>
+      </div>
+
+      <div class="lab__about">
+        <p class="lab__about-head">Production, not just demos</p>
+        <p class="lab__about-body">I'm Pradyumn — B.Tech CSE graduate (CEC Mohali, 7.58 CGPA) certified by Anthropic in production LLM systems. Mobile App Developer at AiToXr.</p>
+        <p class="lab__links"><a href="https://github.com/technopradyumn" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/technopradyumn/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:technopradyumn@gmail.com">Email</a></p>
+      </div>
+
+      <div class="lab__card" aria-live="polite" inert>
+        <div class="lab__thumb"></div>
+        <p class="lab__card-meta"></p>
+        <p class="lab__card-title"></p>
+        <p class="lab__card-desc"></p>
+        <a class="lab__card-link" href="#lab">View project ↗</a>
+      </div>
+
+      <!-- the end of the garden: shown while the island dies and grows to fill the screen (lab.js) -->
+      <ol class="lab__log" aria-hidden="true">
+        <li data-at="0.08"><span>T+0008</span>Pollinators — gone</li>
+        <li data-at="0.18"><span>T+0019</span>Rivers — dry</li>
+        <li data-at="0.28"><span>T+0031</span>Forests — 0%</li>
+        <li data-at="0.38"><span>T+0047</span>Last bloom — recorded</li>
+        <li data-at="0.5"><span>T+0060</span>Human signal — lost</li>
+      </ol>
+      <div class="lab__end" aria-hidden="true">
+        <p class="lab__end-line"><span class="lab__end-kicker">Fig. 05 — Entropy</span>Nothing blooms<br /><em>forever.</em><!-- TODO(Binit): review this line, it is new copy --><span class="lab__end-note">Every site wears out: content dates, code ages, taste moves on. What survives is rebuilt from the pieces, pixel by pixel.</span></p>
+        <p class="lab__end-life"><span>Life left</span><b data-lab-life>100</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why me: pinned, each scroll step re-pixels the grid into a new portrait (inspired by dgrees.studio) -->
+  <section class="why" id="why" aria-labelledby="why-title" data-preroll="1">
+    <div class="why__pin">
+      <!-- the four reasons are the visible headings (h3); this names the section for screen readers -->
+      <h2 class="vh" id="why-title">Why hire me</h2>
+      <div class="why__steps" aria-live="polite">
+        <article class="why__step" data-step="0">
+          <p class="why__num">01</p>
+          <h3 class="why__title">Production AI that actually works</h3>
+          <p class="why__copy">Anthropic certified in AI fundamentals and production LLM systems. From 4-node LangGraph workflows to semantic chunking with Qdrant — built for reliability, not just demos.</p>
+        </article>
+        <article class="why__step" data-step="1">
+          <p class="why__num">02</p>
+          <h3 class="why__title">~60% lower perceived AI latency</h3>
+          <p class="why__copy">Streaming LLM response architecture and custom prompt engineering in production Flutter cut perceived latency by ~60% and support queries by ~30%.</p>
+        </article>
+        <article class="why__step" data-step="2">
+          <p class="why__num">03</p>
+          <h3 class="why__title">Shipped solo to the Play Store</h3>
+          <p class="why__copy">Independently designed, built, and published CopyClip — a 7-feature offline-first productivity suite with Clean Architecture, Hive, and Material Design 3.</p>
+        </article>
+        <article class="why__step" data-step="3">
+          <p class="why__num">04</p>
+          <h3 class="why__title">End-to-end scale &amp; security</h3>
+          <p class="why__copy">FastAPI async backends, Redis RQ workers, Docker deployments, WebSocket chat with AES encryption, and 99.9% success-rate Razorpay payments.</p>
+        </article>
+      </div>
+
+      <div class="why__board">
+        <canvas class="why__grid" role="img" aria-label="A pixel-art portrait of Pradyumn that rearranges as you scroll"></canvas>
+      </div>
+
+      <ol class="why__dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+
+      <footer class="why__bar">
+        <span>06 Why me</span><span>AI &amp; Mobile Engineer</span><span>Anthropic Certified</span><span>Pradyumn v1</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Services: the heart of the site. A pinned index: scroll (or pick a name) and each service takes the
+       stage, its picture bending in like a sheet, a ring of words orbiting it (services.js). Below it: me
+       in Patna, how a project works, questions, and the call to action (plain text: good for search). -->
+  <section class="svc" id="services" aria-labelledby="svc-head">
+    <header class="svc__head">
+      <h2 class="svc__display" id="svc-head">Services <span aria-hidden="true">(04)</span></h2>
+      <div class="svc__top">
+        <p class="svc__eyebrow"><span>07</span> Services &amp; process</p>
+        <p class="svc__place">Orai, UP, India · Building remotely at AiToXr</p>
+      </div>
+    </header>
+
+    <div class="svc__stage">
+      <div class="svc__pin">
+        <p class="svc__bignum" aria-hidden="true">0<span class="svc__roll"><span>1</span><span>2</span><span>3</span><span>4</span></span></p>
+        <div class="svc__index">
+          <span class="svc__progress" aria-hidden="true"><i></i></span>
+          <ol class="svc__names">
+            <li class="is-on"><h3><button type="button" aria-controls="svc-website" aria-current="true"><span class="svc__n">01</span><span class="svc__name">Agentic AI Development</span></button></h3></li>
+            <li><h3><button type="button" aria-controls="svc-frontend"><span class="svc__n">02</span><span class="svc__name">RAG &amp; LLM Integration</span></button></h3></li>
+            <li><h3><button type="button" aria-controls="svc-brand"><span class="svc__n">03</span><span class="svc__name">Flutter Mobile Development</span></button></h3></li>
+            <li><h3><button type="button" aria-controls="svc-motion"><span class="svc__n">04</span><span class="svc__name">AI Backend &amp; API Systems</span></button></h3></li>
+          </ol>
+          <p class="svc__hint" aria-hidden="true">Scroll · or pick a service</p>
+        </div>
+        <div class="svc__panel">
+          <div class="svc__visual">
+            <div class="svc__frame">
+              <img class="svc__img" src="assets/work/agentic-ai-platform.webp" alt="" width="960" height="480" loading="lazy" decoding="async" />
+              <canvas class="svc__fx" aria-hidden="true"></canvas>
+            </div>
+            <div class="svc__ring" aria-hidden="true"><div class="svc__spin"><i class="svc__orbit"></i></div></div>
+          </div>
+          <div class="svc__details">
+            <div class="svc__detail is-on" id="svc-website" data-img="assets/work/agentic-ai-platform.webp">
+              <p class="svc__desc">Autonomous AI agents with multi-step reasoning, tool-use, persistent checkpoints, and self-correction — powered by LangGraph and MCP Servers.</p>
+              <ul class="svc__tags" aria-label="Includes"><li>LangGraph</li><li>ReAct Agents</li><li>MCP Servers</li><li>Multi-LLM</li></ul>
+              <a class="svc__go" href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener">Start a website project <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="svc__detail" id="svc-frontend" data-img="assets/work/resume-iq.webp">
+              <p class="svc__desc">End-to-end Retrieval-Augmented Generation pipelines: semantic chunking, vector search, multi-model routing, and hallucination reduction.</p>
+              <ul class="svc__tags" aria-label="Includes"><li>Qdrant · ChromaDB</li><li>Semantic Chunking</li><li>OpenAI · Gemini</li><li>Claude · Ollama</li></ul>
+              <a class="svc__go" href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener" tabindex="-1">Start a front-end build <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="svc__detail" id="svc-brand" data-img="assets/work/aitoxr-mobile-app.webp">
+              <p class="svc__desc">Production-grade cross-platform Android & iOS apps with Clean Architecture, real-time WebSocket chat, Razorpay payments, and Play Store deployment.</p>
+              <ul class="svc__tags" aria-label="Includes"><li>Flutter · Dart</li><li>Clean Architecture</li><li>WebSockets · AES</li><li>Play Store</li></ul>
+              <a class="svc__go" href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener" tabindex="-1">Start a brand project <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="svc__detail" id="svc-motion" data-img="assets/work/lume-video-backend.webp">
+              <p class="svc__desc">Scalable FastAPI and Node.js backends with async Redis queues, JWT auth, Docker containerisation, and cloud deployments built for AI workloads.</p>
+              <ul class="svc__tags" aria-label="Includes"><li>FastAPI · Redis RQ</li><li>Docker · CI/CD</li><li>MongoDB · Postgres</li><li>REST &amp; WebSocket</li></ul>
+              <a class="svc__go" href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener" tabindex="-1">Start a motion &amp; 3D project <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc__intro">
+      <h2 class="svc__title" id="svc-title">AI systems &amp; mobile apps, built for production.</h2>
+      <div class="svc__about">
+        <p class="svc__lead">I'm Pradyumn — an AI Engineer and Full-Stack Mobile Developer based in Indra Nagar, Orai, Jalaun, UP, India. I turn cutting-edge AI research into shipped products across LangGraph, RAG, FastAPI, Docker, and Flutter.</p>
+        <p>Experience: Mobile App Developer at AiToXr (Sep 2025 – Present), Mobile App Developer Intern at AiToXr (Feb 2025 – Aug 2025), and B.Tech CSE Graduate from Chandigarh Engineering College, Mohali (2025, 7.58 CGPA). Certified by Anthropic in AI fundamentals and production LLM systems.</p>
+      </div>
+    </div>
+
+    <ol class="svc__steps" aria-label="How a project works">
+      <li><b>Talk</b><span>Tell me about the project on WhatsApp — goals, audience, rough scope.</span></li>
+      <li><b>Design</b><span>Layouts and style first, so you can react before any code is written.</span></li>
+      <li><b>Build</b><span>Responsive, fast, tested on real screen sizes, with regular updates.</span></li>
+      <li><b>Launch</b><span>Domain, hosting and source files handed over, with support after go-live.</span></li>
+    </ol>
+
+    <!-- TODO(Binit): testimonials. Hidden (the `hidden` attribute) until there are real quotes, used with
+         the client's permission: fill in each <blockquote>, the name and the project, delete any unused
+         <figure>, then remove `hidden` from the <div>. Never put placeholder or invented quotes live. -->
+    <div class="svc__quotes" hidden>
+      <h3 class="svc__quotes-title">In their <em>words</em></h3>
+      <figure class="svc__quote"><blockquote><p>TODO: quote</p></blockquote><figcaption><b>TODO: name</b><span>TODO: project</span></figcaption></figure>
+      <figure class="svc__quote"><blockquote><p>TODO: quote</p></blockquote><figcaption><b>TODO: name</b><span>TODO: project</span></figcaption></figure>
+      <figure class="svc__quote"><blockquote><p>TODO: quote</p></blockquote><figcaption><b>TODO: name</b><span>TODO: project</span></figcaption></figure>
+    </div>
+
+    <!-- Questions: a pinned heading + way to ask on the left, the questions on the right (one open at a time;
+         services.js animates them open and shut — without it they're plain <details>) -->
+    <div class="svc__faq">
+      <div class="svc__faq-side">
+        <p class="svc__faq-eyebrow"><i></i>FAQ · 07 questions</p>
+        <h3 class="svc__faq-title">Questions, <em>answered</em></h3>
+        <p class="svc__faq-note">Something else on your mind? Ask me directly, on WhatsApp or at <a href="mailto:technopradyumn@gmail.com">technopradyumn@gmail.com</a> — you'll be talking to the person who does the work.</p>
+        <a class="svc__faq-ask" href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener">View GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="svc__faq-list">
+        <details class="svc__q" open><summary><span class="svc__q-n" aria-hidden="true">01</span><span class="svc__q-t">What do you need from me to get started?</span><span class="svc__q-icon" aria-hidden="true"></span></summary><div class="svc__q-a"><p>Just a short message on WhatsApp about your goals, your audience and the rough scope. If you have a logo, photos or websites you like, send those too — if not, we'll work it out together.</p></div></details>
+        <details class="svc__q"><summary><span class="svc__q-n" aria-hidden="true">02</span><span class="svc__q-t">How much does a website cost?</span><span class="svc__q-icon" aria-hidden="true"></span></summary><div class="svc__q-a"><p>It depends on the number of pages, the amount of custom design and animation, and any extra features. Send me a short message about what you need and I'll reply with a clear quote.</p></div></details>
+        <details class="svc__q"><summary><span class="svc__q-n" aria-hidden="true">03</span><span class="svc__q-t">Can I see the design before it's built?</span><span class="svc__q-icon" aria-hidden="true"></span></summary><div class="svc__q-a"><p>Yes. Layouts and style come first, so you can react and ask for changes before any code is written.</p></div></details>
+        <details class="svc__q"><summary><span class="svc__q-n" aria-hidden="true">04</span><span class="svc__q-t">Will my website work on phones?</span><span class="svc__q-icon" aria-hidden="true"></span></summary><div class="svc__q-a"><p>Every site I build is mobile-first and checked on small, medium and large screens, and tuned to load quickly on ordinary mobile connections.</p></div></details>
+        <details class="svc__q"><summary><span class="svc__q-n" aria-hidden="true">05</span><span class="svc__q-t">Do you handle the domain and hosting?</span><span class="svc__q-icon" aria-hidden="true"></span></summary><div class="svc__q-a"><p>Yes. At launch the domain and hosting are set up and handed over to you, with support after go-live.</p></div></details>
+        <details class="svc__q"><summary><span class="svc__q-n" aria-hidden="true">06</span><span class="svc__q-t">Do I get the source files?</span><span class="svc__q-icon" aria-hidden="true"></span></summary><div class="svc__q-a"><p>Yes. Clean, documented source files are handed over at the end, so you or any other developer can extend the site later.</p></div></details>
+        <details class="svc__q"><summary><span class="svc__q-n" aria-hidden="true">07</span><span class="svc__q-t">Do you work with remote teams and clients?</span><span class="svc__q-icon" aria-hidden="true"></span></summary><div class="svc__q-a"><p>Yes. I'm based in Orai, UP, India and work remotely with teams worldwide — currently building AI-native mobile products at AiToXr.</p></div></details>
+      </div>
+    </div>
+
+    <p class="svc__cta"><a href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener">Contact Pradyumn on WhatsApp →</a></p>
+  </section>
+
+  <!-- Toolkit: infinite card marquee, cards turn to pixel art on hover (inspired by thedesignsociety.fr) -->
+  <section class="stack" id="stack" aria-labelledby="stack-title">
+    <p class="stack__eyebrow"><i></i>08 The toolkit</p>
+    <h2 class="stack__title" id="stack-title">Python, LangGraph, FastAPI, Flutter &amp; Docker — built for production.</h2>
+    <div class="stack__rail">
+      <ul class="stack__track" aria-label="Tools I use"></ul>
+    </div>
+  </section>
+
+  <!-- Muses: the paintings that shape how I see, as cards floating in a 3D field. Drag around, open one
+       for its card + a note (muses.js). The list below is the content: edit titles / notes there; the card
+       pictures come from assets/muses (atlas.webp holds the small cards, in this order). -->
+  <section class="muse" id="muses" aria-labelledby="muse-title">
+    <canvas class="muse__field" aria-hidden="true"></canvas>
+    <div class="muse__ring" aria-hidden="true"><div class="muse__spin"><i class="muse__orbit"></i></div></div>
+    <header class="muse__head">
+      <p class="muse__eyebrow"><i></i>09 Muses</p>
+      <h2 class="muse__title" id="muse-title">The paintings that taught me to see.</h2>
+      <p class="muse__intro">Before I design a page, I look at paintings. Composition, light, colour, how one figure can hold an entire frame: each of these changed the way I build for the screen.</p>
+      <p class="muse__hint" aria-hidden="true">Drag to spin · click a painting</p>
+    </header>
+    <nav class="muse__index" aria-label="Paintings">
+      <p class="muse__index-title">Index</p>
+      <ol>
+          <li><button type="button" data-slug="the-starry-night" data-ratio="1.2629" data-artist="Vincent van Gogh" data-year="1889" data-note="Proof that movement can live inside a still image. I chase that swirl in every scroll animation I build.">The Starry Night <span>— Vincent van Gogh, 1889</span></button></li>
+          <li><button type="button" data-slug="the-great-wave-off-kanagawa" data-ratio="1.4865" data-artist="Katsushika Hokusai" data-year="c. 1831" data-note="One huge shape, a tiny mountain, total clarity. My best layouts borrow that hierarchy.">The Great Wave off Kanagawa <span>— Katsushika Hokusai, c. 1831</span></button></li>
+          <li><button type="button" data-slug="the-creation-of-adam" data-ratio="2.2044" data-artist="Michelangelo" data-year="c. 1512" data-note="The whole story lives in the gap between two fingers. Empty space can carry the meaning.">The Creation of Adam <span>— Michelangelo, c. 1512</span></button></li>
+          <li><button type="button" data-slug="the-kiss" data-ratio="0.9964" data-artist="Gustav Klimt" data-year="1907–08" data-note="Gold, pattern and tenderness in one frame. Permission to mix ornament with emotion.">The Kiss <span>— Gustav Klimt, 1907–08</span></button></li>
+          <li><button type="button" data-slug="girl-with-a-pearl-earring" data-ratio="0.8445" data-artist="Johannes Vermeer" data-year="c. 1665" data-note="One glance, one highlight, a dark field. Focus is a choice, and the designer makes it.">Girl with a Pearl Earring <span>— Johannes Vermeer, c. 1665</span></button></li>
+          <li><button type="button" data-slug="wanderer-above-the-sea-of-fog" data-ratio="0.7791" data-artist="Caspar David Friedrich" data-year="c. 1818" data-note="A lone figure facing endless space. It's why I love one headline against a lot of room.">Wanderer above the Sea of Fog <span>— Caspar David Friedrich, c. 1818</span></button></li>
+          <li><button type="button" data-slug="nighthawks" data-ratio="1.8333" data-artist="Edward Hopper" data-year="1942" data-note="A single lit window sets the whole mood. I think of it every time I light a 3D scene.">Nighthawks <span>— Edward Hopper, 1942</span></button></li>
+          <li><button type="button" data-slug="the-scream" data-ratio="0.8055" data-artist="Edvard Munch" data-year="1893" data-note="Feeling first, accuracy second. Sometimes the wobble is the message.">The Scream <span>— Edvard Munch, 1893</span></button></li>
+          <li><button type="button" data-slug="the-birth-of-venus" data-ratio="1.5919" data-artist="Sandro Botticelli" data-year="c. 1485" data-note="Graceful lines around a calm centre: composition that guides the eye without pushing it.">The Birth of Venus <span>— Sandro Botticelli, c. 1485</span></button></li>
+          <li><button type="button" data-slug="the-garden-of-earthly-delights" data-ratio="1.7572" data-artist="Hieronymus Bosch" data-year="c. 1490–1510" data-note="A world you can get lost in for hours. That's the depth I want an interactive site to have.">The Garden of Earthly Delights <span>— Hieronymus Bosch, c. 1490–1510</span></button></li>
+          <li><button type="button" data-slug="the-school-of-athens" data-ratio="1.2881" data-artist="Raphael" data-year="1509–11" data-note="Every perspective line pulls you to the centre. The original visual hierarchy.">The School of Athens <span>— Raphael, 1509–11</span></button></li>
+          <li><button type="button" data-slug="the-night-watch" data-ratio="1.2291" data-artist="Rembrandt" data-year="1642" data-note="A crowd in motion and one spotlight. Lighting decides where the story is.">The Night Watch <span>— Rembrandt, 1642</span></button></li>
+          <li><button type="button" data-slug="liberty-leading-the-people" data-ratio="1.25" data-artist="Eugène Delacroix" data-year="1830" data-note="Diagonal energy and one clear leader. Strong direction makes people follow.">Liberty Leading the People <span>— Eugène Delacroix, 1830</span></button></li>
+          <li><button type="button" data-slug="impression-sunrise" data-ratio="1.2896" data-artist="Claude Monet" data-year="1872" data-note="A quick sketch that named a whole movement. A clear impression beats a pile of finishing touches.">Impression, Sunrise <span>— Claude Monet, 1872</span></button></li>
+          <li><button type="button" data-slug="water-lilies" data-ratio="1.0407" data-artist="Claude Monet" data-year="1906" data-note="Colour as the subject. It's why my palettes start from a mood, not a hex code.">Water Lilies <span>— Claude Monet, 1906</span></button></li>
+          <li><button type="button" data-slug="the-sleeping-gypsy" data-ratio="1.5647" data-artist="Henri Rousseau" data-year="1897" data-note="Flat shapes, a moon, a lion, and it's still pure magic. Simple can be enchanting.">The Sleeping Gypsy <span>— Henri Rousseau, 1897</span></button></li>
+          <li><button type="button" data-slug="the-fighting-temeraire" data-ratio="1.3464" data-artist="J. M. W. Turner" data-year="1839" data-note="An ending painted with warmth. Transitions deserve as much care as the main scene.">The Fighting Temeraire <span>— J. M. W. Turner, 1839</span></button></li>
+          <li><button type="button" data-slug="the-arnolfini-portrait" data-ratio="0.7309" data-artist="Jan van Eyck" data-year="1434" data-note="Every object placed on purpose, down to the reflection in the mirror. The details are the design.">The Arnolfini Portrait <span>— Jan van Eyck, 1434</span></button></li>
+          <li><button type="button" data-slug="the-last-supper" data-ratio="2" data-artist="Leonardo da Vinci" data-year="c. 1495–98" data-note="Every line leads to the middle. Layout is the art of directing attention.">The Last Supper <span>— Leonardo da Vinci, c. 1495–98</span></button></li>
+          <li><button type="button" data-slug="vitruvian-man" data-ratio="0.7355" data-artist="Leonardo da Vinci" data-year="c. 1490" data-note="Art and engineering on the same page. Pretty much my job description.">Vitruvian Man <span>— Leonardo da Vinci, c. 1490</span></button></li>
+          <li><button type="button" data-slug="ophelia" data-ratio="1.4706" data-artist="John Everett Millais" data-year="1851–52" data-note="Wildly detailed nature around a still figure: a rich background with a calm focus.">Ophelia <span>— John Everett Millais, 1851–52</span></button></li>
+          <li><button type="button" data-slug="the-hay-wain" data-ratio="1.4493" data-artist="John Constable" data-year="1821" data-note="Quiet, everyday and beautiful. Not every section needs to shout.">The Hay Wain <span>— John Constable, 1821</span></button></li>
+          <li><button type="button" data-slug="the-tower-of-babel" data-ratio="1.3665" data-artist="Pieter Bruegel the Elder" data-year="1563" data-note="Ambitious structure, built layer by layer. That's how I think about a design system.">The Tower of Babel <span>— Pieter Bruegel the Elder, 1563</span></button></li>
+          <li><button type="button" data-slug="the-anatomy-lesson-of-dr-nicolaes-tulp" data-ratio="1.3285" data-artist="Rembrandt" data-year="1632" data-note="Everyone's eyes point somewhere, and so do yours. Gaze is an interface.">The Anatomy Lesson of Dr. Nicolaes Tulp <span>— Rembrandt, 1632</span></button></li>
+          <li><button type="button" data-slug="starry-night-over-the-rhone" data-ratio="1.2941" data-artist="Vincent van Gogh" data-year="1888" data-note="Reflections doubling the light. Small echoes make a composition feel complete.">Starry Night Over the Rhône <span>— Vincent van Gogh, 1888</span></button></li>
+          <li><button type="button" data-slug="luncheon-of-the-boating-party" data-ratio="1.3497" data-artist="Pierre-Auguste Renoir" data-year="1880–81" data-note="Warmth, chatter, people at ease. The feeling I want clients to have working with me.">Luncheon of the Boating Party <span>— Pierre-Auguste Renoir, 1880–81</span></button></li>
+      </ol>
+    </nav>
+    <div class="muse__detail" role="dialog" aria-modal="true" aria-labelledby="muse-d-title" hidden>
+      <article class="muse__card">
+        <div class="muse__art"><img alt="" width="760" height="900" decoding="async" /></div>
+        <h3 class="muse__d-title" id="muse-d-title">Painting</h3>
+        <p class="muse__d-meta"></p>
+        <p class="muse__d-time" aria-hidden="true"><span><i></i><b></b></span><small>1400</small><small>1950</small></p>
+        <p class="muse__d-note"></p>
+        <button class="muse__close" type="button" aria-label="Close">×</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Footer: an illustrated 3D studio that reacts to the mouse (inspired by illoca.unseen.co) -->
+  <footer class="foot" id="contact">
+    <div class="foot__top">
+      <p class="foot__xy" aria-hidden="true">X <span data-foot-x>0.00</span><br />Y <span data-foot-y>0.00</span></p>
+      <a class="foot__mail" href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener">View GitHub →</a>
+    </div>
+
+    <h2 class="foot__title">
+      <span class="foot__note foot__note--a" aria-hidden="true">Freelance</span>
+      <span class="foot__line foot__line--first">Let's build your</span>
+      <span class="foot__line foot__line--last">next big thing<span class="foot__note foot__note--b" aria-hidden="true"><i>→</i> not a template</span></span>
+    </h2>
+
+    <div class="foot__frame">
+      <canvas class="foot__canvas" role="img" aria-label="A 3D scene: Pradyumn working at a desk out in a meadow of grassy mounds and shallow pools"></canvas>
+      <p class="foot__caption">AI Engineer &amp; Full-Stack Mobile Developer · Indra Nagar, Orai, UP, India. <a href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener" class="foot__cta">Contact Me</a></p>
+    </div>
+
+    <div class="foot__bar">
+      <p>© <span data-year>2026</span> Pradyumn</p>
+      <p class="foot__contact"><a class="foot__phone" href="tel:+919453283619">+91 94532 83619</a><a class="foot__email" href="mailto:technopradyumn@gmail.com">technopradyumn@gmail.com</a></p>
+      <nav aria-label="Footer">
+        <a href="#about">About</a><a href="#reel">Projects</a><a href='/projects'>All projects</a><a href="#lab">Work</a><a href="#why">Why me</a><a href="#services">Services</a><a href="#stack">Toolkit</a><a href="#muses">Muses</a>
+      </nav>
+      <p class="foot__social"><a href="https://github.com/technopradyumn" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/technopradyumn/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:technopradyumn@gmail.com">Email</a></p>
+      <a href="#" class="foot__top-link">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Core libraries + page scripts: deferred, so the page paints before any JS runs -->
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="assets/vendor/lenis.min.js"></script>
+  <script defer src="js/site-data.js?v=20261231e"></script>
+  <script defer src="js/a11y.js?v=20261231e"></script>
+  <script defer src="js/loader.js?v=20261231e"></script>
+  <script defer src="js/pagetrans.js?v=20261231e"></script>
+  <script defer src="js/line-sidebar.js?v=20261231e"></script>
+  <script defer src="js/script.js?v=20261231e"></script>
+  <script defer src="js/stone-fx.js?v=20261231e"></script>
+  <script defer src="js/ink.js?v=20261231e"></script>
+  <script defer src="js/autoplay.js?v=20261231e"></script>
+  <script defer src="js/textroll.js?v=20261231e"></script>
+
+  <!-- Performance tier + heavy sections on demand: each section's script (and three.js, for the 3D
+       ones) is only fetched and started when you scroll within about one screen of it, and only after
+       the loader has finished, so the intro never competes with the 3D setup. -->
+  <script>
+    /* Adaptive performance: one quality tier for the whole site, read by every scene.
+         high      strong desktops: full effects
+         balanced  standard laptops, modern phones + tablets: fewer particles / shells, lower resolution
+         low       budget phones, old laptops, software WebGL: simplest scenes, no costly filters
+       The first guess combines several signals (WebGL renderer, screen + pointer, memory, cores,
+       Save-Data). After that, real frame times decide, measured only while a 3D scene is on screen:
+       sustained slow frames step down (and then never back up during the visit, so it can't flicker);
+       a cautious guess that keeps hitting the display's refresh rate steps up once. The result is
+       remembered for the next visit. Scripts read window.__PERF and listen for "perftier";
+       CSS uses html.perf-low / perf-balanced / perf-high (and html.lite = anything below high).
+       ?perf=low|balanced|high pins a tier (for previews). */
+    (function () {
+      var NAMES = ["low", "balanced", "high"], KEY = "perf-tier-v1";
+      var html = document.documentElement, nav = navigator;
+      var mobile = matchMedia("(max-width: 900px), (pointer: coarse)").matches;
+      var gpu = "", hasGL = false;
+      try {
+        var gl = document.createElement("canvas").getContext("webgl");
+        if (gl) {
+          hasGL = true;
+          var ext = gl.getExtension("WEBGL_debug_renderer_info");
+          gpu = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : "";
+          var lose = gl.getExtension("WEBGL_lose_context");
+          if (lose) lose.loseContext();
+        }
+      } catch (e) { /* no WebGL */ }
+      var SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+      var WEAK = /mali-(4|t[678]|g(31|51|52|57)\b)|adreno[^0-9]*([34]\d\d|5[01]\d|61[0-3])\b|powervr|sgx|intel[^,]*hd graphics( [2-5]\d{3}\b|(?! ?\d))|intel[^,]*gma/i;
+      var STRONG = /nvidia|geforce|quadro|radeon (rx|pro)|radeon\(tm\) rx|apple m\d/i;
+      // the ceiling for this device class: phones / tablets stay at balanced (heat + battery)
+      var cap = !hasGL || SOFT.test(gpu) ? 0 : mobile ? 1 : 2;
+      var guess = !hasGL || SOFT.test(gpu) || WEAK.test(gpu) ? 0 : mobile ? 1 : STRONG.test(gpu) ? 2 : 1;
+      // memory / core counts only ever pull down (Brave randomises both, so it's skipped there)
+      if (!nav.brave && ((mobile && nav.deviceMemory && nav.deviceMemory <= 2) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 2))) guess = 0;
+      if (nav.connection && nav.connection.saveData) guess = Math.min(guess, 1);
+      var level = guess, canUp = guess < cap, pinned = false;
+      try {
+        var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+        if (saved && saved.gpu === gpu && Date.now() - saved.t < 14 * 864e5) { level = Math.min(saved.level, cap); canUp = level < cap; }
+      } catch (e) { /* storage blocked */ }
+      var forced = NAMES.indexOf(new URLSearchParams(location.search).get("perf"));
+      if (forced > -1) { level = forced; pinned = true; canUp = false; }
+
+      var P = window.__PERF = {
+        level: level, tier: NAMES[level], gpu: gpu, gl: hasGL, mobile: mobile,
+        // pick(low, balanced, high): the value for the current tier
+        pick: function (lo, mid, hi) { return [lo, mid, hi][P.level]; },
+        // a scene reports whether it's on screen + animating; frames are only measured while one is
+        active: function (key, on) {
+          if (!!users[key] === !!on) return;
+          users[key] = !!on;
+          if (on) quietUntil = performance.now() + 1000;        // skip shader compiles / first frames
+          var any = Object.keys(users).some(function (k) { return users[k]; });
+          if (any && !raf && !pinned) { last = 0; raf = requestAnimationFrame(loop); }
+          else if (!any && raf) { cancelAnimationFrame(raf); raf = 0; }
+        },
+      };
+      function apply() {
+        html.classList.toggle("lite", P.level < 2);
+        NAMES.forEach(function (n, i) { html.classList.toggle("perf-" + n, i === P.level); });
+      }
+      function set(next, why) {
+        var prev = P.level;
+        if (next === prev) return;
+        P.level = next; P.tier = NAMES[next];
+        apply();
+        try { localStorage.setItem(KEY, JSON.stringify({ level: next, gpu: gpu, t: Date.now() })); } catch (e) {}
+        quietUntil = performance.now() + 1500;
+        win = []; good = 0; slow = 0;
+        window.dispatchEvent(new CustomEvent("perftier", { detail: { level: next, tier: P.tier, prev: prev, why: why } }));
+      }
+      apply();
+
+      // frame monitor: 2 s windows of frame times while a scene is active
+      var users = {}, raf = 0, last = 0, quietUntil = 0, win = [], winMs = 0, good = 0, slow = 0, base = 1e9;
+      function loop(t) {
+        raf = requestAnimationFrame(loop);
+        var dt = last ? t - last : 0;
+        last = t;
+        if (!dt || dt > 250 || document.hidden || t < quietUntil) return;   // stalls (scene builds, tab switches) aren't "slow"
+        win.push(dt); winMs += dt;
+        if (winMs < 2000) return;
+        win.sort(function (a, b) { return a - b; });
+        var med = win[win.length >> 1], p90 = win[Math.floor(win.length * 0.9)];
+        base = Math.min(base, Math.max(med, 4));                // ≈ the display's frame interval
+        win = []; winMs = 0;
+        if (med > 40 && P.level > 0) { canUp = false; set(P.level - 1, "very-slow"); return; }
+        if (med > 25) { good = 0; if (++slow >= 2 && P.level > 0) { canUp = false; set(P.level - 1, "slow"); } return; }
+        slow = 0;
+        if (canUp && med <= base * 1.1 && p90 <= base * 1.3) {
+          good += 2000;
+          if (good >= 6000) { canUp = false; set(P.level + 1, "smooth"); }
+        } else good = 0;
+      }
+
+      var THREE = "assets/vendor/three.min.js";
+      var MAP = [[".jungle", ["js/jungle.js", "js/jungle-morph.js"]], [".me", ["js/wall.js", "js/head.js"]], [".reel", ["js/reel.js"]], [".lab", [THREE, "js/lab.js"]],
+                 [".why", ["js/why.js"]], [".svc", ["js/services.js"]], [".stack", ["js/stack.js"]], [".muse", ["js/muses.js"]], [".foot", [THREE, "js/foot.js"]]];
+      // without WebGL the three.js scenes can't run: skip downloading them (the sections stay as plain pages)
+      if (!P.gl) MAP.forEach(function (m) { m[1] = m[1].filter(function (s) { return [THREE, "js/lab.js", "js/foot.js"].indexOf(s) < 0; }); });
+      var cache = {};
+      function load(src) {
+        return cache[src] || (cache[src] = new Promise(function (res) {
+          var s = document.createElement("script");
+          s.src = src.indexOf("vendor/") > -1 ? src : src + "?v=20261231e"; s.onload = res; s.onerror = res;
+          document.head.appendChild(s);
+        }));
+      }
+      function arm() {
+        if (arm.done) return; arm.done = true;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            io.unobserve(e.target);
+            e.target.__deps.reduce(function (p, src) { return p.then(function () { return load(src); }); }, Promise.resolve())
+              .then(function () { if (window.ScrollTrigger) setTimeout(function () { ScrollTrigger.refresh(); }, 400); });
+          });
+        }, { rootMargin: P.level < 2 ? "60% 0px" : "100% 0px" });
+        MAP.forEach(function (m) { var el = document.querySelector(m[0]); if (el) { el.__deps = m[1]; io.observe(el); } });
+      }
+      // if loader.js never runs (blocked / failed to load), don't trap the visitor behind the black screen
+      setTimeout(function () {
+        var ld = document.querySelector(".loader:not(.is-done)");
+        if (!ld || ld.classList.contains("is-asking")) return;     // (waiting on the visitor's sound choice)
+        ld.classList.add("is-done");
+        if (window.__gateRelease) window.__gateRelease();       // give the page back to the keyboard too
+        document.body.classList.remove("is-loading");
+        window.dispatchEvent(new Event("loader:done"));
+      }, 12000);
+      function start() {
+        if (document.querySelector(".loader:not(.is-done)")) {
+          window.addEventListener("loader:done", arm, { once: true });
+          setTimeout(arm, 9000);                              // never wait forever
+        } else arm();
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+    })();
+  </script>
+</body>
+</html>
