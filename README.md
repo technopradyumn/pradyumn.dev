@@ -1,63 +1,63 @@
-# kevjsx-portfolio
+# Pradyumn.dev — Portfolio
 
-High-performance Rust static server serving a complete local copy of [kevjsx.in](https://kevjsx.in/) — all 20 pages, click-open project detail pages, interactive 3D scenes, paintings, and audio assets — from RAM with pre-compressed gzip.
+AI Engineer & Full-Stack Mobile Developer portfolio featuring **Bloomi** (main project, live on Google Play Store), **Lume**, **Resume IQ**, **CopyClip**, **Agentic AI System**, **AiToXr Mobile App**, and **EV Station Map**.
 
-## Project Structure
+## Repository Structure
 
 ```text
 .
-├── .cargo/
-│   └── config.toml            # Self-contained GNU target + bundled rust-lld config
-├── .cache/
-│   └── gz/                    # Pre-compressed gzip-9 asset cache (gitignored)
+├── Cargo.toml                 # Zero-dependency multi-threaded Rust static server
+├── .cargo/config.toml         # Self-contained GNU target + bundled rust-lld config
+├── src/                       # Modular Rust HTTP/1.1 server (RAM cache, gzip, Range, ETag)
+│   ├── main.rs
+│   ├── config.rs
+│   ├── cache.rs
+│   └── http.rs
 ├── scripts/
-│   ├── compress-assets.py     # Generates .cache/gz/ from public/
-│   └── start.bat              # One-click build & launch script (Windows)
-├── src/
-│   ├── main.rs                # CLI bootstrap, listener, and worker thread pool
-│   ├── config.rs              # MIME types, Cache-Control, compression rules
-│   ├── cache.rs               # Recursive loader, Arc<[u8]> RAM cache, clean-URL aliases
-│   └── http.rs                # HTTP/1.1 Keep-Alive, ETag/304, Range/206, gzip
-├── public/
-│   ├── index.html             # Main landing page
-│   ├── 404.html               # Custom 404 page
-│   ├── favicon.ico
-│   ├── robots.txt
-│   ├── sitemap.xml
-│   ├── css/                   # All 17 stylesheets
-│   ├── js/                    # All 23 application scripts
-│   ├── projects/              # /projects index + all 18 /projects/<slug> pages
-│   └── assets/                # Images, 3D models/textures, paintings, audio, vendor JS
-├── Cargo.toml
-├── .gitignore
-└── README.md
+│   ├── compress-assets.py     # Generates .cache/gz/ (gzip-9) from public/
+│   └── start.bat              # One-click Windows launcher for Rust server
+├── public/                    # Interactive WebGL/GSAP static portfolio served by Rust
+│   ├── index.html
+│   ├── css/
+│   ├── js/site-data.js        # Single source of truth for static site content
+│   ├── projects/              # Bloomi (9-screen gallery) + all 6 case studies
+│   └── assets/                # Only active Pradyumn & project assets (unused assets removed)
+└── web/                       # Modular Vite + React 18 + CSS Modules portfolio app
+    ├── index.html
+    ├── vite.config.js         # @/ aliases, CSS Modules, vendor chunking
+    ├── package.json
+    ├── public/assets/         # Minimal active media only
+    └── src/
+        ├── main.jsx
+        ├── App.jsx            # React Router + lazy/Suspense code-splitting
+        ├── styles/            # tokens.css & globals.css
+        ├── data/              # profile.js, projects.js, services.js, skills.js
+        ├── hooks/             # useDocumentTitle, useInView, usePointerTilt
+        ├── components/        # layout/ (Navbar, Footer) & ui/ (Button, SectionHeader)
+        ├── sections/          # Hero, ProjectReel, About (3D voxel), WhyMe, Services, Toolkit
+        └── pages/             # HomePage, ProjectsPage, ProjectDetailPage, NotFoundPage
 ```
 
 ## Quick Start
 
+### 1. Vite + React + CSS Modules (`web/`)
 ```powershell
-# 1. Pre-compress assets for gzip delivery
-python scripts/compress-assets.py
-
-# 2. Build the Rust release server (zero external crates)
-cargo +stable-x86_64-pc-windows-gnu build --release
-
-# 3. Run the server
-.\target\x86_64-pc-windows-gnu\release\kevjsx-portfolio.exe public 8000
+cd web
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # production build in web/dist/
 ```
 
-Or simply run:
-
+### 2. High-Performance Rust Server (`public/`)
 ```powershell
-.\scripts\start.bat
+.\scripts\start.bat   # http://localhost:8000 (RAM cache + gzip-9 + Keep-Alive + Range)
 ```
 
-Open **http://localhost:8000**.
-
-## Server Features
-
-- **RAM-cached assets (`Arc<[u8]>`)** — zero per-request disk I/O.
-- **Pre-compressed gzip-9** — automatically served when `Accept-Encoding: gzip` is present (`Vary: Accept-Encoding`).
-- **HTTP/1.1 Keep-Alive & `TCP_NODELAY`** — low-latency parallel asset delivery over a multi-threaded worker pool.
-- **Direct clean-URL routing** — `/projects` and `/projects/<slug>` return HTTP `200` directly without redirects.
-- **Conditional caching & media streaming** — `Cache-Control: immutable` for `/assets/`, `ETag` / `304 Not Modified`, HTTP `Range` (`206 Partial Content`) for `.mp3` audio, and custom `404.html`.
+## Featured Project Order
+1. **★ Bloomi** — Live on [Google Play Store](https://play.google.com/store/apps/details?id=com.bloomi.app.bloomi)
+2. **Lume** — Node.js video streaming backend
+3. **Resume IQ** — AI resume analyzer & ATS scorer
+4. **CopyClip** — 7-feature offline-first Play Store app
+5. **Agentic AI System** — Multi-LLM stateful LangGraph + MCP platform
+6. **AiToXr — Production Mobile App** — Real-time Flutter + WebSocket + AI
+7. **EV Station Map** — Real-time Android geolocation locator
