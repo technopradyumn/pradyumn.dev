@@ -143,8 +143,8 @@
     }
     await wait(0.4);
 
-    // Kev.jsx: the jungle drifts with the cursor
-    scene("Kev.jsx");
+    // Pradyumn.dev: the jungle drifts with the cursor
+    scene("Pradyumn.dev");
     await Promise.all([glide(topOf(".jungle"), 2.4), point(W() * 0.25, H() * 0.45, 2.4)]);
     await point(W() * 0.75, H() * 0.55, 2.2);
     await wait(0.3);

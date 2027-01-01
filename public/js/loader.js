@@ -1,5 +1,5 @@
 /* Loader (after Airtree's) — the screen starts green; as the page loads, the green shrinks into a wobbly
-   liquid dot that settles between the words "Binit" and "Design". At 100 % the dot turns into a star and
+   liquid dot that settles between the words "Pradyumn" and "Dev". At 100 % the dot turns into a star and
    the visitor picks sound on or off (that click is what lets the browser play the site's sounds); then
    the star bursts into the hero's stars: they fly out from the centre on curved paths and land exactly
    on the hero's own stars, which take over (and keep twinkling) as the page shows.

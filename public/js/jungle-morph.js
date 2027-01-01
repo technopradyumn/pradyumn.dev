@@ -1,5 +1,5 @@
 /* Branch morph lens — the React Bits "MorphSlider" melt shader (fbm displacement + RGB split),
-   ported to plain WebGL and pointed at the branches. Wherever the mouse goes in the Kev.jsx
+   ported to plain WebGL and pointed at the branches. Wherever the mouse goes in the Pradyumn.dev
    section a soft round lens opens: inside it the branches melt and warp, and turn from green to
    black ink with red/blue fringes. Faster mouse = bigger lens, stronger morph; it melts away about
    half a second after the mouse stops (so no ink is ever left frozen on the branches) or leaves.

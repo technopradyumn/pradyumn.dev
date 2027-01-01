@@ -1,8 +1,8 @@
 [package]
-name = "kevjsx-portfolio"
+name = "pradyumn-portfolio"
 version = "1.0.0"
 edition = "2021"
-description = "High-performance in-memory static server for the Binit Design (kevjsx.in) portfolio mirror"
+description = "High-performance in-memory static server for Pradyumn.dev portfolio"
 
 [profile.release]
 opt-level = 3

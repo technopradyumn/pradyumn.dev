@@ -39,7 +39,7 @@ Or manually:
 ```powershell
 python scripts/compress-assets.py
 cargo +stable-x86_64-pc-windows-gnu build --release
-.\target\x86_64-pc-windows-gnu\release\kevjsx-portfolio.exe public 8000
+.\target\x86_64-pc-windows-gnu\release\pradyumn-portfolio.exe public 8000
 ```
 
 Open **http://localhost:8000**.

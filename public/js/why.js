@@ -1,5 +1,5 @@
 /* Why me — a pinned section where scrolling steps through four reasons. The centre is a pixel grid:
-   each reason has its own pixel-art picture (three are Binit's face photos, crunched to a small
+   each reason has its own pixel-art picture (three are Pradyumn's face photos, crunched to a small
    palette with a black outline; the last is a pixel thumbs-up), and moving between steps sweeps a
    horizontal scan line down the grid, revealing the next picture row by row. */
 (() => {

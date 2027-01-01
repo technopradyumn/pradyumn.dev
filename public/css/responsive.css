@@ -5,7 +5,7 @@ img { max-width: 100%; }
 
 /* ===== Tablets in portrait: fill the hero instead of leaving it empty ===== */
 @media (min-width: 641px) and (max-width: 1024px) and (orientation: portrait) {
-  /* the phones' stacked composition (Binit over Design, a big stone across "Design"), scaled up: on one line
+  /* the phones' stacked composition (Pradyumn over Dev, a big stone across "Dev"), scaled up: on one line
      the title and its stone only filled the top 40% and left an empty band above the copy */
   .hero__title { flex-direction: column; align-items: center; line-height: .85; top: clamp(120px, 12svh, 170px); font-size: 21vw; }
   .hero__copy {

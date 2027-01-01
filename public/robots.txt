@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kevjsx.in/sitemap.xml
+Sitemap: https://pradyumn-dev.vercel.app/sitemap.xml

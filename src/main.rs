@@ -28,7 +28,7 @@ fn main() {
     let load_ms = t0.elapsed().as_secs_f64() * 1000.0;
 
     println!(
-        "kevjsx-portfolio server ready in {:.1} ms — {} routes cached from '{}' ({:.2} MB raw, {:.2} MB gzip)",
+        "pradyumn-portfolio server ready in {:.1} ms — {} routes cached from '{}' ({:.2} MB raw, {:.2} MB gzip)",
         load_ms,
         site.files.len(),
         public_dir.display(),

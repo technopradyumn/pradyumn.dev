@@ -1,7 +1,7 @@
-/* Footer scene — Binit at his desk, out in the open: a meadow of rolling grassy mounds and shallow
+/* Footer scene — Pradyumn at his desk, out in the open: a meadow of rolling grassy mounds and shallow
    pools under a pale sky (after a reference of a man working at a desk in a field). The grass is real
    fibre ("shell" fur over the terrain) and takes the site's theme colour: red after the lab's ending,
-   green otherwise. Binit is a collage: his photo cut-out (assets/head.webp) on a 3D body in a black
+   green otherwise. Pradyumn is a collage: his photo cut-out (assets/head.webp) on a 3D body in a black
    hoodie, typing away. The camera drifts with the mouse
    and his head leans toward the cursor. */
 (async () => {
@@ -307,7 +307,7 @@ float gh(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); 
   box(0.04, 0.4, 0.04, 0.3, 0.4, -0.7, black);
   await pause();
 
-  /* ---------- Binit: a 3D body in a hoodie + his photo ---------- */
+  /* ---------- Pradyumn: a 3D body in a hoodie + his photo ---------- */
   // fabric: fine knit + soft folds bent into the normal, and a little sheen at grazing angles
   const hoodie = new THREE.MeshStandardMaterial({ color: lin("#2c2c31"), roughness: 0.85, metalness: 0 });
   hoodie.onBeforeCompile = (sh) => {

@@ -171,7 +171,7 @@
   .jungle__social, .jungle__vlabel--follow { display: none; }
 }
 
-/* "Kev.jsx" — serif name, mono file extension in the site green */
+/* "Pradyumn.dev" — serif name, mono file extension in the site green */
 .jungle__title { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 5.4vw, 88px); letter-spacing: -0.02em; }
 .jungle__ext { font-family: var(--mono); font-size: .42em; font-weight: 500; letter-spacing: 0; color: #23b97f; margin-left: .08em; }
 

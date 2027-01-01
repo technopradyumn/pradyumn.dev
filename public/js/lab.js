@@ -1631,7 +1631,7 @@ void main() {
   frame(performance.now());
   if (section.dataset.active !== undefined) { show(+section.dataset.active); frame(performance.now()); }
 
-  // Binit's local time (Patna, IST), top right
+  // Pradyumn's local time (IST), top right
   const clock = section.querySelector("[data-lab-time]");
   const ist = new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
   const tickClock = () => { clock.textContent = `${ist.format(new Date())} IST`; };
