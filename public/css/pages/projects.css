@@ -276,7 +276,7 @@ main, .foot { position: relative; }
 }
 .sheet__close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .sheet__close:hover { background: rgba(255, 255, 255, .08); transform: rotate(90deg); }
-.sheet__scroll { scrollbar-width: none; -ms-overflow-style: none; position: relative; flex: 1; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.sheet__scroll { outline: none; scrollbar-width: none; -ms-overflow-style: none; position: relative; flex: 1; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 .sheet__scroll::-webkit-scrollbar { display: none; }   /* still scrolls (wheel, touch, keys), just no bar */
 /* the pixel rings behind the title (pixfield.js); they fade out towards the preview */
 .sheet__bgfx {

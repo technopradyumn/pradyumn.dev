@@ -126,6 +126,8 @@ html.theme-red .reel__eyebrow > span { color: #c42a19; }
 
 @media (max-width: 640px) {
   .reel { padding-top: 90px; }
+  .reel__top { gap: 12px; align-items: center; }
+  .reel__eyebrow { white-space: nowrap; letter-spacing: .08em; }
   .reel__hint { display: none; }
   .reel__carousel { height: 46vh; min-height: 340px; margin-top: 0; }
   .flex-carousel__title { font-size: 21px; }

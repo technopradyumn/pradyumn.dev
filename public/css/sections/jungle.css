@@ -201,7 +201,8 @@
 .jungle__vlabel--legal { text-decoration: none; }
 .jungle__vlabel--legal:hover { color: #23b97f; }
 @media (max-width: 760px) {
-  .jungle__rail { top: 90px; bottom: 30px; gap: 16px; }
+  .jungle__rail { top: 96px; bottom: 30px; gap: 16px; }
+  .jungle__rail-foot { padding-top: 8px; }
   .jungle__follow { display: none; }
 }
 /* `.jungle button { font: inherit }` was overriding the small label type — restore it */

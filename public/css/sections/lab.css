@@ -145,7 +145,7 @@ html.lab-dusk .nav::before { opacity: 0; }
 
 .lab__pill {
   position: absolute;
-  z-index: 3;
+  z-index: 5;
   top: 108px;
   left: 50%;
   transform: translateX(-50%);
@@ -158,6 +158,10 @@ html.lab-dusk .nav::before { opacity: 0; }
   letter-spacing: .06em;
   text-transform: uppercase;
   white-space: nowrap;
+}
+.lab__pill svg {
+  background: rgba(251, 251, 250, .88);
+  border-radius: 50%;
 }
 
 .lab__time {
@@ -189,17 +193,17 @@ html.lab-dusk .nav::before { opacity: 0; }
   cursor: pointer;
   transition: color .2s, border-color .2s;
 }
-.lab__callout--top { top: 20%; left: 57%; }
-.lab__callout--left { top: 38%; left: 13%; }
-.lab__callout--bottom { top: 77%; left: 58%; }
+.lab__callout--top { top: 15%; left: 60%; }
+.lab__callout--left { top: 47%; left: 2.4vw; }
+.lab__callout--bottom { top: auto; bottom: 196px; left: 54%; }
 .lab__callout.is-on { color: #23b97f; border-color: #23b97f; }
 
 .lab__box {
   position: absolute;
   z-index: 3;
-  top: 30%;
-  right: 8%;
-  width: 230px;
+  top: 28%;
+  right: 2.4vw;
+  width: 220px;
   padding: 8px 10px 12px;
   border: 1.5px solid var(--lab-ink);
   background: #fbfbfa;
@@ -280,7 +284,7 @@ html.lab-dusk .nav::before { opacity: 0; }
   z-index: 6;
   left: 0;
   top: 0;
-  width: 300px;
+  width: 272px;
   padding: 8px 8px 12px;
   background: #fff;
   border: 1.5px solid var(--lab-ink);
@@ -303,14 +307,14 @@ html.lab-dusk .nav::before { opacity: 0; }
 }
 .lab__card-meta { margin-top: 10px; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; opacity: .6; }
 .lab__card-title { margin-top: 4px; font-family: var(--sans); font-size: 20px; font-weight: 500; letter-spacing: -0.02em; }
-.lab__card-link { display: inline-block; margin-top: 8px; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid currentColor; }
+.lab__card-link { display: inline-block; margin-top: 8px; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 @media (max-width: 900px) {
   .lab__callout, .lab__box, .lab__wires, .lab__threads, .lab__time { display: none; }
   .lab__pill { display: none; }
   .lab__about { left: 16px; right: 16px; width: auto; }
 }
-.lab__pill-label { padding: 4px 6px; border: 1.5px solid var(--lab-ink); }
+.lab__pill-label { padding: 4px 8px; border: 1.5px solid var(--lab-ink); background: rgba(251, 251, 250, .92); }
 .lab__thumb.has-img { background-size: contain; background-position: center; background-repeat: no-repeat; }
 .lab__stage { cursor: pointer; }
 

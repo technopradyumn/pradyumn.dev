@@ -1109,13 +1109,15 @@ mat3 brkRot(vec3 a, float t) {
       // the card's size only changes with its content (show) or the window (resize): measured then, not every frame
       if (!cardSize) cardSize = { w: card.offsetWidth, h: card.offsetHeight };
       const cw = cardSize.w, ch = cardSize.h;
-      // open to the right unless the marker is far right (never over the big title on the left)
-      // (project 4 has its own box on the right, so its card opens to the left instead)
-      let cx = s.x < w * 0.62 && active !== 3 ? s.x + 34 : s.x - cw - 34;
-      cx = Math.max(w * 0.34, Math.min(cx, w - cw - 16));
-      const cy = Math.min(Math.max(s.y - ch / 2, 110), h - ch - 20);
-      setStyle(card, "left", `${Math.round(cx)}px`);
-      setStyle(card, "top", `${Math.round(cy)}px`);
+      if (w > 900) {
+        // open clear of the big left title, the right-side .lab__box, and the bottom-right .lab__about panel
+        let cx = s.x < w * 0.56 ? s.x + 36 : s.x - cw - 36;
+        cx = Math.max(Math.min(w * 0.3, 330), Math.min(cx, w - cw - 260));
+        const maxY = Math.max(120, h - ch - 190);
+        const cy = Math.min(Math.max(s.y - ch / 2, 180), maxY);
+        setStyle(card, "left", `${Math.round(cx)}px`);
+        setStyle(card, "top", `${Math.round(cy)}px`);
+      }
     }
   }
 

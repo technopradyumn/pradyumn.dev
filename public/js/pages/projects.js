@@ -588,6 +588,7 @@
       void panel.offsetWidth;                          // start the slide from below
       sheet.classList.add("is-open");
       panel.focus({ preventScroll: true });
+      scroller.focus({ preventScroll: true });
     } else if (i !== current) {
       swap(i);
     }
@@ -635,6 +636,16 @@
   document.addEventListener("keydown", (e) => {
     if (sheet.hidden) return;
     if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    // Allow PageDown / PageUp / Home / End to scroll the modal even when focus is on the dialog shell
+    if ((e.key === "PageDown" || e.key === "PageUp" || e.key === "Home" || e.key === "End") && document.activeElement === panel) {
+      e.preventDefault();
+      const step = Math.round(scroller.clientHeight * 0.85);
+      if (e.key === "PageDown") scroller.scrollBy({ top: step, behavior: reduce ? "auto" : "smooth" });
+      else if (e.key === "PageUp") scroller.scrollBy({ top: -step, behavior: reduce ? "auto" : "smooth" });
+      else if (e.key === "Home") scroller.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      else scroller.scrollTo({ top: scroller.scrollHeight, behavior: reduce ? "auto" : "smooth" });
+      return;
+    }
     if (e.key !== "Tab") return;
     // keep Tab inside the window
     const f = [...panel.querySelectorAll("a[href], button:not([disabled])")].filter((el) => el.offsetParent);

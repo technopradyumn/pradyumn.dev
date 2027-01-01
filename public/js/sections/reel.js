@@ -228,7 +228,7 @@ void main() {
   caption.hidden = true;
   caption.innerHTML = `<span class="flex-carousel__title" aria-hidden="true"></span>
     <span class="flex-carousel__count" aria-hidden="true"><span class="flex-carousel__digits"></span><span class="flex-carousel__slash">/</span><span>${String(ITEMS.length).padStart(2, "0")}</span></span>
-    <a class="flex-carousel__link" target="_blank" rel="noopener">Open live site ↗</a>`;
+    <a class="flex-carousel__link" href="${esc(ITEMS[0]?.url || "/projects")}" target="_blank" rel="noopener">Open live site ↗</a>`;
   const live = document.createElement("div");
   live.className = "flex-carousel__live";
   live.setAttribute("aria-live", "polite");
