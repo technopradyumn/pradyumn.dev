@@ -33,28 +33,34 @@ video {
   }
   .me__top,
   .me__bottom {
-    left: 16px;
-    right: 16px;
-    gap: 14px;
+    position: relative;
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    gap: 12px;
     flex-direction: column;
     align-items: flex-start;
   }
-  .me__top {
-    top: 76px;
-  }
-  .me__bottom {
-    bottom: 20px;
-  }
   .me__caption {
+    position: relative;
+    top: auto;
     bottom: auto;
-    top: calc(50% + min(31vh, 42vw));
+    left: auto;
+    transform: none;
   }
   .me__facts {
-    gap: 14px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
   }
   .me__stage {
-    width: min(82vw, 48svh);
+    flex: 1 1 0;
+    min-height: 140px;
+    max-height: 36svh;
+    width: auto;
+    max-width: 100%;
   }
   .svc__head,
   .svc__intro,

@@ -131,12 +131,87 @@ html.theme-red .me__eyebrow span { color: #c42a19; }
 .me__facts b { font-family: var(--serif); font-weight: 400; font-size: 20px; color: var(--ink); }
 
 @media (max-width: 760px) {
-  .me__top { top: 84px; }
   .me__meta { display: none; }
-  .me__stage { width: 92vw; }
-  .me__caption { bottom: 200px; }
-  .me__bottom { flex-direction: column; align-items: flex-start; gap: 18px; }
-  .me__facts { gap: 22px; }
+  .me__sticky {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 72px 16px max(18px, env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+  .me__top {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    flex: 0 0 auto;
+    padding-bottom: 10px;
+  }
+  .me__strip {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    flex: 0 0 auto;
+    margin-inline: -16px;
+    height: 34px;
+  }
+  .me__frame { display: none; }
+  .me__stage {
+    flex: 1 1 0;
+    min-height: 140px;
+    max-height: 36svh;
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 1;
+    align-self: center;
+    margin-block: auto;
+  }
+  .me__canvas,
+  .me__voxel-canvas,
+  .me__voxel-fallback {
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .me__caption {
+    position: relative;
+    left: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
+    flex: 0 0 auto;
+    align-self: center;
+    text-align: center;
+    font-size: 16px;
+  }
+  .me__bottom {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 12px;
+  }
+  .me__copy {
+    max-width: 100%;
+    font-size: clamp(14.5px, 3.8vw, 17px);
+    line-height: 1.32;
+  }
+  .me__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    font-size: 11px;
+  }
+  .me__facts b {
+    font-size: 15px;
+    line-height: 1.15;
+  }
 }
 
 /* ---------- Proof wall: columns that scroll at different speeds around the head ---------- */
@@ -207,6 +282,17 @@ html.theme-red .me__eyebrow span { color: #c42a19; }
   .me__strip-track { display: flex; gap: 10px; width: max-content; animation: me-marquee 38s linear infinite; }
   .me__strip-track span { padding: 8px 12px; border: 1px solid var(--rule); font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; background: rgba(255, 255, 255, .5); }
   .me__strip-track span.is-proj { border-color: #23b97f; }
+}
+@media (max-width: 760px) {
+  .me__strip {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    flex: 0 0 auto;
+    margin-inline: -16px;
+    height: 34px;
+  }
 }
 @keyframes me-marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .me__strip-track { animation: none; } }

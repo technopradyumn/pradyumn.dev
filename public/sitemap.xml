@@ -2,92 +2,92 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://pradyumn-dev.vercel.app/</loc>
+    <loc>https://technopradyumn.vercel.app/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://pradyumn-dev.vercel.app/assets/og-image.jpg</image:loc>
+      <image:loc>https://technopradyumn.vercel.app/assets/og-image.jpg</image:loc>
       <image:title>Pradyumn — AI Engineer &amp; Full-Stack Mobile Developer</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://pradyumn-dev.vercel.app/projects</loc>
+    <loc>https://technopradyumn.vercel.app/projects</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://pradyumn-dev.vercel.app/assets/projects/bloomi.webp</image:loc>
+      <image:loc>https://technopradyumn.vercel.app/assets/projects/bloomi.webp</image:loc>
       <image:title>Bloomi — Main Project Live on Google Play Store</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://pradyumn-dev.vercel.app/projects/bloomi</loc>
+    <loc>https://technopradyumn.vercel.app/projects/bloomi</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://pradyumn-dev.vercel.app/assets/projects/bloomi.webp</image:loc>
+      <image:loc>https://technopradyumn.vercel.app/assets/projects/bloomi.webp</image:loc>
       <image:title>Bloomi Health &amp; Wellness App</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://pradyumn-dev.vercel.app/projects/lume-video-backend</loc>
+    <loc>https://technopradyumn.vercel.app/projects/lume-video-backend</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://pradyumn-dev.vercel.app/assets/projects/lume-video-backend.webp</image:loc>
+      <image:loc>https://technopradyumn.vercel.app/assets/projects/lume-video-backend.webp</image:loc>
       <image:title>Lume — Video Sharing Backend</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://pradyumn-dev.vercel.app/projects/resume-iq</loc>
+    <loc>https://technopradyumn.vercel.app/projects/resume-iq</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://pradyumn-dev.vercel.app/assets/projects/resume-iq.webp</image:loc>
+      <image:loc>https://technopradyumn.vercel.app/assets/projects/resume-iq.webp</image:loc>
       <image:title>Resume IQ — AI Resume Analyzer &amp; ATS Scorer</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://pradyumn-dev.vercel.app/projects/copyclip</loc>
+    <loc>https://technopradyumn.vercel.app/projects/copyclip</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://pradyumn-dev.vercel.app/assets/projects/copyclip.webp</image:loc>
+      <image:loc>https://technopradyumn.vercel.app/assets/projects/copyclip.webp</image:loc>
       <image:title>CopyClip — Offline-First Productivity App</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://pradyumn-dev.vercel.app/projects/agentic-ai-platform</loc>
+    <loc>https://technopradyumn.vercel.app/projects/agentic-ai-platform</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://pradyumn-dev.vercel.app/assets/projects/agentic-ai-platform.webp</image:loc>
+      <image:loc>https://technopradyumn.vercel.app/assets/projects/agentic-ai-platform.webp</image:loc>
       <image:title>Agentic AI System — Multi-LLM Stateful Agent Platform</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://pradyumn-dev.vercel.app/projects/aitoxr-mobile-app</loc>
+    <loc>https://technopradyumn.vercel.app/projects/aitoxr-mobile-app</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://pradyumn-dev.vercel.app/assets/projects/aitoxr-mobile-app.webp</image:loc>
+      <image:loc>https://technopradyumn.vercel.app/assets/projects/aitoxr-mobile-app.webp</image:loc>
       <image:title>AiToXr — Production Mobile App</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://pradyumn-dev.vercel.app/projects/ev-station-map</loc>
+    <loc>https://technopradyumn.vercel.app/projects/ev-station-map</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
-      <image:loc>https://pradyumn-dev.vercel.app/assets/projects/ev-station-map.webp</image:loc>
+      <image:loc>https://technopradyumn.vercel.app/assets/projects/ev-station-map.webp</image:loc>
       <image:title>EV Station Map — Real-Time Android Locator</image:title>
     </image:image>
   </url>

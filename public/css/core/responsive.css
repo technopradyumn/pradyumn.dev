@@ -27,7 +27,7 @@ img { max-width: 100%; }
   .scroll-cue { bottom: 16px; }
 
   .jungle__title { font-size: clamp(44px, 14vw, 64px); }
-  .me__copy { font-size: 16px; }
+  .me__copy { font-size: clamp(14.5px, 3.8vw, 16px); }
   .lab__title { font-size: clamp(40px, 12.5vw, 56px); top: 96px; }
   .lab__about { bottom: 24px; }
   .lab__about-body { font-size: 12px; }

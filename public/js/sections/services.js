@@ -26,10 +26,10 @@
   /* ---------- the ring of words: each service has its own (all the same length, so the ring keeps its
      size); when the service changes the letters scramble round the ring and settle on the new words ---------- */
   const PHRASES = [
-    "portfolios · layouts · landing pages · stores · ",
-    "html · css · javascript · react · fast builds · ",
-    "logos · colours · typography · design systems · ",
-    "motion · scroll stories · three.js · webgl 3d · ",
+    "agents · langgraph · mcp servers · tool use ·   ",
+    "rag · qdrant · embeddings · openai · claude ·   ",
+    "flutter · dart · websockets · play store · ai · ",
+    "fastapi · redis · docker · postgres · apis ·    ",
   ];
   const WORDS = PHRASES[0];
   const letters = [...WORDS].map((ch, i) => {
