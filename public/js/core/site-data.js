@@ -74,7 +74,7 @@ window.SITE_DATA = {
     phone: "+91 94532 83619",
     phoneTel: "+919453283619",
     whatsapp: "919453283619",
-    address: "Orai, UP, India",
+    address: "Uttar Pradesh, India",
   },
 
   socials: [

@@ -1,6 +1,6 @@
 # Pradyumn.dev — AI Engineer & Full-Stack Mobile Developer
 
-> Portfolio of Pradyumn, an Anthropic-certified AI Engineer and Full-Stack Mobile Developer based in Orai, UP, India. Currently building AI-native mobile products at AiToXr.
+> Portfolio of Pradyumn, an Anthropic-certified AI Engineer and Full-Stack Mobile Developer based in Uttar Pradesh, India. Currently building AI-native mobile products at AiToXr.
 
 ## Highlights
 - **Role:** Mobile App Developer at AiToXr (Sep 2025 – Present; Intern Feb 2025 – Aug 2025)
@@ -26,7 +26,6 @@
 
 ## Contact
 - Email: technopradyumn@gmail.com
-- Phone / WhatsApp: +91 94532 83619
 - GitHub: https://github.com/technopradyumn
 - LinkedIn: https://www.linkedin.com/in/technopradyumn/
 - Sitemap: https://technopradyumn.vercel.app/sitemap.xml
