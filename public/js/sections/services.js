@@ -282,7 +282,7 @@ void main() {
       .fromTo(items, { yPercent: 90, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, ease: "power3.out", stagger: 0.1, duration: 0.55 }, 0.1)
       .fromTo(progressEl, { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, ease: "power2.out", duration: 0.6 }, 0.2)
       .fromTo(section.querySelector(".svc__bignum"), { yPercent: 45, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, ease: "power2.out", duration: 0.9 }, 0.1)
-      .fromTo(section.querySelector(".svc__details"), { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: "power2.out", duration: 0.5 }, 0.45);
+      .fromTo(section.querySelector(".svc__details"), { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, ease: "power2.out", duration: 0.45 }, 0.12);
 
     const rise = (targets, trigger, opts = {}) => gsap.fromTo(targets, { y: 50, autoAlpha: 0, ...opts.from }, {
       y: 0, autoAlpha: 1, ease: "power2.out", stagger: 0.12, ...opts.to,
