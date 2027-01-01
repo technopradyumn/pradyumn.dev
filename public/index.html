@@ -90,23 +90,27 @@
   <!-- fonts load without blocking the first paint (system fonts show until they arrive) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400..700&family=Architects+Daughter&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400..700&family=Architects+Daughter&display=swap" /></noscript>
-  <link rel="stylesheet" href="css/style.css?v=20270101b" />
-  <link rel="stylesheet" href="css/line-sidebar.css?v=20270101b" />
-  <link rel="stylesheet" href="css/jungle.css?v=20270101b" />
-  <link rel="stylesheet" href="css/head.css?v=20270101b" />
-  <link rel="stylesheet" href="css/reel.css?v=20270101b" />
-  <link rel="stylesheet" href="css/lab.css?v=20270101b" />
-  <link rel="stylesheet" href="css/why.css?v=20270101b" />
-  <link rel="stylesheet" href="css/svc.css?v=20270101b" />
-  <link rel="stylesheet" href="css/stack.css?v=20270101b" />
-  <link rel="stylesheet" href="css/muse.css?v=20270101b" />
-  <link rel="stylesheet" href="css/foot.css?v=20270101b" />
-  <link rel="stylesheet" href="css/blend.css?v=20270101b" />
-  <link rel="stylesheet" href="css/loader.css?v=20270101b" />
-  <link rel="stylesheet" href="css/autoplay.css?v=20270101b" />
-  <link rel="stylesheet" href="css/textroll.css?v=20270101b" />
-  <link rel="stylesheet" href="css/ambient-3d.css?v=20270101b" />
-  <link rel="stylesheet" href="css/responsive.css?v=20270101b" />
+  <link rel="stylesheet" href="css/core/style.css?v=20270101i" />
+  <link rel="stylesheet" href="css/layout/line-sidebar.css?v=20270101b" />
+  <link rel="stylesheet" href="css/sections/jungle.css?v=20270101b" />
+  <link rel="stylesheet" href="css/sections/head.css?v=20270101b" />
+  <link rel="stylesheet" href="css/sections/reel.css?v=20270101b" />
+  <link rel="stylesheet" href="css/sections/lab.css?v=20270101b" />
+  <link rel="stylesheet" href="css/sections/why.css?v=20270101b" />
+  <link rel="stylesheet" href="css/sections/svc.css?v=20270101b" />
+  <link rel="stylesheet" href="css/sections/stack.css?v=20270101f" />
+  <link rel="stylesheet" href="css/sections/muse.css?v=20270101b" />
+  <link rel="stylesheet" href="css/layout/foot.css?v=20270101k" />
+  <link rel="stylesheet" href="css/core/blend.css?v=20270101b" />
+  <link rel="stylesheet" href="css/layout/loader.css?v=20270101h" />
+  <link rel="stylesheet" href="css/layout/autoplay.css?v=20270101b" />
+  <link rel="stylesheet" href="css/components/textroll.css?v=20270101b" />
+  <link rel="stylesheet" href="css/sections/ambient-3d.css?v=20270101i" />
+  <link rel="stylesheet" href="css/core/responsive.css?v=20270101b" />
+  <link rel="stylesheet" href="css/core/responsive-all.css?v=20270101d" />
+  <meta name="google-site-verification" content="LJ1ZDt7zk3IW-h7bxRQLFCtE72eG2IikAUriHkAuCQc" />
+  <meta name="keywords" content="Pradyumn, AI Engineer, Full-Stack Mobile Developer, LangGraph, RAG, FastAPI, Flutter, Bloomi, CopyClip, Resume IQ, Lume, Agentic AI, AiToXr" />
+  <meta name="twitter:creator" content="@technopradyumn" />
 </head>
 <body class="is-loading">
   <!-- without JavaScript there's no loader to dismiss: skip it -->
@@ -641,7 +645,7 @@
   <footer class="foot" id="contact">
     <div class="foot__top">
       <p class="foot__xy" aria-hidden="true">X <span data-foot-x>0.00</span><br />Y <span data-foot-y>0.00</span></p>
-      <a class="foot__mail" href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener">View GitHub →</a>
+      <a class="foot__mail" href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener">Contact Me →</a>
     </div>
 
     <h2 class="foot__title">
@@ -651,7 +655,7 @@
     </h2>
 
     <div class="foot__frame">
-      <canvas class="foot__canvas" role="img" aria-label="A 3D scene: Pradyumn working at a desk out in a meadow of grassy mounds and shallow pools"></canvas>
+      <canvas class="foot__canvas" role="img" aria-label="Interactive 3D scene: Pradyumn working at a desk in a meadow of grassy mounds and shallow pools"></canvas>
       <p class="foot__caption">AI Engineer &amp; Full-Stack Mobile Developer · Indra Nagar, Orai, UP, India. <a href="https://wa.me/919453283619?text=Hi%20Pradyumn%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20work%20with%20you." target="_blank" rel="noopener" class="foot__cta">Contact Me</a></p>
     </div>
 
@@ -670,17 +674,17 @@
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="assets/vendor/lenis.min.js"></script>
-  <script defer src="js/site-data.js?v=20270101b"></script>
-  <script defer src="js/a11y.js?v=20270101b"></script>
-  <script defer src="js/loader.js?v=20270101b"></script>
-  <script defer src="js/pagetrans.js?v=20270101b"></script>
-  <script defer src="js/line-sidebar.js?v=20270101b"></script>
-  <script defer src="js/script.js?v=20270101b"></script>
-  <script defer src="js/stone-fx.js?v=20270101b"></script>
-  <script defer src="js/ink.js?v=20270101b"></script>
-  <script defer src="js/autoplay.js?v=20270101b"></script>
-  <script defer src="js/textroll.js?v=20270101b"></script>
-  <script defer src="js/ambient-3d.js?v=20270101b"></script>
+  <script defer src="js/core/site-data.js?v=20270101b"></script>
+  <script defer src="js/core/a11y.js?v=20270101b"></script>
+  <script defer src="js/layout/loader.js?v=20270101h"></script>
+  <script defer src="js/core/pagetrans.js?v=20270101b"></script>
+  <script defer src="js/layout/line-sidebar.js?v=20270101b"></script>
+  <script defer src="js/core/script.js?v=20270101g"></script>
+  <script defer src="js/effects/stone-fx.js?v=20270101b"></script>
+  <script defer src="js/effects/ink.js?v=20270101b"></script>
+  <script defer src="js/layout/autoplay.js?v=20270101b"></script>
+  <script defer src="js/effects/textroll.js?v=20270101b"></script>
+  <script defer src="js/sections/ambient-3d.js?v=20270101i"></script>
 
   <!-- Performance tier + heavy sections on demand: each section's script (and three.js, for the 3D
        ones) is only fetched and started when you scroll within about one screen of it, and only after
@@ -782,15 +786,15 @@
       }
 
       var THREE = "assets/vendor/three.min.js";
-      var MAP = [[".jungle", ["js/jungle.js", "js/jungle-morph.js"]], [".me", ["js/wall.js", THREE, "js/head.js"]], [".reel", ["js/reel.js"]], [".lab", [THREE, "js/lab.js"]],
-                 [".why", ["js/why.js"]], [".svc", ["js/services.js"]], [".stack", ["js/stack.js"]], [".muse", ["js/muses.js"]], [".foot", [THREE, "js/foot.js"]]];
+      var MAP = [[".jungle", ["js/sections/jungle.js", "js/sections/jungle-morph.js"]], [".me", ["js/sections/wall.js", THREE, "js/sections/head.js"]], [".reel", ["js/sections/reel.js"]], [".lab", [THREE, "js/sections/lab.js"]],
+                 [".why", ["js/sections/why.js"]], [".svc", ["js/sections/services.js"]], [".stack", ["js/sections/stack.js"]], [".muse", ["js/sections/muses.js"]], [".foot", [THREE, "js/layout/foot.js"]]];
       // without WebGL the three.js scenes can't run: skip downloading them (the sections stay as plain pages)
-      if (!P.gl) MAP.forEach(function (m) { m[1] = m[1].filter(function (s) { return [THREE, "js/head.js", "js/lab.js", "js/foot.js"].indexOf(s) < 0; }); });
+      if (!P.gl) MAP.forEach(function (m) { m[1] = m[1].filter(function (s) { return [THREE, "js/sections/head.js", "js/sections/lab.js", "js/layout/foot.js"].indexOf(s) < 0; }); });
       var cache = {};
       function load(src) {
         return cache[src] || (cache[src] = new Promise(function (res) {
           var s = document.createElement("script");
-          s.src = src.indexOf("vendor/") > -1 ? src : src + "?v=20270101b"; s.onload = res; s.onerror = res;
+          s.src = src.indexOf("vendor/") > -1 ? src : src + "?v=20270101o"; s.onload = res; s.onerror = res;
           document.head.appendChild(s);
         }));
       }

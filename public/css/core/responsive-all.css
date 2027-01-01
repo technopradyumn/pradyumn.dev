@@ -1,0 +1,149 @@
+/* Seamless all-device responsive polish (additive only — zero desktop visual change).
+   Covers small phones (320–480px), phones (481–640px), tablets (641–1024px),
+   laptops (1025–1440px), and large/ultrawide displays (1441px+). */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+/* Keep full-bleed WebGL/hover loupe canvases (like Stone.png) unclipped */
+.hero__stone-fx {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* Touch & small mobile (<= 640px) */
+@media (max-width: 640px) {
+  .nav {
+    padding-inline: 16px;
+  }
+  .nav__cta {
+    display: none;
+  }
+  .hero__copy {
+    padding-inline: 16px;
+    max-width: 100%;
+  }
+  .me__top,
+  .me__bottom {
+    left: 16px;
+    right: 16px;
+    gap: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .me__top {
+    top: 76px;
+  }
+  .me__bottom {
+    bottom: 20px;
+  }
+  .me__caption {
+    bottom: auto;
+    top: calc(50% + min(31vh, 42vw));
+  }
+  .me__facts {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .me__stage {
+    width: min(82vw, 48svh);
+  }
+  .svc__head,
+  .svc__intro,
+  .svc__steps,
+  .svc__faq {
+    padding-inline: 16px;
+  }
+  .foot__bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .loader__enter {
+    top: calc(50% + 52px);
+    gap: 8px;
+  }
+  .loader__go {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+}
+
+/* Very small phones (<= 400px) */
+@media (max-width: 400px) {
+  .loader__words {
+    font-size: 19px;
+    column-gap: 32px;
+  }
+  .hero__lead {
+    font-size: 15px;
+  }
+  .hero__sub {
+    font-size: 13px;
+  }
+}
+
+/* Tablets (641px – 1024px) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .me__top,
+  .me__bottom {
+    left: 32px;
+    right: 32px;
+  }
+  .me__stage {
+    width: min(56vh, 66vw);
+  }
+  .me__facts {
+    gap: 20px;
+  }
+  .svc__panel {
+    max-width: 100%;
+  }
+}
+
+/* Laptops & short viewports (height <= 760px) */
+@media (max-height: 760px) and (min-width: 900px) {
+  .me__top {
+    top: 74px;
+  }
+  .me__bottom {
+    bottom: 20px;
+  }
+  .me__stage {
+    width: min(50vh, 520px);
+  }
+  .me__caption {
+    bottom: 112px;
+  }
+}
+
+/* Large desktops & ultrawides (>= 1600px) */
+@media (min-width: 1600px) {
+  .me__stage {
+    width: min(60vh, 720px);
+  }
+  .me__top,
+  .me__bottom {
+    left: max(4.5vw, calc((100vw - 1680px) / 2));
+    right: max(4.5vw, calc((100vw - 1680px) / 2));
+  }
+}
+
+/* Safe-area insets for notched phones */
+@supports (padding: max(0px)) {
+  .nav {
+    padding-top: env(safe-area-inset-top);
+  }
+  .foot__bar {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+}

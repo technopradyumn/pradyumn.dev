@@ -1,0 +1,190 @@
+/* ---------- Ambient movable & scroll-reactive 3D sculpted elements ---------- */
+.amb3d {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.amb3d__item {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+  opacity: var(--alpha, 0.72);
+  transition: opacity 0.25s ease;
+}
+
+.amb3d__item:hover {
+  opacity: 1;
+}
+
+.amb3d__item:active {
+  cursor: grabbing;
+  opacity: 1;
+}
+
+/* 1. Six-face translucent glass cube */
+.amb3d__cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.amb3d__face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(17, 19, 18, 0.2);
+  background: linear-gradient(135deg, rgba(62, 211, 154, 0.26), rgba(255, 255, 255, 0.14));
+  backdrop-filter: blur(4px);
+  box-shadow: inset 0 0 18px rgba(62, 211, 154, 0.16);
+  border-radius: 3px;
+}
+
+.amb3d__face--f { transform: translateZ(calc(var(--size) * 0.5)); }
+.amb3d__face--b { transform: rotateY(180deg) translateZ(calc(var(--size) * 0.5)); }
+.amb3d__face--r { transform: rotateY(90deg) translateZ(calc(var(--size) * 0.5)); }
+.amb3d__face--l { transform: rotateY(-90deg) translateZ(calc(var(--size) * 0.5)); }
+.amb3d__face--t { transform: rotateX(90deg) translateZ(calc(var(--size) * 0.5)); }
+.amb3d__face--d { transform: rotateX(-90deg) translateZ(calc(var(--size) * 0.5)); }
+
+/* 2. Gyroscopic double orbital ring */
+.amb3d__gyro {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.amb3d__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(21, 122, 82, 0.34);
+  box-shadow: 0 0 22px rgba(62, 211, 154, 0.18), inset 0 0 14px rgba(62, 211, 154, 0.1);
+}
+
+.amb3d__ring--inner {
+  inset: 18%;
+  border-style: dashed;
+  border-color: rgba(17, 19, 18, 0.24);
+  transform: rotateX(68deg);
+}
+
+.amb3d__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18%;
+  height: 18%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 30% 30%, #8ff0a8, #157a52);
+  box-shadow: 0 0 14px rgba(62, 211, 154, 0.6);
+}
+
+/* 3. Sculpted mint crystal / octahedron gem */
+.amb3d__crystal {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.amb3d__facet {
+  position: absolute;
+  inset: 8%;
+  background: linear-gradient(150deg, rgba(143, 240, 168, 0.55), rgba(21, 122, 82, 0.18));
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  box-shadow: 0 12px 24px rgba(21, 122, 82, 0.14);
+}
+
+.amb3d__facet--a { transform: rotate(45deg) translateZ(calc(var(--size) * 0.14)); }
+.amb3d__facet--b { transform: rotate(45deg) rotateY(90deg); background: linear-gradient(150deg, rgba(62, 211, 154, 0.42), rgba(17, 19, 18, 0.12)); }
+.amb3d__facet--c { transform: rotate(45deg) rotateX(90deg); opacity: 0.7; }
+
+/* 4. Voxel mini-cluster (3 stacked micro-cubes) */
+.amb3d__cluster {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.amb3d__vox {
+  position: absolute;
+  border-radius: 3px;
+  border: 1px solid rgba(17, 19, 18, 0.22);
+  background: linear-gradient(145deg, rgba(62, 211, 154, 0.45), rgba(21, 122, 82, 0.16));
+  box-shadow: 0 8px 18px rgba(17, 19, 18, 0.08);
+}
+
+.amb3d__vox--1 { width: 46%; height: 46%; left: 6%; top: 44%; transform: translateZ(10px); }
+.amb3d__vox--2 { width: 40%; height: 40%; left: 48%; top: 20%; transform: translateZ(-8px); background: linear-gradient(145deg, rgba(255, 255, 255, 0.6), rgba(62, 211, 154, 0.22)); }
+.amb3d__vox--3 { width: 28%; height: 28%; left: 32%; top: 6%; transform: translateZ(18px); background: linear-gradient(145deg, rgba(17, 19, 18, 0.52), rgba(62, 211, 154, 0.3)); }
+
+/* 5. Wireframe cross reticle */
+.amb3d__cross {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.amb3d__cross::before,
+.amb3d__cross::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: rgba(21, 122, 82, 0.45);
+  border-radius: 999px;
+}
+.amb3d__cross::before { width: 100%; height: 1.5px; transform: translate(-50%, -50%); }
+.amb3d__cross::after  { width: 1.5px; height: 100%; transform: translate(-50%, -50%); }
+
+/* 6. Organic 3D branching tree (layered ink + mint contour twigs) */
+.amb3d__tree {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 18px 28px rgba(17, 45, 34, 0.12));
+}
+.amb3d__tree path {
+  fill: none;
+  stroke: rgba(17, 19, 18, 0.28);
+  stroke-linecap: round;
+}
+.amb3d__tree path.twig-mint {
+  stroke: rgba(21, 122, 82, 0.44);
+}
+.amb3d__tree circle {
+  fill: rgba(62, 211, 154, 0.72);
+}
+
+/* Keep phones crisp & uncluttered */
+@media (max-width: 720px) {
+  .amb3d__item--hide-sm {
+    display: none;
+  }
+  .amb3d__item {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amb3d {
+    display: none;
+  }
+}

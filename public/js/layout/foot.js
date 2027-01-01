@@ -286,221 +286,121 @@ float gh(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); 
   box(0.05, 0.74, 0.72, 0.755, 0.37, 0, wood);
   box(1.46, 0.5, 0.025, 0, 0.47, 0.25, wood);                       // modesty panel
   box(1.46, 0.035, 0.035, 0, 0.72, 0.34, wood);                     // apron
-  // monitor (seen from behind, turned toward him), keyboard, mouse
+  // Brushed aluminum Mac Studio Display (with Pradyumn logo on back) + Mac Studio cube + silver keyboard/mouse
+  const alu = new THREE.MeshStandardMaterial({ color: lin("#d4d6d9"), roughness: 0.28, metalness: 0.72 });
+  const aluDark = new THREE.MeshStandardMaterial({ color: lin("#9aa0a6"), roughness: 0.36, metalness: 0.65 });
+  const monLogoTex = (() => {
+    const c = document.createElement("canvas");
+    c.width = 512; c.height = 320;
+    const x = c.getContext("2d");
+    x.fillStyle = "#d8dade"; x.fillRect(0, 0, 512, 320);
+    // Subtle brushed highlight
+    const g = x.createLinearGradient(0, 0, 512, 320);
+    g.addColorStop(0, "rgba(255,255,255,0.35)");
+    g.addColorStop(0.5, "rgba(255,255,255,0.02)");
+    g.addColorStop(1, "rgba(0,0,0,0.08)");
+    x.fillStyle = g; x.fillRect(0, 0, 512, 320);
+    // Crisp mint-accented Pradyumn "P." logo emblem (instead of Apple logo)
+    x.fillStyle = "#111312";
+    x.beginPath(); x.arc(256, 134, 42, 0, Math.PI * 2); x.fill();
+    x.fillStyle = "#3ed39a";
+    x.font = "700 48px Georgia, serif";
+    x.textAlign = "center"; x.textBaseline = "middle";
+    x.fillText("P", 256, 136);
+    x.fillStyle = "#111312";
+    x.font = "600 26px 'Segoe UI', Arial, sans-serif";
+    x.fillText("PRADYUMN", 256, 210);
+    x.fillStyle = "#157a52";
+    x.font = "600 13px monospace";
+    x.fillText("STUDIO · DEV", 256, 236);
+    const t = new THREE.CanvasTexture(c);
+    t.encoding = THREE.sRGBEncoding;
+    t.anisotropy = 4;
+    return t;
+  })();
+  const monBackMat = new THREE.MeshStandardMaterial({ map: monLogoTex, roughness: 0.3, metalness: 0.45 });
+
   const mon = new THREE.Group();
-  mon.position.set(-0.4, 0.78, -0.02);
-  mon.rotation.y = -0.62;
+  mon.position.set(-0.38, 0.78, -0.02);
+  mon.rotation.y = -0.58;
   scene.add(mon);
   const add = (parent, geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
-  add(mon, new THREE.BoxGeometry(0.6, 0.36, 0.03), black, 0, 0.36, 0);
-  add(mon, new THREE.BoxGeometry(0.2, 0.14, 0.04), black, 0, 0.34, 0.03);
-  add(mon, new THREE.BoxGeometry(0.05, 0.22, 0.03), black, 0, 0.13, 0.05);
-  add(mon, new THREE.BoxGeometry(0.2, 0.012, 0.15), black, 0, 0.006, 0.03);
-  const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.32), new THREE.MeshBasicMaterial({ color: 0xdfe8f0 }));
-  glow.position.set(0, 0.36, -0.016);
+  // Display body + branded rear plate facing viewer
+  add(mon, new THREE.BoxGeometry(0.64, 0.40, 0.028), alu, 0, 0.39, 0);
+  const logoPlate = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.38), monBackMat);
+  logoPlate.position.set(0, 0.39, 0.0155);
+  mon.add(logoPlate);
+  // Sleek L-stand
+  add(mon, new THREE.BoxGeometry(0.14, 0.09, 0.024), aluDark, 0, 0.34, 0.022);
+  add(mon, new THREE.BoxGeometry(0.10, 0.25, 0.018), alu, 0, 0.13, 0.036);
+  add(mon, new THREE.BoxGeometry(0.22, 0.014, 0.16), alu, 0, 0.007, 0.03);
+  // Glowing screen facing Pradyumn
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.60, 0.36), new THREE.MeshBasicMaterial({ color: 0xe6f2ee }));
+  glow.position.set(0, 0.39, -0.0155);
   glow.rotation.y = Math.PI;
   mon.add(glow);
-  box(0.42, 0.018, 0.14, 0.2, 0.789, -0.1, black, 0.12);           // keyboard
-  box(0.05, 0.02, 0.08, 0.52, 0.789, -0.1, black);                  // mouse
+
+  // Mac Studio compact aluminum cube beside the monitor
+  const mac = new THREE.Group();
+  mac.position.set(-0.02, 0.78, 0.12);
+  mac.rotation.y = -0.22;
+  scene.add(mac);
+  add(mac, new THREE.BoxGeometry(0.19, 0.095, 0.19), alu, 0, 0.0475, 0);
+  add(mac, new THREE.BoxGeometry(0.184, 0.012, 0.184), black, 0, 0.006, 0);
+  // Subtle mint power LED dot on front of Mac Studio
+  const led = new THREE.Mesh(new THREE.SphereGeometry(0.006, 8, 8), new THREE.MeshBasicMaterial({ color: 0x3ed39a }));
+  led.position.set(0.06, 0.026, -0.096);
+  mac.add(led);
+  // Tiny "P" emblem on top of Mac Studio
+  const macLogo = new THREE.Mesh(new THREE.CircleGeometry(0.028, 24), new THREE.MeshBasicMaterial({ color: 0x157a52 }));
+  macLogo.rotation.x = -Math.PI / 2;
+  macLogo.position.set(0, 0.096, 0);
+  mac.add(macLogo);
+
+  box(0.42, 0.014, 0.13, 0.2, 0.787, -0.1, alu, 0.12);              // silver Magic Keyboard
+  box(0.05, 0.016, 0.085, 0.52, 0.788, -0.1, alu);                  // silver Magic Mouse
   // the chair back, behind him
   box(0.5, 0.46, 0.06, 0.3, 0.8, -0.74, black, -0.05);
   box(0.04, 0.4, 0.04, 0.3, 0.4, -0.7, black);
   await pause();
 
-  /* ---------- Pradyumn: a 3D body in a hoodie + his photo ---------- */
-  // fabric: fine knit + soft folds bent into the normal, and a little sheen at grazing angles
-  const hoodie = new THREE.MeshStandardMaterial({ color: lin("#2c2c31"), roughness: 0.85, metalness: 0 });
-  hoodie.onBeforeCompile = (sh) => {
-    sh.vertexShader = sh.vertexShader
-      .replace("#include <common>", "#include <common>\nvarying vec3 vOP;")
-      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvOP = position;");
-    sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", `#include <common>
-varying vec3 vOP;
-float fh(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
-float fn(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(mix(fh(i), fh(i + vec3(1, 0, 0)), f.x), mix(fh(i + vec3(0, 1, 0)), fh(i + vec3(1, 1, 0)), f.x), f.y),
-             mix(mix(fh(i + vec3(0, 0, 1)), fh(i + vec3(1, 0, 1)), f.x), mix(fh(i + vec3(0, 1, 1)), fh(i + vec3(1, 1, 1)), f.x), f.y), f.z); }`)
-      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
-  float fk = fn(vOP * 900.0) * 0.35 + fn(vOP * 26.0) * 0.65;
-  vec3 fd = vec3(dFdx(fk), dFdy(fk), 0.0);
-  normal = normalize(normal - (fd.x * normalize(dFdx(-vViewPosition)) + fd.y * normalize(dFdy(-vViewPosition))) * 0.9);`)
-      .replace("#include <dithering_fragment>", `#include <dithering_fragment>
-  float fr = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 3.0);
-  gl_FragColor.rgb += vec3(0.09, 0.09, 0.1) * fr;`);
-  };
-  hoodie.customProgramCacheKey = () => "foot-hoodie";
-  const rib = hoodie.clone();
-  const skin = new THREE.MeshStandardMaterial({ color: lin("#b47c5e"), roughness: 0.62 });
-  const cord = new THREE.MeshStandardMaterial({ color: lin("#2a2a2e"), roughness: 0.8 });
-  const tip = new THREE.MeshStandardMaterial({ color: lin("#e8e6e0"), roughness: 0.4, metalness: 0.3 });
+  // Remove the mismatched fake 3D torso/hoodie/hands; show Pradyumn's clean full 3D voxel bust
+  // seated directly behind the desk in the real 3D meadow world.
   const man = new THREE.Group();
-  man.position.x = 0.18;
+  man.position.x = 0.22;
   scene.add(man);
-  const addMesh = (geo, m, parent = man) => {
-    const mesh = new THREE.Mesh(geo, m);
-    mesh.castShadow = mesh.receiveShadow = true;
-    parent.add(mesh);
-    return mesh;
-  };
-  // a tube swept along a curve, with its radius (and squash) varying along the way
-  function sweep(points, radius, { seg = 40, rad = 18, squash = () => 1, cap = true } = {}) {
-    const curve = new THREE.CatmullRomCurve3(points);
-    const frames = curve.computeFrenetFrames(seg, false);
-    const pos = [], idx = [];
-    for (let i = 0; i <= seg; i += 1) {
-      const t = i / seg, c = curve.getPointAt(t), r = radius(t), q = squash(t);
-      const N = frames.normals[i], B = frames.binormals[i];
-      for (let j = 0; j <= rad; j += 1) {
-        const a = (j / rad) * Math.PI * 2;
-        const x = Math.cos(a) * r, y = Math.sin(a) * r * q;
-        pos.push(c.x + N.x * x + B.x * y, c.y + N.y * x + B.y * y, c.z + N.z * x + B.z * y);
-      }
-    }
-    for (let i = 0; i < seg; i += 1) for (let j = 0; j < rad; j += 1) {
-      const a = i * (rad + 1) + j, b = a + rad + 1;
-      idx.push(a, b, a + 1, b, b + 1, a + 1);
-    }
-    if (cap) {                                                     // round the far end
-      const end = curve.getPointAt(1), ci = pos.length / 3;
-      const dir = curve.getTangentAt(1).multiplyScalar(radius(1) * 0.6);
-      pos.push(end.x + dir.x, end.y + dir.y, end.z + dir.z);
-      const last = seg * (rad + 1);
-      for (let j = 0; j < rad; j += 1) idx.push(last + j, ci, last + j + 1);
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setIndex(idx);
-    g.computeVertexNormals();
-    return g;
-  }
   const Z = -0.42;
-
-  // torso: lofted superellipse rings — narrow waist, fuller chest, sloped shoulders rounding into the neck,
-  // with soft vertical folds below the chest
-  {
-    const ROWS = 34, COLS = 48, Y0 = 0.58, Y1 = 1.085;
-    const pos = [], idx = [];
-    const se = (c, n) => Math.sign(c) * Math.pow(Math.abs(c), 2 / n);
-    for (let i = 0; i <= ROWS; i += 1) {
-      const t = i / ROWS, y = Y0 + (Y1 - Y0) * t;
-      let a, b;
-      if (t < 0.78) {
-        const u = t / 0.78;
-        a = 0.132 + 0.026 * Math.sin(u * Math.PI * 0.62) + 0.014 * u * u;  // waist → chest → shoulders
-        b = 0.105 + 0.03 * Math.sin(u * Math.PI * 0.8);
-      } else {
-        const u = (t - 0.78) / 0.22, k = Math.sqrt(Math.max(0, 1 - u * u));
-        a = 0.062 + (0.172 - 0.062) * Math.pow(k, 0.8);                        // shoulders curve over to the neck
-        b = 0.06 + (0.11 - 0.06) * k;
-      }
-      const lean = t * 0.045;
-      for (let j = 0; j <= COLS; j += 1) {
-        const th = (j / COLS) * Math.PI * 2, c = Math.cos(th), sn = Math.sin(th);
-        const fold = 1 + 0.018 * Math.sin(th * 9 + t * 4) * (1 - smoothT(0.45, 0.75, t)) + 0.01 * Math.sin(th * 23) * (1 - t);
-        const n = 2.7 - t * 0.5;
-        pos.push(se(c, n) * a * fold, y, Z + 0.03 + lean + se(sn, n) * b * fold);
-      }
-    }
-    for (let i = 0; i < ROWS; i += 1) for (let j = 0; j < COLS; j += 1) {
-      const a = i * (COLS + 1) + j, b = a + COLS + 1;
-      idx.push(a, a + 1, b, b, a + 1, b + 1);
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setIndex(idx);
-    g.computeVertexNormals();
-    addMesh(g, hoodie);
-  }
-  function smoothT(a, b, x) { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
-
-  // neck, ribbed collar, the folded hood lying behind it, drawstrings
-  addMesh(new THREE.CylinderGeometry(0.042, 0.048, 0.06, 20), skin).position.set(0, 1.09, Z + 0.075);
-  const collar = addMesh(new THREE.TorusGeometry(0.066, 0.016, 10, 32), rib);
-  collar.position.set(0, 1.075, Z + 0.075);
-  collar.rotation.x = Math.PI / 2 + 0.25;
-  const hood = addMesh(sweep(
-    [V(-0.085, 1.05, Z + 0.06), V(-0.08, 1.08, Z - 0.01), V(0, 1.09, Z - 0.05), V(0.08, 1.08, Z - 0.01), V(0.085, 1.05, Z + 0.06)],
-    (t) => 0.018 + Math.sin(t * Math.PI) * 0.02, { squash: () => 0.5, cap: false, seg: 36 }), hoodie);
-  hood.castShadow = true;
-  for (const sx of [-1, 1]) {
-    const x0 = sx * 0.035, z0 = Z + 0.13;
-    addMesh(sweep([V(x0, 1.06, z0), V(x0 + sx * 0.006, 0.99, z0 + 0.03), V(x0 + sx * 0.012, 0.92, z0 + 0.045)], () => 0.0035, { rad: 6, seg: 12 }), cord);
-    addMesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.018, 8), tip).position.set(x0 + sx * 0.013, 0.91, z0 + 0.047);
-  }
-
-  // arms: shoulder → elbow (out and down) → wrist (forward onto the keyboard), sleeves ending in ribbed cuffs
   const KEY_Y = 0.803;
   const hands = [];
-  for (const sx of [-1, 1]) {
-    const sh = V(sx * 0.148, 1.0, Z + 0.05);
-    const el = V(sx * 0.215, 0.85, Z + 0.17);
-    const wr = V(sx * 0.11 + 0.02, 0.815, Z + 0.3);
-    addMesh(sweep([sh.clone().add(V(-sx * 0.03, 0.02, 0)), sh, el, wr], (t) => (t < 0.15 ? 0.052 + t * 0.08 : 0.064 - t * 0.024), { squash: (t) => 0.92 + t * 0.06, seg: 44 }), hoodie);
-    const cuff = addMesh(new THREE.CylinderGeometry(0.041, 0.043, 0.035, 18), rib);
-    const fwd = wr.clone().sub(el).normalize();
-    cuff.position.copy(wr).addScaledVector(fwd, -0.004);
-    cuff.quaternion.setFromUnitVectors(V(0, 1, 0), fwd);
-    // the hand: a palm and four fingers resting on the keys, the thumb tucked under
-    const hand = new THREE.Group();
-    hand.position.copy(wr).addScaledVector(fwd, 0.02);
-    hand.lookAt(hand.position.clone().add(V(fwd.x, 0, fwd.z)));
-    man.add(hand);
-    const palm = addMesh(new THREE.SphereGeometry(1, 16, 12), skin, hand);
-    palm.scale.set(0.036, 0.014, 0.04);
-    palm.position.set(0, -0.004, 0.03);
-    const fingers = [];
-    for (let k = 0; k < 4; k += 1) {
-      const f = new THREE.Group();
-      f.position.set((k - 1.5) * 0.017 * -sx, -0.004, 0.064);
-      hand.add(f);
-      const len = [0.032, 0.036, 0.035, 0.028][k];
-      const seg = addMesh(sweep([V(0, 0, 0), V(0, -0.004, len * 0.55), V(0, -0.014, len)], () => 0.0072, { rad: 8, seg: 8 }), skin, f);
-      seg.castShadow = false;
-      fingers.push({ f, ph: k * 1.7 + (sx > 0 ? 0.8 : 0) });
-    }
-    const thumb = addMesh(sweep([V(sx * -0.026, -0.006, 0.02), V(sx * -0.034, -0.012, 0.045), V(sx * -0.03, -0.016, 0.062)], () => 0.0085, { rad: 8, seg: 8 }), skin, hand);
-    thumb.castShadow = false;
-    hands.push({ hand, fingers, y: hand.position.y });
-  }
 
-  // the portrait: a cut-out of his photo, standing upright and always facing the camera
-  // assets/head.webp is a 1536×1024 cut-out (transparent around the head); use just the head's box,
-  // x 382–1134, y 18–954 px, which ends at the chin
-  // the photo becomes an ImageBitmap made from the file's bytes, decoded off the main thread (an <img>
-  // is decoded on the main thread the moment it's uploaded); the portrait stays hidden until it's in
   const headTex = new THREE.Texture();
   headTex.encoding = THREE.sRGBEncoding;
   headTex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-  headTex.repeat.set((1134 - 382) / 1536, (954 - 18) / 1024);
-  headTex.offset.set(382 / 1536, 1 - 954 / 1024);
-  const loadHeadImg = () => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = "assets/head.webp"; });
+  const loadHeadImg = () => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = "assets/pradyumn-voxel.webp"; });
   (window.createImageBitmap
-    ? fetch("assets/head.webp").then((r) => r.blob()).then((b) => createImageBitmap(b, { premultiplyAlpha: "none" })).catch(loadHeadImg)
+    ? fetch("assets/pradyumn-voxel.webp").then((r) => r.blob()).then((b) => createImageBitmap(b, { premultiplyAlpha: "none" })).catch(loadHeadImg)
     : loadHeadImg()
   ).then((pic) => {
     headTex.image = pic;
     if (!(pic instanceof HTMLImageElement)) {
-      // a bitmap can't be flipped on upload, so its rows run top-down: the crop is flipped instead
       headTex.flipY = false;
-      headTex.repeat.y = -(954 - 18) / 1024;
-      headTex.offset.y = 954 / 1024;
+      headTex.repeat.set(1, -1);
+      headTex.offset.set(0, 1);
     }
     headTex.needsUpdate = true;
     head.visible = true;
     shadowDirty = true;
     render();
   }, () => {});
-  const HEAD_H = 0.33, HEAD_W = HEAD_H * ((1134 - 382) / (954 - 18));
+  const HEAD_H = 0.62, HEAD_W = HEAD_H * (905 / 927);
   const headMat = new THREE.MeshBasicMaterial({ map: headTex, transparent: true, alphaTest: 0.08, depthWrite: true, fog: false, toneMapped: false });
-  const headPivot = new THREE.Group();                // at the neck, so it leans from there
-  headPivot.position.set(0, 1.075, Z + 0.1);
+  const headPivot = new THREE.Group();
+  headPivot.position.set(0, 0.78, Z + 0.06);
   man.add(headPivot);
   const head = new THREE.Mesh(new THREE.PlaneGeometry(HEAD_W, HEAD_H), headMat);
-  head.visible = false;                                 // (until the photo is decoded, above)
-  head.position.set(0, HEAD_H * 0.5 - 0.005, 0);        // chin just over the collar
+  head.visible = false;
+  head.position.set(0, HEAD_H * 0.5, 0);
   headPivot.add(head);
-  // a soft contact shadow for the portrait onto the chair / body
   const headShadow = new THREE.Mesh(new THREE.PlaneGeometry(HEAD_W, HEAD_H), new THREE.MeshBasicMaterial({ visible: false }));
   headShadow.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: headTex, alphaTest: 0.5 });
   headShadow.castShadow = true;

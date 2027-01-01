@@ -51,6 +51,7 @@
   releaseGate = window.__gateRelease = window.__a11y ? window.__a11y.isolate(loader) : null;
 
   const bg = loader.querySelector(".loader__bg");
+  const blobSvg = loader.querySelector(".loader__blob");
   const blob = loader.querySelector(".loader__blob path");
   const words = loader.querySelector(".loader__words");
   const star = loader.querySelector(".loader__star");
@@ -60,7 +61,10 @@
   const DOT = 9;                                            // the settled dot's radius (px)
 
   let W = 0, H = 0, cx = 0, cy = 0, cover = 1;
-  const size = () => { W = innerWidth; H = innerHeight; cx = W / 2; cy = H / 2; cover = Math.hypot(cx, cy) * 1.03; };   // just past the corners: the zoom is visible from the first frame
+  const size = () => {
+    W = innerWidth; H = innerHeight; cx = W / 2; cy = H / 2; cover = Math.hypot(cx, cy) * 1.03;
+    if (blobSvg) blobSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  };   // lock SVG user space to exact CSS px so dot/star/words share one center
   size();
   window.addEventListener("resize", size);
 
@@ -137,8 +141,8 @@
     countWrap.style.opacity = "0";
     const g = window.gsap;
     if (g) {
-      g.to(blob, { scale: 0, svgOrigin: `${cx} ${cy}`, duration: 0.35, ease: "power2.in" });
-      g.fromTo(star, { scale: 0, rotate: -120 }, { scale: 1, rotate: 0, duration: 0.55, ease: "back.out(2.2)", delay: 0.1, onComplete: askSound });
+      g.to(blob, { scale: 0, svgOrigin: `${cx} ${cy}`, transformOrigin: "50% 50%", duration: 0.35, ease: "power2.in" });
+      g.fromTo(star, { scale: 0, rotate: -120, transformOrigin: "50% 50%" }, { scale: 1, rotate: 0, duration: 0.55, ease: "back.out(2.2)", delay: 0.1, onComplete: askSound });
       g.to(star, { rotate: 45, scale: 0.8, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 0.9 });   // it twinkles while it waits
     } else { blob.style.display = "none"; star.style.transform = "none"; askSound(); }
   }

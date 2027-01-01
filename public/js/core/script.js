@@ -269,10 +269,8 @@
     // (re-running the grain filter every frame is costly: the low tier just sets its final value)
     .to(grain, { scale: 38, duration: perf.level === 0 ? 0 : 2, ease: "power2.out", onUpdate: setGrain }, 0.7)
     .from(".hero__stone", { opacity: 0, y: 80, scale: 0.9, duration: 1.6, ease: "power3.out" }, 1)
-    .from(".hero__copy p", { y: 24, opacity: 0, duration: 0.9, stagger: 0.15 }, 1.2)
-    .from(".hero__meta", { y: 20, opacity: 0, duration: 0.8 }, 1.4)
+    .from(".hero__copy p", { y: 24, opacity: 0, duration: 0.9, stagger: 0.15 }, 1.2);
     // (the stars arrive with the loader's burst: loader.js flies them in)
-    .from(".scroll-cue", { opacity: 0, duration: 0.8 }, 1.8);
 
   /* ---------- Stone gentle float ---------- */
   gsap.to(".hero__stone", { y: "-=14", rotate: 1.5, duration: 3.2, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 2.6 });

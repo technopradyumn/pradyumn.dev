@@ -358,7 +358,7 @@
   // a new quality tier changes the resolution: rebuild the layers at the new size
   window.addEventListener("perftier", () => { renderedFor = ""; resize(); });
 
-  section.querySelector(".jungle__scroll").addEventListener("click", () => {
+  section.querySelector(".jungle__scroll")?.addEventListener("click", () => {
     const top = section.offsetTop + section.offsetHeight;
     if (window.lenis) window.lenis.scrollTo(top, { duration: 1.4 });
     else window.scrollTo({ top, behavior: "smooth" });
@@ -366,15 +366,17 @@
   /* ---------- Sound switch: the site's one sound is the face assembling (head.js); this switch turns it
      on or off (window.__sound). It starts as the visitor chose on the loader ("Enter with sound" / without). ---------- */
   const sound = section.querySelector(".jungle__vlabel--sound");
-  const showSound = (on) => sound.setAttribute("aria-pressed", String(on));
-  sound.addEventListener("click", () => {
-    const on = sound.getAttribute("aria-pressed") !== "true";
-    window.__sound = on;
-    try { localStorage.setItem("site-sound", on ? "1" : "0"); } catch (e) {}
-    showSound(on);
-  });
-  window.addEventListener("sound:change", (e) => showSound(e.detail));
-  if (window.__sound === true) showSound(true);
+  if (sound) {
+    const showSound = (on) => sound.setAttribute("aria-pressed", String(on));
+    sound.addEventListener("click", () => {
+      const on = sound.getAttribute("aria-pressed") !== "true";
+      window.__sound = on;
+      try { localStorage.setItem("site-sound", on ? "1" : "0"); } catch (e) {}
+      showSound(on);
+    });
+    window.addEventListener("sound:change", (e) => showSound(e.detail));
+    if (window.__sound === true) showSound(true);
+  }
 
   section.__jungle = { layers, stage };              // shared with jungle-morph.js
 

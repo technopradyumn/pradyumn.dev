@@ -1,0 +1,32 @@
+# Pradyumn.dev — AI Engineer & Full-Stack Mobile Developer
+
+> Portfolio of Pradyumn, an Anthropic-certified AI Engineer and Full-Stack Mobile Developer based in Indra Nagar, Orai, Jalaun, UP, India. Currently building AI-native mobile products at AiToXr.
+
+## Highlights
+- **Role:** Mobile App Developer at AiToXr (Sep 2025 – Present; Intern Feb 2025 – Aug 2025)
+- **Education:** B.Tech CSE, Chandigarh Engineering College, Mohali (2025, 7.58 CGPA)
+- **Certifications:** Anthropic (AI Fundamentals & Production LLM Systems), Full-Stack Generative & Agentic AI (LangChain, LangGraph, MCP Servers, PyTorch, Docker)
+- **Impact:** Built Bloomi (live on Google Play Store), shipped CopyClip solo to Google Play Store, reduced support queries by ~30%, cut perceived AI latency by ~60% with streaming LLM inference, 99.9% Razorpay success rate
+
+## Core Skills
+- **AI & Backend:** Python, LangGraph, LangChain, OpenAI / Gemini / Claude APIs, RAG Pipelines, Prompt Engineering, MCP Servers, FastAPI, Qdrant, ChromaDB, Pinecone, Redis RQ, Docker, PyTorch, Ollama
+- **Mobile:** Flutter, Dart, Kotlin, Jetpack Compose, Bloc / Provider, Clean Architecture, WebSockets, AES Encryption, Razorpay, Firebase, Supabase, Google Play Store Publishing
+- **Data & DevOps:** Node.js, Express, MongoDB, PostgreSQL, Neo4j, JWT Auth, GitHub Actions CI/CD
+
+## Pages & Projects
+- [Home](https://pradyumn-dev.vercel.app/): Full interactive portfolio with 3D scenes, services, toolkit, and contact
+- [All Projects](https://pradyumn-dev.vercel.app/projects): Complete project index in order
+- [Bloomi (Main Project · Live on Play Store)](https://pradyumn-dev.vercel.app/projects/bloomi): All-in-one health & wellness app with guided workouts, voice cues, food diary, water tracker, Google Fit sync, and body metrics — [Google Play Store](https://play.google.com/store/apps/details?id=com.bloomi.app.bloomi)
+- [Lume](https://pradyumn-dev.vercel.app/projects/lume-video-backend): Production Node.js video streaming backend with JWT auth, Cloudinary, and Mongoose aggregation pipelines
+- [Resume IQ](https://pradyumn-dev.vercel.app/projects/resume-iq): AI resume analyzer and ATS compatibility scorer
+- [CopyClip](https://pradyumn-dev.vercel.app/projects/copyclip): 7-feature offline-first productivity super-app shipped solo to Google Play Store
+- [Agentic AI System](https://pradyumn-dev.vercel.app/projects/agentic-ai-platform): Multi-LLM stateful LangGraph agent platform with RAG, MCP Servers, and Ollama local inference
+- [AiToXr Mobile App](https://pradyumn-dev.vercel.app/projects/aitoxr-mobile-app): Production cross-platform Flutter app with encrypted WebSocket chat, Razorpay payments, FCM push, and streaming AI assistant
+- [EV Station Map](https://pradyumn-dev.vercel.app/projects/ev-station-map): Real-time EV charging station locator Android app using Google Maps API
+
+## Contact
+- Email: technopradyumn@gmail.com
+- Phone / WhatsApp: +91 94532 83619
+- GitHub: https://github.com/technopradyumn
+- LinkedIn: https://www.linkedin.com/in/technopradyumn/
+- Sitemap: https://pradyumn-dev.vercel.app/sitemap.xml

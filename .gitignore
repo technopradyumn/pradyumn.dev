@@ -1,5 +1,9 @@
-/target/
-/.cache/
+node_modules/
+.next/
+out/
+rust-server/target/
+.cache/
 *.log
 .DS_Store
 Thumbs.db
+next-env.d.ts

@@ -14,39 +14,42 @@
 }
 @keyframes loader-failsafe { to { visibility: hidden; opacity: 0; pointer-events: none; } }
 .loader__bg { position: absolute; inset: 0; background: var(--l-paper); }
-.loader__blob { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.loader__blob path { fill: var(--l-green); }
+.loader__blob { position: fixed; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.loader__blob path { fill: var(--l-green); transform-box: fill-box; transform-origin: center center; }
 
 /* the two words symmetrically either side of the exact screen center dot/star */
 .loader__words {
-  position: absolute;
+  position: fixed;
   left: 50%;
   top: 50%;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   column-gap: var(--gap, 44px);
-  width: min(92vw, 560px);
+  width: min(92vw, 640px);
   font: 400 clamp(20px, 1.8vw, 28px)/1 var(--serif);
   letter-spacing: -0.01em;
   white-space: nowrap;
   opacity: 0;
   transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 .loader__words span:first-child { justify-self: end; text-align: right; }
 .loader__words span:last-child { justify-self: start; text-align: left; }
 .loader__star {
-  position: absolute;
+  position: fixed;
   left: 50%;
   top: 50%;
-  width: 18px;
-  height: 18px;
-  margin: -9px 0 0 -9px;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
   fill: var(--l-ink);
   transform: scale(0);
+  transform-origin: center center;
+  pointer-events: none;
 }
 .loader__count {
-  position: absolute;
+  position: fixed;
   right: clamp(16px, 3vw, 40px);
   bottom: clamp(16px, 3vw, 36px);
   font: 500 11px/1 var(--mono);
@@ -56,9 +59,9 @@
 
 /* sound on / off, quietly under the words */
 .loader__enter {
-  position: absolute;
+  position: fixed;
   left: 50%;
-  top: calc(50% + 46px);
+  top: calc(50% + 48px);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

@@ -2,14 +2,16 @@
 setlocal
 cd /d "%~dp0.."
 
-set "BIN=target\x86_64-pc-windows-gnu\release\pradyumn-portfolio.exe"
-if not exist "%BIN%" (
-    echo Release binary not found. Building with Cargo...
-    cargo +stable-x86_64-pc-windows-gnu build --release || exit /b 1
+set "SERVER_BIN=rust-server\target\release\pradyumn-portfolio.exe"
+set "COMP_BIN=rust-server\target\release\compress.exe"
+
+if not exist "%SERVER_BIN%" (
+    echo Building Rust server and compressor...
+    cargo +stable-x86_64-pc-windows-gnu build --release --manifest-path rust-server\Cargo.toml || exit /b 1
 )
 
-if not exist ".cache\gz" (
-    python scripts\compress-assets.py
+if exist "%COMP_BIN%" (
+    "%COMP_BIN%" public .cache\gz
 )
 
-"%BIN%" public 8000
+"%SERVER_BIN%" public 8000

@@ -26,26 +26,26 @@
     c.fillText(label, 0, s * .02);
   };
   const TOOLS = [
-    { name: "Python", tags: ["AI / Backend", "93%"], bg: ["#3b7cb8", "#1e3f66"], draw: (c, s) => {
+    { name: "Python", tags: ["AI / Backend", "Core"], bg: ["#3b7cb8", "#1e3f66"], draw: (c, s) => {
       c.fillStyle = "#3776ab"; c.beginPath(); c.roundRect ? c.roundRect(-s*.42, -s*.42, s*.55, s*.55, s*.14) : c.rect(-s*.42, -s*.42, s*.55, s*.55); c.fill();
       c.fillStyle = "#ffd43b"; c.beginPath(); c.roundRect ? c.roundRect(-s*.13, -s*.13, s*.55, s*.55, s*.14) : c.rect(-s*.13, -s*.13, s*.55, s*.55); c.fill();
       c.fillStyle = "#fff"; c.beginPath(); c.arc(-s*.22, -s*.22, s*.06, 0, Math.PI*2); c.fill();
       c.fillStyle = "#111"; c.beginPath(); c.arc(s*.22, s*.22, s*.06, 0, Math.PI*2); c.fill();
     } },
-    { name: "LangGraph", tags: ["Agentic AI", "90%"], bg: ["#2d4f43", "#0c1f19"], pixelBg: "#111312", draw: (c, s) => {
+    { name: "LangGraph", tags: ["Agentic AI", "Workflows"], bg: ["#2d4f43", "#0c1f19"], pixelBg: "#111312", draw: (c, s) => {
       c.strokeStyle = "#3ed39a"; c.lineWidth = s * .045;
       const pts = [[-s*.32, -s*.18], [s*.32, -s*.18], [0, s*.3]];
       c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); c.lineTo(pts[1][0], pts[1][1]); c.lineTo(pts[2][0], pts[2][1]); c.closePath(); c.stroke();
       pts.forEach(([x, y]) => { c.fillStyle = "#3ed39a"; c.beginPath(); c.arc(x, y, s*.12, 0, Math.PI*2); c.fill(); });
     } },
-    { name: "OpenAI / Claude", tags: ["LLMs", "91%"], bg: ["#4a4d57", "#111316"], draw: (c, s) => {
+    { name: "OpenAI / Claude", tags: ["LLMs", "Multi-Model"], bg: ["#4a4d57", "#111316"], draw: (c, s) => {
       c.fillStyle = "#fff"; c.font = `800 ${s * .27}px Inter, Arial, sans-serif`;
       c.textAlign = "center"; c.textBaseline = "middle";
       c.fillText("LLM", 0, -s*.08);
       c.fillStyle = "#3ed39a"; c.font = `700 ${s * .14}px monospace`;
       c.fillText("GPT · GEMINI", 0, s*.2);
     } },
-    { name: "FastAPI", tags: ["Async API", "88%"], bg: ["#20a896", "#0b5c52"], draw: (c, s) => {
+    { name: "FastAPI", tags: ["Async API", "Python"], bg: ["#20a896", "#0b5c52"], draw: (c, s) => {
       c.fillStyle = "#fff"; c.beginPath(); c.arc(0, 0, s*.46, 0, Math.PI*2); c.fill();
       c.fillStyle = "#05998b"; c.beginPath();
       c.moveTo(s*.08, -s*.32); c.lineTo(-s*.22, s*.06); c.lineTo(s*.02, s*.06); c.lineTo(-s*.08, s*.32); c.lineTo(s*.22, -s*.06); c.lineTo(-s*.02, -s*.06); c.closePath(); c.fill();
@@ -57,17 +57,17 @@
       c.closePath(); c.stroke();
       c.fillStyle = "#fff"; c.beginPath(); c.arc(0, 0, s*.12, 0, Math.PI*2); c.fill();
     } },
-    { name: "Flutter", tags: ["Mobile", "92%"], bg: ["#54c5f8", "#01579b"], draw: (c, s) => {
+    { name: "Flutter", tags: ["Mobile", "Play Store"], bg: ["#54c5f8", "#01579b"], draw: (c, s) => {
       c.fillStyle = "#fff";
       c.beginPath(); c.moveTo(-s*.32, 0); c.lineTo(s*.12, -s*.44); c.lineTo(s*.36, -s*.44); c.lineTo(-s*.2, s*.12); c.closePath(); c.fill();
       c.fillStyle = "#b3e5fc";
       c.beginPath(); c.moveTo(-s*.12, s*.2); c.lineTo(s*.12, -s*.04); c.lineTo(s*.36, -s*.04); c.lineTo(s*.12, s*.2); c.lineTo(s*.36, s*.44); c.lineTo(s*.12, s*.44); c.closePath(); c.fill();
     } },
-    { name: "Kotlin", tags: ["Android", "83%"], bg: ["#c757bc", "#5f30e2"], draw: (c, s) => {
+    { name: "Kotlin", tags: ["Android", "Native"], bg: ["#c757bc", "#5f30e2"], draw: (c, s) => {
       c.fillStyle = "#fff";
       c.beginPath(); c.moveTo(-s*.36, -s*.36); c.lineTo(s*.36, -s*.36); c.lineTo(-s*.02, 0); c.lineTo(s*.36, s*.36); c.lineTo(-s*.36, s*.36); c.closePath(); c.fill();
     } },
-    { name: "Docker", tags: ["Deploy", "83%"], bg: ["#2496ed", "#0b4f8a"], draw: (c, s) => {
+    { name: "Docker", tags: ["Deploy", "Containers"], bg: ["#2496ed", "#0b4f8a"], draw: (c, s) => {
       c.fillStyle = "#fff";
       const b = s*.14;
       [[-2,-1],[-1,-1],[0,-1],[-1,-2],[0,-2],[1,-1]].forEach(([x,y]) => c.fillRect(x*b*1.12, y*b*1.12, b, b));
@@ -78,16 +78,16 @@
       c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("MCP", 0, -s*.04);
       c.fillStyle = "#d9d9d4"; c.font = `600 ${s * .13}px monospace`; c.fillText("TOOLS", 0, s*.22);
     } },
-    { name: "Redis", tags: ["Queues", "82%"], bg: ["#dc382d", "#6e150f"], draw: (c, s) => {
+    { name: "Redis", tags: ["Queues", "Async"], bg: ["#dc382d", "#6e150f"], draw: (c, s) => {
       c.fillStyle = "#fff"; c.font = `800 ${s * .28}px Inter, Arial, sans-serif`;
       c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("REDIS", 0, 0);
     } },
-    { name: "MongoDB", tags: ["Database", "81%"], bg: ["#47a248", "#184719"], draw: (c, s) => {
+    { name: "MongoDB", tags: ["Database", "NoSQL"], bg: ["#47a248", "#184719"], draw: (c, s) => {
       c.fillStyle = "#fff";
       c.beginPath(); c.moveTo(0, -s*.42); c.quadraticCurveTo(s*.32, 0, 0, s*.42); c.quadraticCurveTo(-s*.32, 0, 0, -s*.42); c.fill();
       c.fillStyle = "#47a248"; c.fillRect(-s*.02, -s*.24, s*.04, s*.54);
     } },
-    { name: "Supabase", tags: ["Realtime", "84%"], bg: ["#3ecf8e", "#124d34"], draw: (c, s) => {
+    { name: "Supabase", tags: ["Realtime", "Backend"], bg: ["#3ecf8e", "#124d34"], draw: (c, s) => {
       c.fillStyle = "#fff";
       c.beginPath(); c.moveTo(s*.06, -s*.4); c.lineTo(-s*.3, s*.06); c.lineTo(s*.04, s*.06); c.lineTo(-s*.06, s*.4); c.lineTo(s*.3, -s*.06); c.lineTo(-s*.04, -s*.06); c.closePath(); c.fill();
     } },
@@ -263,16 +263,41 @@
   // data-pixel="n" pre-crunches the n-th card (static previews)
   if (section.dataset.pixel !== undefined) { const c = cards[+section.dataset.pixel]; if (c) { c.px = 1; render(c); } }
 
-  /* ---------- endless drift ---------- */
+  /* ---------- horizontal scrollable + gentle endless drift ---------- */
+  const rail = section.querySelector(".stack__rail");
+  let x = 0, speedK = 1, lastY = window.scrollY, hover = false, dragging = false, startX = 0, startScroll = 0;
+
+  if (rail) {
+    rail.addEventListener("pointerenter", () => (hover = true));
+    rail.addEventListener("pointerleave", () => { hover = false; dragging = false; rail.classList.remove("is-drag"); });
+    rail.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      startX = e.clientX;
+      startScroll = rail.scrollLeft;
+      rail.classList.add("is-drag");
+    });
+    rail.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      rail.scrollLeft = startScroll - (e.clientX - startX);
+    });
+    window.addEventListener("pointerup", () => { dragging = false; rail.classList.remove("is-drag"); });
+    rail.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && e.shiftKey) {
+        rail.scrollLeft += e.deltaY;
+        e.preventDefault();
+      } else if (Math.abs(e.deltaX) > 0) {
+        rail.scrollLeft += e.deltaX;
+      }
+    }, { passive: false });
+  }
+
   if (reduceMotion || !window.gsap) return;
-  let x = 0, speedK = 1, lastY = window.scrollY, hover = false;
-  section.querySelector(".stack__rail").addEventListener("pointerenter", () => (hover = true));
-  section.querySelector(".stack__rail").addEventListener("pointerleave", () => (hover = false));
   const tick = (time, dtMs) => {
+    if (dragging) return;
     const dt = Math.min(dtMs, 50) / 1000;
     const v = (window.scrollY - lastY) / Math.max(dt, 0.001);
     lastY = window.scrollY;
-    const target = (hover ? 0.2 : 1) + Math.min(Math.abs(v) / 300, 6);
+    const target = (hover ? 0.15 : 1) + Math.min(Math.abs(v) / 300, 5);
     speedK += (target - speedK) * Math.min(1, dt * 4);
     x -= SPEED * speedK * dt * (v < -20 ? -1 : 1);     // scrolling up runs it backwards
     if (!half) half = cards[TOOLS.length].el.offsetLeft - cards[0].el.offsetLeft;

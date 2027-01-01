@@ -364,13 +364,13 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   z-index: 1;
   left: 50%;
-  top: 42%;
+  top: 34%;
   display: block;
-  width: 96%;
-  margin-left: -48%;
+  width: 132%;
+  margin-left: -66%;
   aspect-ratio: 1774 / 887;
   pointer-events: none;
-  filter: drop-shadow(0 30px 30px rgba(20, 40, 30, .18));
+  filter: drop-shadow(0 36px 40px rgba(20, 40, 30, .22));
   will-change: transform;
 }
 
