@@ -79,8 +79,8 @@
   ]
 }
 </script>
-  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=20270101a" />
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20270101a" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=20270101b" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=20270101b" />
   <!-- the hero stone: AVIF (WebP fallback below), sized to the screen; this must match the <picture> exactly -->
   <link rel="preload" as="image" type="image/avif" fetchpriority="high"
         imagesrcset="assets/stone-2-560.avif 560w, assets/stone-2-800.avif 800w, assets/stone-2-1100.avif 1100w, assets/stone-2.avif 1400w"
@@ -90,22 +90,23 @@
   <!-- fonts load without blocking the first paint (system fonts show until they arrive) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400..700&family=Architects+Daughter&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400..700&family=Architects+Daughter&display=swap" /></noscript>
-  <link rel="stylesheet" href="css/style.css?v=20270101a" />
-  <link rel="stylesheet" href="css/line-sidebar.css?v=20270101a" />
-  <link rel="stylesheet" href="css/jungle.css?v=20270101a" />
-  <link rel="stylesheet" href="css/head.css?v=20270101a" />
-  <link rel="stylesheet" href="css/reel.css?v=20270101a" />
-  <link rel="stylesheet" href="css/lab.css?v=20270101a" />
-  <link rel="stylesheet" href="css/why.css?v=20270101a" />
-  <link rel="stylesheet" href="css/svc.css?v=20270101a" />
-  <link rel="stylesheet" href="css/stack.css?v=20270101a" />
-  <link rel="stylesheet" href="css/muse.css?v=20270101a" />
-  <link rel="stylesheet" href="css/foot.css?v=20270101a" />
-  <link rel="stylesheet" href="css/blend.css?v=20270101a" />
-  <link rel="stylesheet" href="css/loader.css?v=20270101a" />
-  <link rel="stylesheet" href="css/autoplay.css?v=20270101a" />
-  <link rel="stylesheet" href="css/textroll.css?v=20270101a" />
-  <link rel="stylesheet" href="css/responsive.css?v=20270101a" />
+  <link rel="stylesheet" href="css/style.css?v=20270101b" />
+  <link rel="stylesheet" href="css/line-sidebar.css?v=20270101b" />
+  <link rel="stylesheet" href="css/jungle.css?v=20270101b" />
+  <link rel="stylesheet" href="css/head.css?v=20270101b" />
+  <link rel="stylesheet" href="css/reel.css?v=20270101b" />
+  <link rel="stylesheet" href="css/lab.css?v=20270101b" />
+  <link rel="stylesheet" href="css/why.css?v=20270101b" />
+  <link rel="stylesheet" href="css/svc.css?v=20270101b" />
+  <link rel="stylesheet" href="css/stack.css?v=20270101b" />
+  <link rel="stylesheet" href="css/muse.css?v=20270101b" />
+  <link rel="stylesheet" href="css/foot.css?v=20270101b" />
+  <link rel="stylesheet" href="css/blend.css?v=20270101b" />
+  <link rel="stylesheet" href="css/loader.css?v=20270101b" />
+  <link rel="stylesheet" href="css/autoplay.css?v=20270101b" />
+  <link rel="stylesheet" href="css/textroll.css?v=20270101b" />
+  <link rel="stylesheet" href="css/ambient-3d.css?v=20270101b" />
+  <link rel="stylesheet" href="css/responsive.css?v=20270101b" />
 </head>
 <body class="is-loading">
   <!-- without JavaScript there's no loader to dismiss: skip it -->
@@ -255,16 +256,6 @@
       <p class="hero__lead">I build production-grade AI systems and high-performance mobile apps — from LangGraph agentic workflows and RAG pipelines to Flutter apps shipped on the Play Store.</p>
       <p class="hero__sub">B.Tech CSE graduate certified by Anthropic. Currently building AI-native products at AiToXr.</p>
     </div>
-
-    <!-- availability: edit this one line when your status changes (no date, so it never goes stale) -->
-    <div class="hero__meta">
-      <span class="dot"></span> ★ Bloomi Live on Play Store · Anthropic Certified
-    </div>
-
-    <a href="#intro" class="scroll-cue" aria-label="Scroll down">
-      <span>Scroll</span>
-      <i></i>
-    </a>
   </main>
 
   <!-- Branches: contour-line trees drifting in parallax -->
@@ -308,7 +299,6 @@
           <span class="jungle__total"><i></i>2</span>
           <span class="jungle__num">2</span>
         </div>
-        <button class="jungle__scroll" type="button">Scroll</button>
 
         <div class="jungle__rail-foot">
           <button class="jungle__vlabel jungle__vlabel--sound" aria-pressed="false">Sound</button>
@@ -357,7 +347,8 @@
 
       <div class="me__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="me__stage">
-        <img class="me__canvas me__voxel" src="assets/pradyumn-voxel.webp" alt="3D voxel sculpture portrait of Pradyumn" width="905" height="927" decoding="async" />
+        <canvas class="me__canvas me__voxel-canvas" role="img" aria-label="Interactive 3D voxel model of Pradyumn assembling as you scroll"></canvas>
+        <img class="me__voxel-fallback" src="assets/pradyumn-voxel.webp" alt="3D voxel sculpture portrait of Pradyumn" width="905" height="927" decoding="async" hidden />
       </div>
       <p class="me__caption"><em>Pradyumn</em>, AI engineer</p>
 
@@ -679,16 +670,17 @@
   <script defer src="assets/vendor/gsap.min.js"></script>
   <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="assets/vendor/lenis.min.js"></script>
-  <script defer src="js/site-data.js?v=20270101a"></script>
-  <script defer src="js/a11y.js?v=20270101a"></script>
-  <script defer src="js/loader.js?v=20270101a"></script>
-  <script defer src="js/pagetrans.js?v=20270101a"></script>
-  <script defer src="js/line-sidebar.js?v=20270101a"></script>
-  <script defer src="js/script.js?v=20270101a"></script>
-  <script defer src="js/stone-fx.js?v=20270101a"></script>
-  <script defer src="js/ink.js?v=20270101a"></script>
-  <script defer src="js/autoplay.js?v=20270101a"></script>
-  <script defer src="js/textroll.js?v=20270101a"></script>
+  <script defer src="js/site-data.js?v=20270101b"></script>
+  <script defer src="js/a11y.js?v=20270101b"></script>
+  <script defer src="js/loader.js?v=20270101b"></script>
+  <script defer src="js/pagetrans.js?v=20270101b"></script>
+  <script defer src="js/line-sidebar.js?v=20270101b"></script>
+  <script defer src="js/script.js?v=20270101b"></script>
+  <script defer src="js/stone-fx.js?v=20270101b"></script>
+  <script defer src="js/ink.js?v=20270101b"></script>
+  <script defer src="js/autoplay.js?v=20270101b"></script>
+  <script defer src="js/textroll.js?v=20270101b"></script>
+  <script defer src="js/ambient-3d.js?v=20270101b"></script>
 
   <!-- Performance tier + heavy sections on demand: each section's script (and three.js, for the 3D
        ones) is only fetched and started when you scroll within about one screen of it, and only after
@@ -790,15 +782,15 @@
       }
 
       var THREE = "assets/vendor/three.min.js";
-      var MAP = [[".jungle", ["js/jungle.js", "js/jungle-morph.js"]], [".me", ["js/wall.js", "js/head.js"]], [".reel", ["js/reel.js"]], [".lab", [THREE, "js/lab.js"]],
+      var MAP = [[".jungle", ["js/jungle.js", "js/jungle-morph.js"]], [".me", ["js/wall.js", THREE, "js/head.js"]], [".reel", ["js/reel.js"]], [".lab", [THREE, "js/lab.js"]],
                  [".why", ["js/why.js"]], [".svc", ["js/services.js"]], [".stack", ["js/stack.js"]], [".muse", ["js/muses.js"]], [".foot", [THREE, "js/foot.js"]]];
       // without WebGL the three.js scenes can't run: skip downloading them (the sections stay as plain pages)
-      if (!P.gl) MAP.forEach(function (m) { m[1] = m[1].filter(function (s) { return [THREE, "js/lab.js", "js/foot.js"].indexOf(s) < 0; }); });
+      if (!P.gl) MAP.forEach(function (m) { m[1] = m[1].filter(function (s) { return [THREE, "js/head.js", "js/lab.js", "js/foot.js"].indexOf(s) < 0; }); });
       var cache = {};
       function load(src) {
         return cache[src] || (cache[src] = new Promise(function (res) {
           var s = document.createElement("script");
-          s.src = src.indexOf("vendor/") > -1 ? src : src + "?v=20270101a"; s.onload = res; s.onerror = res;
+          s.src = src.indexOf("vendor/") > -1 ? src : src + "?v=20270101b"; s.onload = res; s.onerror = res;
           document.head.appendChild(s);
         }));
       }

@@ -91,7 +91,7 @@
     blob.setAttribute("d", blobPath(R, t, R > 60 ? 0.05 : 0.09));
     // the words come in once the green has drawn back, and stay just clear of the dot
     words.style.opacity = Math.min(1, Math.max(0, (Math.min(W, H) * 0.42 - R) / (Math.min(W, H) * 0.22))).toFixed(3);
-    words.style.setProperty("--gap", `${Math.max(2 * R + 30, 40).toFixed(1)}px`);
+    words.style.setProperty("--gap", `${Math.max(2 * R + 22, 42).toFixed(1)}px`);
     const pct = Math.round(v * 100);
     countEl.textContent = pct;
     if (loader.getAttribute("role") === "progressbar") loader.setAttribute("aria-valuenow", String(pct));   // (not once it's the enter dialog)
