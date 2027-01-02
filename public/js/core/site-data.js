@@ -79,7 +79,7 @@ window.SITE_DATA = {
     { platform: "Email", url: "mailto:technopradyumn@gmail.com" },
   ],
 
-  /* Exact display order: Bloomi → CopyClip → KalaFrame Studio → Adisakti Roadlines → Lume → Resume IQ → Agentic AI → AiToXr → EV Station Map */
+  /* Exact display order: Bloomi → Lume → Resume IQ → CopyClip → KalaFrame Studio → Adisakti Roadlines → AiToXr */
   projects: [
     {
       slug: "bloomi",
@@ -208,46 +208,24 @@ window.SITE_DATA = {
       slug: "adisakti-roadlines",
       featured: true,
       theme: { accent: "#ea580c", ink: "#fed7aa", bg: "#180d07", card: "#2f180c" },
-      title: "Adisakti Roadlines",
-      kind: "Client · Logistics & Freight Transport Website",
+      title: "Adisaki Roadlines",
+      kind: "Client · 3D 18-Tyre Dumper & Bulk Haulage Site",
       year: "2026",
-      role: "Full-Stack Web Developer",
+      role: "Full-Stack & 3D Web Developer",
       live: "https://adisaktiroadlines.vercel.app",
       embed: true,
       summary:
-        "Modern client web platform for Adisakti Roadlines, built to present freight services, road transport routes, and direct inquiry workflows.",
+        "Interactive 3D client web platform for Adisaki Mahamaya Roadlines — river sand (balu), M-sand, and gitti haulage across the Jhansi–Chirgaon NH-27 belt.",
       story:
-        "Adisakti Roadlines is a dedicated business website crafted for a road transport and logistics client, focused on clear service discovery, fast load times, and effortless customer contact across mobile and desktop.",
+        "Adisaki Mahamaya Roadlines is a bespoke 3D business website crafted for a bulk construction material and 18-tyre dumper transport client. It features a live 3D dumper truck scene, EN/Hinglish/Hindi language switching, material catalog, load estimator, and direct WhatsApp inquiry flow.",
       problem:
-        "Traditional transport businesses often rely solely on phone referrals and lack a fast, credible online presence for clients to review services and reach out.",
+        "Traditional transport businesses often rely solely on phone referrals and lack a fast, memorable online presence where contractors can browse materials, estimate loads, and enquire in their preferred language.",
       fix:
-        "Engineered a responsive, performance-first web experience deployed on Vercel with clear route and freight messaging and direct inquiry flows.",
+        "Engineered an interactive 3D web experience deployed on Vercel with Three.js/WebGL visuals, multi-language support (EN / Hinglish / हिंदी), a materials estimator, and instant WhatsApp enquiry buttons.",
       result:
-        "Clean digital presence for Adisakti Roadlines deployed at adisaktiroadlines.vercel.app.",
+        "Live production client website at adisaktiroadlines.vercel.app serving the Jhansi · Baragaon · Parichha · Chirgaon NH-27 belt.",
       process: null,
-      stack: ["Next.js", "TypeScript", "Responsive UI", "Vercel", "Performance Optimisation"],
-    },
-    {
-      slug: "agentic-ai-platform",
-      theme: { accent: "#5978f8", ink: "#b8c7ff", bg: "#0a0f22", card: "#141f40" },
-      title: "Agentic AI System",
-      kind: "AI Systems · Multi-LLM stateful agent platform",
-      year: "2026",
-      role: "AI Systems Architect",
-      live: "https://github.com/technopradyumn",
-      embed: false,
-      summary:
-        "Multi-LLM stateful agent platform with RAG, MCP Servers, Ollama local inference, and provider-agnostic orchestration.",
-      story:
-        "A comprehensive agentic AI system built for production-grade multi-LLM orchestration. Stateful LangGraph agents with conditional branching, cycles, and persistent checkpoints execute autonomous multi-step tasks across OpenAI GPT and Google Gemini.",
-      problem:
-        "Designing a system that works equally well across OpenAI, Gemini, and local Ollama models without coupling business logic to a specific provider.",
-      fix:
-        "Built a provider-agnostic LLM router on top of LangGraph state machines, with Qdrant and ChromaDB RAG pipelines, MCP server tool-exposure, and Hugging Face / Ollama local inference — enabling seamless provider swaps without touching agent logic.",
-      result:
-        "Reduced hallucinations compared to prompt-only calls by grounding every generation in retrieved vector context.",
-      process: null,
-      stack: ["LangGraph", "RAG", "MCP Servers", "Ollama", "Qdrant", "ChromaDB", "OpenAI", "Gemini"],
+      stack: ["TypeScript", "Next.js", "Three.js", "WebGL", "EN / Hinglish / HI", "Vercel"],
     },
     {
       slug: "aitoxr-mobile-app",
@@ -270,28 +248,6 @@ window.SITE_DATA = {
         "99.9% Razorpay success rate, +20% DAU & +15% re-engagement from FCM, ~30% fewer support queries, AI replies <2s with ~60% lower perceived latency, and 40–50% fewer frame drops.",
       process: null,
       stack: ["Flutter", "WebSocket", "AES Encryption", "Razorpay", "FCM", "LLM API", "Supabase", "Bloc"],
-    },
-    {
-      slug: "ev-station-map",
-      theme: { accent: "#7cc24a", ink: "#d1ebb9", bg: "#0f1809", card: "#1d2e11" },
-      title: "EV Station Map",
-      kind: "Mobile · Real-time Android locator app",
-      year: "2023",
-      role: "Android Developer",
-      live: "https://github.com/technopradyumn",
-      embed: false,
-      summary:
-        "Real-time EV station locator app with Google Maps API and precise geolocation tracking.",
-      story:
-        "An Android application built with Java and the Google Maps SDK that helps drivers locate nearby EV charging stations in real time with accurate distance calculations.",
-      problem:
-        "Delivering fast and accurate search results for nearby EV stations from live map data.",
-      fix:
-        "Optimised the geolocation and nearby-search pipeline using the Google Maps API for rapid station discovery and reliable tracking.",
-      result:
-        "Fast, accurate real-time EV charger discovery with live distance tracking.",
-      process: null,
-      stack: ["Android", "Java", "Google Maps API", "Geolocation", "REST APIs"],
     },
   ],
 

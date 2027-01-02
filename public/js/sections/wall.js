@@ -18,10 +18,10 @@
     { name: "★ CopyClip (Play Store)", url: "https://play.google.com/store/apps/details?id=com.technopradyumn.copyclip", img: "assets/work/copyclip.webp" },
     { name: "KalaFrame Studio", url: "https://kalaframestudio.vercel.app", img: "assets/work/kalaframe-studio.webp" },
     { name: "Adisakti Roadlines", url: "https://adisaktiroadlines.vercel.app", img: "assets/work/adisakti-roadlines.webp" },
-    { name: "Agentic AI System", url: "projects/agentic-ai-platform", img: "assets/work/agentic-ai-platform.webp" },
     { name: "AiToXr Mobile App", url: "projects/aitoxr-mobile-app", img: "assets/work/aitoxr-mobile-app.webp" },
-    { name: "EV Station Map", url: "projects/ev-station-map", img: "assets/work/ev-station-map.webp" },
-    { name: "Multi-LLM Routing", url: "projects/resume-iq", img: "assets/work/multi-llm-blog.webp" },
+    { name: "Bloomi Workouts", url: "projects/bloomi", img: "assets/work/bloomi.webp" },
+    { name: "KalaFrame 3D", url: "https://kalaframestudio.vercel.app", img: "assets/work/kalaframe-studio.webp" },
+    { name: "Adisakti Logistics", url: "https://adisaktiroadlines.vercel.app", img: "assets/work/adisakti-roadlines.webp" },
     { name: "Pradyumn.dev", url: "https://technopradyumn.vercel.app", img: "assets/work/bloomi.webp" },
   ];
   const TOOLS = [

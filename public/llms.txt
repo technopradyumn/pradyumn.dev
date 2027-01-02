@@ -20,9 +20,7 @@
 - [Lume](https://technopradyumn.vercel.app/projects/lume-video-backend): Production Node.js video streaming backend with JWT auth, Cloudinary, and Mongoose aggregation pipelines
 - [Resume IQ](https://technopradyumn.vercel.app/projects/resume-iq): AI resume analyzer and ATS compatibility scorer
 - [CopyClip](https://technopradyumn.vercel.app/projects/copyclip): 7-feature offline-first productivity super-app shipped solo to Google Play Store
-- [Agentic AI System](https://technopradyumn.vercel.app/projects/agentic-ai-platform): Multi-LLM stateful LangGraph agent platform with RAG, MCP Servers, and Ollama local inference
 - [AiToXr Mobile App](https://technopradyumn.vercel.app/projects/aitoxr-mobile-app): Production cross-platform Flutter app with encrypted WebSocket chat, Razorpay payments, FCM push, and streaming AI assistant
-- [EV Station Map](https://technopradyumn.vercel.app/projects/ev-station-map): Real-time EV charging station locator Android app using Google Maps API
 
 ## Contact
 - Email: technopradyumn@gmail.com

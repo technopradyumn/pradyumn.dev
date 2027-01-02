@@ -82,16 +82,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://technopradyumn.vercel.app/projects/agentic-ai-platform</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://technopradyumn.vercel.app/assets/projects/agentic-ai-platform.webp</image:loc>
-      <image:title>Agentic AI System — Multi-LLM Stateful Agent Platform</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://technopradyumn.vercel.app/projects/aitoxr-mobile-app</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -99,16 +89,6 @@
     <image:image>
       <image:loc>https://technopradyumn.vercel.app/assets/projects/aitoxr-mobile-app.webp</image:loc>
       <image:title>AiToXr — Production Mobile App</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://technopradyumn.vercel.app/projects/ev-station-map</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://technopradyumn.vercel.app/assets/projects/ev-station-map.webp</image:loc>
-      <image:title>EV Station Map — Real-Time Android Locator</image:title>
     </image:image>
   </url>
 </urlset>
