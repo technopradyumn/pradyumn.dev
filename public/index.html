@@ -99,7 +99,7 @@
   <link rel="stylesheet" href="css/sections/svc.css?v=20270102a" />
   <link rel="stylesheet" href="css/sections/stack.css?v=20270101f" />
   <link rel="stylesheet" href="css/sections/muse.css?v=20270101b" />
-  <link rel="stylesheet" href="css/sections/credentials.css?v=20270102c" />
+  <link rel="stylesheet" href="css/sections/credentials.css?v=20270102d" />
   <link rel="stylesheet" href="css/layout/foot.css?v=20270101l" />
   <link rel="stylesheet" href="css/core/blend.css?v=20270101b" />
   <link rel="stylesheet" href="css/layout/loader.css?v=20270101h" />
@@ -648,7 +648,8 @@
 
   <!-- 10 Credentials: True 3D Orbital Monolith Vault (GitHub, LinkedIn, Kaggle, Anthropic & verified certificates) -->
   <section class="creds" id="credentials" aria-labelledby="creds-title" tabindex="-1">
-    <div class="creds__aura" aria-hidden="true"></div>
+    <div class="creds__pin">
+      <div class="creds__aura" aria-hidden="true"></div>
     <div class="creds__grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
     <header class="creds__head">
@@ -936,6 +937,7 @@
       </div>
       <button class="creds__nav creds__nav--next" type="button" aria-label="Next card">›</button>
     </nav>
+    </div>
   </section>
 
   <!-- Footer: an illustrated 3D studio that reacts to the mouse (inspired by illoca.unseen.co) -->
@@ -1091,7 +1093,7 @@
       function load(src) {
         return cache[src] || (cache[src] = new Promise(function (res) {
           var s = document.createElement("script");
-          s.src = src.indexOf("vendor/") > -1 ? src : src + "?v=20270102c"; s.onload = res; s.onerror = res;
+          s.src = src.indexOf("vendor/") > -1 ? src : src + "?v=20270102d"; s.onload = res; s.onerror = res;
           document.head.appendChild(s);
         }));
       }

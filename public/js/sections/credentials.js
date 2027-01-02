@@ -1,6 +1,6 @@
-/* 10 Credentials — True 3D Orbital Monolith Vault
-   Double-sided beveled 3D cards orbiting on a tilted cylinder with momentum drag,
-   pointer camera tilt, depth lighting, holographic glare, and click-to-focus. */
+/* 10 Credentials — Scroll-Pinned 3D Orbital Monolith Vault
+   Scrolling rotates cleanly through all 8 cards (01 -> 08) before releasing to the footer.
+   Every card is fully clickable to open its real verified resume link in a new tab. */
 (() => {
   const section = document.querySelector(".creds");
   if (!section) return;
@@ -18,50 +18,49 @@
 
   const N = cards.length;
   const STEP = 360 / N;
+  const MAX_SCROLL_ANGLE = -(N - 1) * STEP; // 0 (card 01) -> -315deg (card 08)
 
-  let angle = 0;          // current orbital rotation in degrees
-  let targetAngle = null; // when snapping to a clicked card / dot
-  let velocity = 0;       // inertial spin velocity (deg/frame)
+  let scrollAngle = 0;    // driven by page scroll through .creds runway
+  let targetScrollAngle = 0;
+  let dragOffset = 0;     // user drag override offset
+  let velocity = 0;
   let dragging = false;
   let moved = false;
   let startX = 0;
   let lastX = 0;
   let lastT = 0;
-  let hovering = false;
   let activeIdx = 0;
-  let pointerX = 0;       // normalized -1..1 for camera tilt
+  let pointerX = 0;
   let pointerY = 0;
-  let tiltX = -6;
+  let tiltX = -5;
   let tiltY = 0;
-  let radius = 440;
+  let radius = 415;
   let visible = false;
   let rafId = 0;
 
   function readRadius() {
     const raw = parseFloat(getComputedStyle(section).getPropertyValue("--creds-r"));
-    radius = Number.isFinite(raw) && raw > 120 ? raw : 440;
+    radius = Number.isFinite(raw) && raw > 120 ? raw : 415;
   }
 
-  function norm360(deg) {
-    return ((deg % 360) + 360) % 360;
+  function updateScrollProgress() {
+    const rect = section.getBoundingClientRect();
+    const travel = Math.max(1, section.offsetHeight - window.innerHeight);
+    const scrolled = Math.min(travel, Math.max(0, -rect.top));
+    const progress = scrolled / travel;
+    targetScrollAngle = progress * MAX_SCROLL_ANGLE;
   }
 
-  function shortestDelta(from, to) {
-    let d = ((to - from + 540) % 360) - 180;
-    if (d < -180) d += 360;
-    return d;
-  }
-
-  function focusCard(idx) {
-    const i = ((idx % N) + N) % N;
-    const goal = -i * STEP;
-    targetAngle = angle + shortestDelta(angle, goal);
+  function scrollToCard(idx) {
+    const i = Math.max(0, Math.min(N - 1, idx));
+    const travel = Math.max(1, section.offsetHeight - window.innerHeight);
+    const top = window.scrollY + section.getBoundingClientRect().top + (i / (N - 1)) * travel;
+    dragOffset = 0;
     velocity = 0;
-    setActive(i);
+    window.scrollTo({ top, behavior: "smooth" });
   }
 
   function setActive(idx) {
-    if (idx === activeIdx && cards[idx]?.classList.contains("is-front")) return;
     activeIdx = idx;
     cards.forEach((c, i) => c.classList.toggle("is-front", i === idx));
     dots.forEach((d, i) => {
@@ -70,23 +69,22 @@
     });
   }
 
-  function layoutCards() {
+  function layoutCards(currentAngle) {
     let bestIdx = 0;
     let bestCos = -2;
 
     for (let i = 0; i < N; i++) {
-      const deg = i * STEP + angle;
+      const deg = i * STEP + currentAngle;
       const rad = (deg * Math.PI) / 180;
-      const cos = Math.cos(rad); // +1 front, -1 back
+      const cos = Math.cos(rad);
       const sin = Math.sin(rad);
 
       const x = sin * radius;
       const z = cos * radius;
-      const yBob = Math.sin(rad * 2 + performance.now() * 0.0007 + i) * 7;
+      const yBob = Math.sin(rad * 2 + performance.now() * 0.0007 + i) * 5;
 
-      // Depth cues: crisp & full-scale in front, softly dimmed & scaled behind
-      const depth = (cos + 1) * 0.5; // 0 (back) .. 1 (front)
-      const scale = 0.72 + depth * 0.32;
+      const depth = (cos + 1) * 0.5;
+      const scale = 0.72 + depth * 0.28; // capped at 1.0 so card never drops into bottom dock
       const opacity = 0.24 + depth * 0.76;
       const zIndex = Math.round(depth * 100);
 
@@ -102,7 +100,7 @@
     }
 
     if (bestIdx !== activeIdx) setActive(bestIdx);
-    section.style.setProperty("--ring-spin", `${(angle * 0.65).toFixed(2)}deg`);
+    section.style.setProperty("--ring-spin", `${(currentAngle * 0.65).toFixed(2)}deg`);
   }
 
   function tick() {
@@ -111,31 +109,22 @@
       return;
     }
 
-    if (!dragging) {
-      if (targetAngle !== null) {
-        const d = targetAngle - angle;
-        angle += d * 0.095;
-        if (Math.abs(d) < 0.08) {
-          angle = targetAngle;
-          targetAngle = null;
-        }
-      } else if (Math.abs(velocity) > 0.02) {
-        angle += velocity;
-        velocity *= 0.94;
-      } else if (!hovering) {
-        angle -= 0.14; // calm continuous 3D orbit
-      }
+    updateScrollProgress();
+    scrollAngle += (targetScrollAngle - scrollAngle) * 0.14;
+
+    if (!dragging && Math.abs(velocity) > 0.02) {
+      dragOffset += velocity;
+      velocity *= 0.92;
     }
 
-    // Smooth camera parallax tilt
-    const wantTiltX = -5.5 + pointerY * -5.5;
-    const wantTiltY = pointerX * 8.5;
+    const wantTiltX = -4.5 + pointerY * -4;
+    const wantTiltY = pointerX * 7;
     tiltX += (wantTiltX - tiltX) * 0.08;
     tiltY += (wantTiltY - tiltY) * 0.08;
     camera.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
     camera.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
 
-    layoutCards();
+    layoutCards(scrollAngle + dragOffset);
     rafId = requestAnimationFrame(tick);
   }
 
@@ -143,12 +132,11 @@
     if (visible && !rafId) rafId = requestAnimationFrame(tick);
   }
 
-  /* ---------- Pointer Drag with Momentum ---------- */
+  /* ---------- Drag with momentum (does not block clicks on cards or links!) ---------- */
   stage.addEventListener("pointerdown", (e) => {
-    if (e.target.closest("a")) return; // let direct verify/open links click cleanly
+    if (e.target.closest("a")) return;
     dragging = true;
     moved = false;
-    targetAngle = null;
     velocity = 0;
     startX = lastX = e.clientX;
     lastT = performance.now();
@@ -156,21 +144,20 @@
   });
 
   window.addEventListener("pointermove", (e) => {
-    const rect = section.getBoundingClientRect();
+    const pin = section.querySelector(".creds__pin");
+    const rect = (pin || section).getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) {
-      pointerX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointerY = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-      pointerX = Math.max(-1, Math.min(1, pointerX));
-      pointerY = Math.max(-1, Math.min(1, pointerY));
+      pointerX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+      pointerY = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
     }
 
     if (!dragging) return;
     const dx = e.clientX - lastX;
     const now = performance.now();
     const dt = Math.max(8, now - lastT);
-    if (Math.abs(e.clientX - startX) > 6) moved = true;
-    angle += dx * 0.28;
-    velocity = (dx / dt) * 4.2;
+    if (Math.abs(e.clientX - startX) > 10) moved = true;
+    dragOffset += dx * 0.25;
+    velocity = (dx / dt) * 3.8;
     lastX = e.clientX;
     lastT = now;
   });
@@ -181,14 +168,8 @@
     section.classList.remove("is-dragging");
   });
 
-  /* ---------- Card hover holographic glare & click-to-focus ---------- */
-  cards.forEach((card, idx) => {
-    card.addEventListener("pointerenter", () => {
-      hovering = true;
-    });
-    card.addEventListener("pointerleave", () => {
-      hovering = false;
-    });
+  /* ---------- Every card is 100% clickable to open its real link ---------- */
+  cards.forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
       const mx = ((e.clientX - r.left) / r.width) * 100;
@@ -196,49 +177,55 @@
       card.style.setProperty("--mx", `${mx.toFixed(1)}%`);
       card.style.setProperty("--my", `${my.toFixed(1)}%`);
     });
+
     card.addEventListener("click", (e) => {
       if (moved) {
         e.preventDefault();
         return;
       }
-      if (e.target.closest("a")) return;
-      focusCard(idx);
+      if (e.target.closest("a")) return; // let native <a> handle itself
+      const link = card.querySelector("a.cred3d__link");
+      const href = link?.getAttribute("href");
+      if (href) {
+        window.open(href, "_blank", "noopener,noreferrer");
+      }
     });
   });
 
-  /* ---------- Controls: Prev / Next / Dots / Keyboard ---------- */
-  prevBtn?.addEventListener("click", () => focusCard(activeIdx - 1));
-  nextBtn?.addEventListener("click", () => focusCard(activeIdx + 1));
-  dots.forEach((dot, idx) => {
-    dot.addEventListener("click", () => focusCard(idx));
-  });
+  /* ---------- Bottom dock controls & keyboard arrows ---------- */
+  prevBtn?.addEventListener("click", () => scrollToCard(activeIdx - 1));
+  nextBtn?.addEventListener("click", () => scrollToCard(activeIdx + 1));
+  dots.forEach((dot, idx) => dot.addEventListener("click", () => scrollToCard(idx)));
 
   section.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") {
       e.preventDefault();
-      focusCard(activeIdx - 1);
+      scrollToCard(activeIdx - 1);
     } else if (e.key === "ArrowRight") {
       e.preventDefault();
-      focusCard(activeIdx + 1);
+      scrollToCard(activeIdx + 1);
     }
   });
 
-  /* ---------- Only run RAF while section is in/near viewport ---------- */
+  /* ---------- Only run RAF when section is near/in viewport ---------- */
   const io = new IntersectionObserver(
     (entries) => {
       visible = entries.some((en) => en.isIntersecting);
       ensureRunning();
     },
-    { rootMargin: "200px 0px" }
+    { rootMargin: "250px 0px" }
   );
   io.observe(section);
 
   window.addEventListener("resize", () => {
     readRadius();
-    layoutCards();
+    updateScrollProgress();
+    layoutCards(scrollAngle + dragOffset);
   });
 
   readRadius();
+  updateScrollProgress();
+  scrollAngle = targetScrollAngle;
   setActive(0);
-  layoutCards();
+  layoutCards(scrollAngle);
 })();
