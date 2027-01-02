@@ -10,11 +10,15 @@
   const img = wrap?.querySelector("img");
   if (!wrap || !img) return;
 
-  // set up once the hero intro has played (script.js) and the browser is idle: the loupe only matters
-  // once you can hover the stone, and its WebGL setup + texture upload would otherwise stutter the
-  // loader and the intro. The photo is decoded off the main thread first, so the upload doesn't have to.
-  await new Promise((res) => { window.addEventListener("intro:done", res, { once: true }); setTimeout(res, 9000); });
-  await new Promise((res) => (window.requestIdleCallback ? requestIdleCallback(res, { timeout: 1000 }) : setTimeout(res, 50)));
+  // set up once the stone image is decoded (don't block until intro:done completes, so hovering
+  // right after entering or starting Autoplay immediately shows the glitch/morph loupe)
+  if (document.body.classList.contains("is-loading")) {
+    await new Promise((res) => {
+      ["loader:reveal", "loader:done", "intro:done"].forEach((ev) => window.addEventListener(ev, res, { once: true }));
+      setTimeout(res, 6000);
+    });
+  }
+  await new Promise((res) => (window.requestIdleCallback ? requestIdleCallback(res, { timeout: 300 }) : setTimeout(res, 30)));
   try { await img.decode(); } catch (e) { return; }
 
   const MAX_DPR = 2;
@@ -131,9 +135,9 @@ void main() {
   lensTag.dataset.label = "Morph · melt";   // (CSS content, see above)
 
   /* ---------- WebGL ---------- */
-  // the low tier (index.html) skips the loupe and its WebGL context: the selection box + tilt still work
+  // enable the loupe whenever WebGL is available (even on low-tier GPUs / software renderers)
   const attrs = { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true };
-  const gl = window.__PERF?.level === 0 ? null : canvas.getContext("webgl2", attrs) || canvas.getContext("webgl", attrs);
+  const gl = canvas.getContext("webgl2", attrs) || canvas.getContext("webgl", attrs);
   const isGL2 = typeof WebGL2RenderingContext !== "undefined" && gl instanceof WebGL2RenderingContext;
 
   const make = (type, src) => {
@@ -367,6 +371,7 @@ void main() {
     if (!upload()) return;
     measureBBox();
     wrap.append(canvas, select, lensTag);
+    wrap.__stoneFx = true;
     new ResizeObserver(() => (dirty = true)).observe(canvas);
     // only run while the hero is on screen
     new IntersectionObserver(([e]) => {

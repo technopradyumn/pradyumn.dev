@@ -11,22 +11,22 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- content ---------- */
-  const PROJECTS = [   // Pradyumn's real projects (Bloomi → Lume → Resume IQ → CopyClip → ...)
+  const PROJECTS = [   // Pradyumn's real apps, clients & projects (Bloomi, CopyClip, KalaFrame Studio, Adisakti Roadlines, Lume, Resume IQ...)
     { name: "★ Bloomi (Play Store)", url: "https://play.google.com/store/apps/details?id=com.bloomi.app.bloomi", img: "assets/work/bloomi.webp" },
     { name: "Lume Backend", url: "projects/lume-video-backend", img: "assets/work/lume-video-backend.webp" },
     { name: "Resume IQ", url: "projects/resume-iq", img: "assets/work/resume-iq.webp" },
-    { name: "CopyClip", url: "projects/copyclip", img: "assets/work/copyclip.webp" },
+    { name: "★ CopyClip (Play Store)", url: "https://play.google.com/store/apps/details?id=com.technopradyumn.copyclip", img: "assets/work/copyclip.webp" },
+    { name: "KalaFrame Studio", url: "https://kalaframestudio.vercel.app", img: "assets/work/kalaframe-studio.webp" },
+    { name: "Adisakti Roadlines", url: "https://adisaktiroadlines.vercel.app", img: "assets/work/adisakti-roadlines.webp" },
     { name: "Agentic AI System", url: "projects/agentic-ai-platform", img: "assets/work/agentic-ai-platform.webp" },
     { name: "AiToXr Mobile App", url: "projects/aitoxr-mobile-app", img: "assets/work/aitoxr-mobile-app.webp" },
     { name: "EV Station Map", url: "projects/ev-station-map", img: "assets/work/ev-station-map.webp" },
-    { name: "Bloomi Workouts", url: "projects/bloomi", img: "assets/work/bloomi.webp" },
-    { name: "LangGraph Agents", url: "projects/agentic-ai-platform", img: "assets/work/agentic-ai-platform.webp" },
     { name: "Multi-LLM Routing", url: "projects/resume-iq", img: "assets/work/multi-llm-blog.webp" },
-    { name: "FastAPI + Redis", url: "projects/agentic-ai-platform", img: "assets/work/resume-iq.webp" },
+    { name: "Pradyumn.dev", url: "https://technopradyumn.vercel.app", img: "assets/work/bloomi.webp" },
   ];
   const TOOLS = [
-    ["Python", "box"], ["LangGraph", "serif"], ["FastAPI", "mono"], ["Flutter", "sans"], ["Qdrant", "box"],
-    ["Docker", "sans"], ["MCP Servers", "mono"], ["OpenAI", "serif"], ["Kotlin", "ital"],
+    ["TypeScript", "box"], ["JavaScript", "serif"], ["Next.js", "mono"], ["React", "sans"], ["Flutter", "box"],
+    ["Three.js", "sans"], ["GSAP", "mono"], ["WebGL", "serif"], ["Blender", "ital"],
   ];
   // plain statements about how Pradyumn works
   const NOTES = [

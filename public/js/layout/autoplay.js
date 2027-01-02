@@ -132,22 +132,29 @@
 
   /* ---------- the film ---------- */
   async function film() {
-    // Opening: back to the top, the stone in the hero
+    // Opening: back to the top, the stone in the hero (wait for its WebGL morph lens to initialize)
     scene("Opening");
     if (window.scrollY > 4) await glide(0, Math.min(2.4, 0.8 + window.scrollY / 9000));
     const stone = document.querySelector(".hero__stone");
     if (stone) {
-      await pointAt(stone, 1.4);
-      await point(cur.x + W() * 0.08, cur.y - H() * 0.06, 1.1);
-      await point(cur.x - W() * 0.12, cur.y + H() * 0.08, 1.2);
+      await settle(() => stone.__stoneFx, 5);
+      await pointAt(stone, 1.2);
+      await point(cur.x + W() * 0.09, cur.y - H() * 0.06, 0.9);
+      await point(cur.x - W() * 0.14, cur.y + H() * 0.09, 1.0);
+      await pointAt(stone, 0.8);
+      await wait(0.5);
     }
-    await wait(0.4);
-
-    // Pradyumn.dev: the jungle drifts with the cursor
-    scene("Pradyumn.dev");
-    await Promise.all([glide(topOf(".jungle"), 2.4), point(W() * 0.25, H() * 0.45, 2.4)]);
-    await point(W() * 0.75, H() * 0.55, 2.2);
     await wait(0.3);
+
+    // Pradyumn.dev: glide in, wait for the branch morph shader, then sweep across the trees
+    scene("Pradyumn.dev");
+    await Promise.all([glide(topOf(".jungle"), 2.2), point(W() * 0.22, H() * 0.42, 2.2)]);
+    await settle(() => document.querySelector(".jungle")?.__morph, 5);
+    await point(W() * 0.78, H() * 0.52, 1.1);
+    await point(W() * 0.42, H() * 0.62, 1.0);
+    await point(W() * 0.68, H() * 0.36, 0.9);
+    await wait(0.4);
+    document.querySelector(".jungle")?.__morph?.leave?.();
 
     // Projects: drag the reel along a couple of cards, then one back
     scene("Projects");

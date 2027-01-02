@@ -12,9 +12,7 @@
   if (!section || !api) return;
   if (window.matchMedia("(pointer: coarse)").matches) return;                 // hover effect: mouse / pen only
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  // a texture upload every frame: not on the low tier (index.html), and it closes if the tier drops there
   const perf = window.__PERF || { level: 2 };
-  if (perf.level === 0) return;
 
   const { layers, stage } = api;
   const R = 170;                 // lens radius (css px)
@@ -160,16 +158,23 @@ void main(){
   const pos = { x: 0, y: 0 }, target = { x: 0, y: 0 }, vel = { x: 0, y: 0 };
   let inside = false, strength = 0, speed = 0, last = 0, raf = 0, visible = false, placed = false;
 
-  stage.addEventListener("pointermove", (e) => {
+  const inViewport = () => {
+    const r = section.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight;
+  };
+  const onMove = (e) => {
     if (e.pointerType === "touch") return;
     const r = stage.getBoundingClientRect();
     target.x = e.clientX - r.left;
     target.y = e.clientY - r.top;
     if (!placed) { pos.x = target.x; pos.y = target.y; placed = true; }   // open where the mouse enters
     inside = true;
+    if (inViewport()) visible = true;
     kick();
-  });
-  stage.addEventListener("pointerleave", () => { inside = false; placed = false; });
+  };
+  section.addEventListener("pointermove", onMove);
+  section.addEventListener("pointerenter", onMove);
+  section.addEventListener("pointerleave", () => { inside = false; placed = false; });
 
   function frame(now) {
     raf = 0;
@@ -181,11 +186,11 @@ void main(){
     pos.y += (target.y - pos.y) * k;
     const mx = pos.x - px, my = pos.y - py;
     const mv = Math.hypot(mx, my);
-    speed += (Math.min(1, mv / 18) - speed) * (1 - Math.exp(-dt / 0.18));
+    speed += (Math.min(1, mv / 14) - speed) * (1 - Math.exp(-dt / 0.18));
     if (mv > 0.01) { vel.x += (mx / mv - vel.x) * 0.2; vel.y += (my / mv - vel.y) * 0.2; }
-    // open while the mouse moves; when it stops (or leaves) the lens melts away completely
-    const want = inside && perf.level > 0 ? Math.min(1, speed * 1.8) : 0;
-    strength += (want - strength) * (1 - Math.exp(-dt / (want > strength ? 0.12 : 0.35)));
+    // stay open while hovering the branches (boosts with mouse speed), melt away when leaving
+    const want = inside ? Math.max(0.88, Math.min(1, speed * 1.8)) : 0;
+    strength += (want - strength) * (1 - Math.exp(-dt / (want > strength ? 0.1 : 0.28)));
 
     if (strength < 0.004 && want < 0.004) {
       strength = 0;
@@ -217,5 +222,9 @@ void main(){
     else { if (raf) cancelAnimationFrame(raf); raf = 0; inside = false; strength = 0; canvas.style.opacity = "0"; }
   }).observe(section);
 
-  section.__morph = { frame, set: (x, y) => { target.x = pos.x = x; target.y = pos.y = y; inside = true; placed = true; visible = true; } };
+  section.__morph = {
+    frame,
+    set: (x, y) => { target.x = pos.x = x; target.y = pos.y = y; inside = true; placed = true; visible = true; kick(); },
+    leave: () => { inside = false; placed = false; },
+  };
 })();

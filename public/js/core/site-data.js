@@ -24,12 +24,12 @@ window.SITE_DATA = {
     ctaSecondary: "Contact Me",
     badge: "★ Bloomi Live on Play Store · Anthropic Certified",
     roles: [
-      "Agentic AI Engineer",
-      "LLM Orchestration Engineer",
-      "RAG Pipeline Developer",
-      "Gen AI Engineer",
-      "Mobile App Developer",
-      "Full-Stack AI Developer",
+      "Full-Stack Developer",
+      "TypeScript & JavaScript Engineer",
+      "Flutter Mobile Developer",
+      "3D & WebGL Developer",
+      "GSAP & Three.js Specialist",
+      "Creative Frontend Engineer",
     ],
   },
 
@@ -41,31 +41,27 @@ window.SITE_DATA = {
       { year: "2025", role: "B.Tech CSE Graduate", company: "Chandigarh Engineering College, Mohali — 7.58 CGPA" },
     ],
     skills: [
-      { name: "Python", level: 93, category: "AI/Backend" },
-      { name: "LangGraph / LangChain", level: 90, category: "AI/Backend" },
-      { name: "OpenAI / Gemini / Claude APIs", level: 91, category: "AI/Backend" },
-      { name: "RAG Pipelines", level: 88, category: "AI/Backend" },
-      { name: "Prompt Engineering", level: 87, category: "AI/Backend" },
-      { name: "Hugging Face / Ollama", level: 82, category: "AI/Backend" },
-      { name: "MCP Servers", level: 80, category: "AI/Backend" },
-      { name: "FastAPI", level: 88, category: "AI/Backend" },
-      { name: "Qdrant / ChromaDB / Pinecone", level: 84, category: "AI/Backend" },
-      { name: "Redis / Async Queues", level: 82, category: "AI/Backend" },
-      { name: "Docker", level: 83, category: "AI/Backend" },
-      { name: "PyTorch / NumPy / Pandas", level: 78, category: "AI/Backend" },
+      { name: "TypeScript", level: 95, category: "Full-Stack" },
+      { name: "JavaScript (ES2024)", level: 95, category: "Full-Stack" },
+      { name: "Next.js / React", level: 93, category: "Full-Stack" },
+      { name: "Node.js / Express", level: 90, category: "Full-Stack" },
+      { name: "Bun / Modern JS Tooling", level: 88, category: "Full-Stack" },
+      { name: "HTML / CSS / CSS Modules", level: 92, category: "Full-Stack" },
+      { name: "REST & WebSocket APIs", level: 89, category: "Full-Stack" },
+      { name: "MongoDB / PostgreSQL", level: 85, category: "Full-Stack" },
+      { name: "Firebase / Supabase", level: 86, category: "Full-Stack" },
+      { name: "GitHub Actions / CI/CD", level: 80, category: "Full-Stack" },
       { name: "Flutter / Dart", level: 92, category: "Mobile" },
-      { name: "Kotlin / Jetpack Compose", level: 83, category: "Mobile" },
-      { name: "Bloc / Provider State Mgmt", level: 87, category: "Mobile" },
       { name: "Clean Architecture", level: 88, category: "Mobile" },
-      { name: "WebSockets / Real-time", level: 85, category: "Mobile" },
-      { name: "Razorpay / Payment Gateways", level: 82, category: "Mobile" },
-      { name: "Firebase / Supabase", level: 84, category: "Mobile" },
+      { name: "Bloc / Provider State Mgmt", level: 87, category: "Mobile" },
       { name: "Google Play Store (Published)", level: 90, category: "Mobile" },
-      { name: "Node.js / Express", level: 80, category: "Data" },
-      { name: "MongoDB / PostgreSQL", level: 81, category: "Data" },
-      { name: "Neo4j / Vector DBs", level: 76, category: "Data" },
-      { name: "JWT / Auth Systems", level: 83, category: "Data" },
-      { name: "GitHub Actions / CI/CD", level: 78, category: "Data" },
+      { name: "Kotlin / Android", level: 78, category: "Mobile" },
+      { name: "GSAP & ScrollTrigger", level: 90, category: "3D & Motion" },
+      { name: "WebGL / GLSL Shaders", level: 86, category: "3D & Motion" },
+      { name: "Three.js", level: 88, category: "3D & Motion" },
+      { name: "Blender (Occasional)", level: 68, category: "3D & Motion" },
+      { name: "Python (Least Usage)", level: 55, category: "Other / Tools" },
+      { name: "Python Automation / FastAPI", level: 52, category: "Other / Tools" },
     ],
   },
 
@@ -83,7 +79,7 @@ window.SITE_DATA = {
     { platform: "Email", url: "mailto:technopradyumn@gmail.com" },
   ],
 
-  /* Exact display order: Bloomi → Lume → Resume IQ → CopyClip → Agentic AI → AiToXr → EV Station Map */
+  /* Exact display order: Bloomi → CopyClip → KalaFrame Studio → Adisakti Roadlines → Lume → Resume IQ → Agentic AI → AiToXr → EV Station Map */
   projects: [
     {
       slug: "bloomi",
@@ -167,10 +163,10 @@ window.SITE_DATA = {
       slug: "copyclip",
       theme: { accent: "#f5c826", ink: "#fbeaad", bg: "#1c1604", card: "#362b08" },
       title: "CopyClip",
-      kind: "Mobile · Published on Google Play Store",
+      kind: "★ App · Live on Google Play Store",
       year: "2025",
       role: "Sole Developer",
-      live: "https://github.com/technopradyumn",
+      live: "https://play.google.com/store/apps/details?id=com.technopradyumn.copyclip",
       embed: false,
       summary:
         "Independently designed, built, and shipped a 7-feature offline-first productivity super-app to the Google Play Store.",
@@ -179,11 +175,57 @@ window.SITE_DATA = {
       problem:
         "Shipping 7 integrated tools as a single, cohesive, performant app — entirely solo — without any network dependency.",
       fix:
-        "Built with Clean Architecture and Hive for zero-network-dependency persistence, paired with Python automation for bulk image processing and full ASO / Play Console management.",
+        "Built with Clean Architecture and Hive for zero-network-dependency persistence, paired with Rust automation for bulk image processing and full ASO / Play Console management.",
       result:
-        "Published independently to the Google Play Store and optimised for a low crash rate across devices.",
+        "Live and published on the Google Play Store (com.technopradyumn.copyclip) and optimised for a low crash rate across devices.",
       process: null,
       stack: ["Flutter", "Dart", "Clean Architecture", "Hive", "Material Design 3", "Google Play Store"],
+    },
+    {
+      slug: "kalaframe-studio",
+      featured: true,
+      theme: { accent: "#d97706", ink: "#fde68a", bg: "#1a1106", card: "#2e1d0b" },
+      title: "KalaFrame Studio",
+      kind: "Client · 3D Personalised Photo Frames & Gifts",
+      year: "2026",
+      role: "Full-Stack & 3D Web Developer",
+      live: "https://kalaframestudio.vercel.app",
+      embed: true,
+      summary:
+        "Production-ready 3D personalised framing & gifting store built with Next.js, TypeScript, Bun, CSS Modules, Three.js, and Rust WebAssembly.",
+      story:
+        "KalaFrame Studio is a bespoke client e-commerce platform for personalised photo frames, mugs, and milestone gifts. Customers preview memories sculpted in real-time 3D with hand-finished corners and anodized studio trim.",
+      problem:
+        "Standard flat e-commerce galleries cannot show how custom framing materials, depth layers, and personalised artwork actually look from every angle.",
+      fix:
+        "Built an interactive real-time 3D product showcase powered by Three.js and Rust WebAssembly inside a fast Next.js + TypeScript + Bun storefront with tailored collections for anniversaries, weddings, and birthdays.",
+      result:
+        "Live production storefront at kalaframestudio.vercel.app delivering instant 3D framing previews and curated gifting collections.",
+      process: null,
+      stack: ["Next.js", "TypeScript", "Bun", "Three.js", "Rust WebAssembly", "CSS Modules"],
+    },
+    {
+      slug: "adisakti-roadlines",
+      featured: true,
+      theme: { accent: "#ea580c", ink: "#fed7aa", bg: "#180d07", card: "#2f180c" },
+      title: "Adisakti Roadlines",
+      kind: "Client · Logistics & Freight Transport Website",
+      year: "2026",
+      role: "Full-Stack Web Developer",
+      live: "https://adisaktiroadlines.vercel.app",
+      embed: true,
+      summary:
+        "Modern client web platform for Adisakti Roadlines, built to present freight services, road transport routes, and direct inquiry workflows.",
+      story:
+        "Adisakti Roadlines is a dedicated business website crafted for a road transport and logistics client, focused on clear service discovery, fast load times, and effortless customer contact across mobile and desktop.",
+      problem:
+        "Traditional transport businesses often rely solely on phone referrals and lack a fast, credible online presence for clients to review services and reach out.",
+      fix:
+        "Engineered a responsive, performance-first web experience deployed on Vercel with clear route and freight messaging and direct inquiry flows.",
+      result:
+        "Clean digital presence for Adisakti Roadlines deployed at adisaktiroadlines.vercel.app.",
+      process: null,
+      stack: ["Next.js", "TypeScript", "Responsive UI", "Vercel", "Performance Optimisation"],
     },
     {
       slug: "agentic-ai-platform",

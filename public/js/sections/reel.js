@@ -12,7 +12,7 @@
   /* ---------- content + settings ---------- */
   const ITEMS = ((window.SITE_DATA && window.SITE_DATA.projects) || []).map((p) => ({
     src: `assets/work/${p.slug}.webp`,
-    title: p.slug === "bloomi" ? "★ Bloomi (Play Store)" : p.title,
+    title: p.slug === "bloomi" ? "★ Bloomi (Play Store)" : p.slug === "copyclip" ? "★ CopyClip (Play Store)" : p.title,
     subtitle: p.slug === "bloomi" ? "Main Project · Live on Play Store" : p.kind.split("·").pop().trim(),
     url: `projects/${p.slug}`,
   }));

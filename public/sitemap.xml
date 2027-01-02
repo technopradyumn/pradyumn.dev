@@ -53,12 +53,32 @@
   </url>
   <url>
     <loc>https://technopradyumn.vercel.app/projects/copyclip</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://technopradyumn.vercel.app/assets/projects/copyclip.webp</image:loc>
       <image:title>CopyClip — Offline-First Productivity App</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://technopradyumn.vercel.app/projects/kalaframe-studio</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technopradyumn.vercel.app/assets/projects/kalaframe-studio.webp</image:loc>
+      <image:title>KalaFrame Studio — 3D Personalised Photo Frames &amp; Gifts</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://technopradyumn.vercel.app/projects/adisakti-roadlines</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technopradyumn.vercel.app/assets/projects/adisakti-roadlines.webp</image:loc>
+      <image:title>Adisakti Roadlines — Logistics &amp; Freight Transport</image:title>
     </image:image>
   </url>
   <url>

@@ -65,6 +65,8 @@
     "lume-video-backend": '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9.5 5 2.5-5 2.5z"/>',
     "resume-iq": '<path d="M6 3.5h9l4 4V20.5H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h4"/>',
     copyclip: '<rect x="7" y="4" width="10" height="3.5" rx="1.2"/><path d="M7 6H5.5A1.5 1.5 0 0 0 4 7.5V20a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 20V7.5A1.5 1.5 0 0 0 18.5 6H17"/>',
+    "kalaframe-studio": '<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1"/><path d="m7 15 3-3 2 2 3-3 2 2"/>',
+    "adisakti-roadlines": '<path d="M3 16h12V7H3zM15 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
     "agentic-ai-platform": '<circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="7" r="1.8"/><circle cx="7" cy="19" r="1.8"/><path d="M6.4 7.2 10 10.4M17.4 7.9 14.2 10.7M8 17.4l2.6-3.2"/>',
     "aitoxr-mobile-app": '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18h3"/>',
     "ev-station-map": '<path d="M13 2 4.5 13H11l-1 9 8.5-11H13z"/>',

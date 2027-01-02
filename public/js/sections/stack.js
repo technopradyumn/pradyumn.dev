@@ -26,36 +26,36 @@
     c.fillText(label, 0, s * .02);
   };
   const TOOLS = [
-    { name: "Python", tags: ["AI / Backend", "Core"], bg: ["#3b7cb8", "#1e3f66"], draw: (c, s) => {
-      c.fillStyle = "#3776ab"; c.beginPath(); c.roundRect ? c.roundRect(-s*.42, -s*.42, s*.55, s*.55, s*.14) : c.rect(-s*.42, -s*.42, s*.55, s*.55); c.fill();
-      c.fillStyle = "#ffd43b"; c.beginPath(); c.roundRect ? c.roundRect(-s*.13, -s*.13, s*.55, s*.55, s*.14) : c.rect(-s*.13, -s*.13, s*.55, s*.55); c.fill();
-      c.fillStyle = "#fff"; c.beginPath(); c.arc(-s*.22, -s*.22, s*.06, 0, Math.PI*2); c.fill();
-      c.fillStyle = "#111"; c.beginPath(); c.arc(s*.22, s*.22, s*.06, 0, Math.PI*2); c.fill();
+    { name: "TypeScript", tags: ["Full-Stack", "Core"], bg: ["#3178c6", "#163b66"], draw: (c, s) => {
+      c.fillStyle = "#3178c6"; c.beginPath(); c.roundRect ? c.roundRect(-s*.42, -s*.42, s*.84, s*.84, s*.12) : c.rect(-s*.42, -s*.42, s*.84, s*.84); c.fill();
+      c.fillStyle = "#fff"; c.font = `900 ${s * .42}px Inter, Arial, sans-serif`;
+      c.textAlign = "right"; c.textBaseline = "bottom";
+      c.fillText("TS", s*.34, s*.36);
     } },
-    { name: "LangGraph", tags: ["Agentic AI", "Workflows"], bg: ["#2d4f43", "#0c1f19"], pixelBg: "#111312", draw: (c, s) => {
-      c.strokeStyle = "#3ed39a"; c.lineWidth = s * .045;
-      const pts = [[-s*.32, -s*.18], [s*.32, -s*.18], [0, s*.3]];
-      c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); c.lineTo(pts[1][0], pts[1][1]); c.lineTo(pts[2][0], pts[2][1]); c.closePath(); c.stroke();
-      pts.forEach(([x, y]) => { c.fillStyle = "#3ed39a"; c.beginPath(); c.arc(x, y, s*.12, 0, Math.PI*2); c.fill(); });
+    { name: "JavaScript", tags: ["Full-Stack", "Core"], bg: ["#f7df1e", "#a88f00"], pixelBg: "#111312", draw: (c, s) => {
+      c.fillStyle = "#f7df1e"; c.beginPath(); c.roundRect ? c.roundRect(-s*.42, -s*.42, s*.84, s*.84, s*.1) : c.rect(-s*.42, -s*.42, s*.84, s*.84); c.fill();
+      c.fillStyle = "#111312"; c.font = `900 ${s * .42}px Inter, Arial, sans-serif`;
+      c.textAlign = "right"; c.textBaseline = "bottom";
+      c.fillText("JS", s*.34, s*.36);
     } },
-    { name: "OpenAI / Claude", tags: ["LLMs", "Multi-Model"], bg: ["#4a4d57", "#111316"], draw: (c, s) => {
+    { name: "Next.js", tags: ["Full-Stack", "Web"], bg: ["#2b2d30", "#0b0c0d"], draw: (c, s) => {
       c.fillStyle = "#fff"; c.font = `800 ${s * .27}px Inter, Arial, sans-serif`;
       c.textAlign = "center"; c.textBaseline = "middle";
-      c.fillText("LLM", 0, -s*.08);
-      c.fillStyle = "#3ed39a"; c.font = `700 ${s * .14}px monospace`;
-      c.fillText("GPT · GEMINI", 0, s*.2);
+      c.fillText("NEXT.JS", 0, 0);
     } },
-    { name: "FastAPI", tags: ["Async API", "Python"], bg: ["#20a896", "#0b5c52"], draw: (c, s) => {
-      c.fillStyle = "#fff"; c.beginPath(); c.arc(0, 0, s*.46, 0, Math.PI*2); c.fill();
-      c.fillStyle = "#05998b"; c.beginPath();
-      c.moveTo(s*.08, -s*.32); c.lineTo(-s*.22, s*.06); c.lineTo(s*.02, s*.06); c.lineTo(-s*.08, s*.32); c.lineTo(s*.22, -s*.06); c.lineTo(-s*.02, -s*.06); c.closePath(); c.fill();
+    { name: "React", tags: ["Frontend", "UI"], bg: ["#1f4e5f", "#0b1f27"], draw: (c, s) => {
+      c.strokeStyle = "#61dafb"; c.lineWidth = s * .045;
+      for (let i = 0; i < 3; i++) {
+        c.save(); c.rotate((i * Math.PI) / 3);
+        c.beginPath(); c.ellipse(0, 0, s * .42, s * .16, 0, 0, Math.PI * 2); c.stroke();
+        c.restore();
+      }
+      c.fillStyle = "#61dafb"; c.beginPath(); c.arc(0, 0, s * .08, 0, Math.PI * 2); c.fill();
     } },
-    { name: "Qdrant", tags: ["Vector DB", "RAG"], bg: ["#dc244c", "#5e0d20"], draw: (c, s) => {
-      c.strokeStyle = "#fff"; c.lineWidth = s * .07; c.lineJoin = "round";
-      c.beginPath();
-      for (let i = 0; i < 6; i++) { const a = Math.PI/3 * i - Math.PI/6; const x = Math.cos(a)*s*.36, y = Math.sin(a)*s*.36; i ? c.lineTo(x,y) : c.moveTo(x,y); }
-      c.closePath(); c.stroke();
-      c.fillStyle = "#fff"; c.beginPath(); c.arc(0, 0, s*.12, 0, Math.PI*2); c.fill();
+    { name: "Node.js", tags: ["Backend", "JS / TS"], bg: ["#3c873a", "#173c16"], draw: (c, s) => {
+      c.fillStyle = "#fff"; c.font = `800 ${s * .27}px Inter, Arial, sans-serif`;
+      c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText("NODE", 0, 0);
     } },
     { name: "Flutter", tags: ["Mobile", "Play Store"], bg: ["#54c5f8", "#01579b"], draw: (c, s) => {
       c.fillStyle = "#fff";
@@ -63,33 +63,44 @@
       c.fillStyle = "#b3e5fc";
       c.beginPath(); c.moveTo(-s*.12, s*.2); c.lineTo(s*.12, -s*.04); c.lineTo(s*.36, -s*.04); c.lineTo(s*.12, s*.2); c.lineTo(s*.36, s*.44); c.lineTo(s*.12, s*.44); c.closePath(); c.fill();
     } },
-    { name: "Kotlin", tags: ["Android", "Native"], bg: ["#c757bc", "#5f30e2"], draw: (c, s) => {
+    { name: "GSAP", tags: ["Motion", "3D"], bg: ["#245a33", "#0b1f10"], pixelBg: "#111312", draw: (c, s) => {
+      c.fillStyle = "#88ce02"; c.font = `900 ${s * .32}px Inter, Arial, sans-serif`;
+      c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText("GSAP", 0, 0);
+    } },
+    { name: "Three.js", tags: ["3D", "WebGL"], bg: ["#20262e", "#090b0e"], draw: (c, s) => {
+      c.strokeStyle = "#fff"; c.lineWidth = s * .055; c.lineJoin = "round";
+      c.beginPath(); c.moveTo(0, -s*.42); c.lineTo(s*.38, s*.32); c.lineTo(-s*.38, s*.32); c.closePath(); c.stroke();
+      c.beginPath(); c.moveTo(0, -s*.08); c.lineTo(s*.18, s*.32); c.lineTo(-s*.18, s*.32); c.closePath(); c.stroke();
+    } },
+    { name: "WebGL", tags: ["3D", "Shaders"], bg: ["#990000", "#3a0404"], draw: (c, s) => {
+      c.fillStyle = "#fff"; c.font = `800 ${s * .28}px monospace`;
+      c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText("WebGL", 0, -s*.06);
+      c.fillStyle = "#ffb4b4"; c.font = `600 ${s * .14}px monospace`;
+      c.fillText("GLSL", 0, s*.2);
+    } },
+    { name: "Blender", tags: ["3D", "Sometimes"], bg: ["#e87d0d", "#5a2f04"], draw: (c, s) => {
+      c.strokeStyle = "#fff"; c.lineWidth = s * .07;
+      c.beginPath(); c.arc(s*.06, s*.06, s*.24, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.moveTo(-s*.38, -s*.18); c.lineTo(s*.02, -s*.18); c.stroke();
+      c.beginPath(); c.moveTo(-s*.32, s*.22); c.lineTo(-s*.12, -s*.02); c.stroke();
+      c.fillStyle = "#265787"; c.beginPath(); c.arc(s*.06, s*.06, s*.1, 0, Math.PI * 2); c.fill();
+    } },
+    { name: "Supabase", tags: ["Backend", "Realtime"], bg: ["#3ecf8e", "#124d34"], draw: (c, s) => {
       c.fillStyle = "#fff";
-      c.beginPath(); c.moveTo(-s*.36, -s*.36); c.lineTo(s*.36, -s*.36); c.lineTo(-s*.02, 0); c.lineTo(s*.36, s*.36); c.lineTo(-s*.36, s*.36); c.closePath(); c.fill();
-    } },
-    { name: "Docker", tags: ["Deploy", "Containers"], bg: ["#2496ed", "#0b4f8a"], draw: (c, s) => {
-      c.fillStyle = "#fff";
-      const b = s*.14;
-      [[-2,-1],[-1,-1],[0,-1],[-1,-2],[0,-2],[1,-1]].forEach(([x,y]) => c.fillRect(x*b*1.12, y*b*1.12, b, b));
-      c.beginPath(); c.arc(0, s*.06, s*.36, 0, Math.PI); c.fill();
-    } },
-    { name: "MCP Servers", tags: ["Tool Use", "Agents"], bg: ["#3b4a3f", "#0e100f"], pixelBg: "#111312", draw: (c, s) => {
-      c.fillStyle = "#3ed39a"; c.font = `900 ${s * .32}px monospace`;
-      c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("MCP", 0, -s*.04);
-      c.fillStyle = "#d9d9d4"; c.font = `600 ${s * .13}px monospace`; c.fillText("TOOLS", 0, s*.22);
-    } },
-    { name: "Redis", tags: ["Queues", "Async"], bg: ["#dc382d", "#6e150f"], draw: (c, s) => {
-      c.fillStyle = "#fff"; c.font = `800 ${s * .28}px Inter, Arial, sans-serif`;
-      c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("REDIS", 0, 0);
+      c.beginPath(); c.moveTo(s*.06, -s*.4); c.lineTo(-s*.3, s*.06); c.lineTo(s*.04, s*.06); c.lineTo(-s*.06, s*.4); c.lineTo(s*.3, -s*.06); c.lineTo(-s*.04, -s*.06); c.closePath(); c.fill();
     } },
     { name: "MongoDB", tags: ["Database", "NoSQL"], bg: ["#47a248", "#184719"], draw: (c, s) => {
       c.fillStyle = "#fff";
       c.beginPath(); c.moveTo(0, -s*.42); c.quadraticCurveTo(s*.32, 0, 0, s*.42); c.quadraticCurveTo(-s*.32, 0, 0, -s*.42); c.fill();
       c.fillStyle = "#47a248"; c.fillRect(-s*.02, -s*.24, s*.04, s*.54);
     } },
-    { name: "Supabase", tags: ["Realtime", "Backend"], bg: ["#3ecf8e", "#124d34"], draw: (c, s) => {
-      c.fillStyle = "#fff";
-      c.beginPath(); c.moveTo(s*.06, -s*.4); c.lineTo(-s*.3, s*.06); c.lineTo(s*.04, s*.06); c.lineTo(-s*.06, s*.4); c.lineTo(s*.3, -s*.06); c.lineTo(-s*.04, -s*.06); c.closePath(); c.fill();
+    { name: "Python", tags: ["Tools", "Least Used"], bg: ["#3b7cb8", "#1e3f66"], draw: (c, s) => {
+      c.fillStyle = "#3776ab"; c.beginPath(); c.roundRect ? c.roundRect(-s*.42, -s*.42, s*.55, s*.55, s*.14) : c.rect(-s*.42, -s*.42, s*.55, s*.55); c.fill();
+      c.fillStyle = "#ffd43b"; c.beginPath(); c.roundRect ? c.roundRect(-s*.13, -s*.13, s*.55, s*.55, s*.14) : c.rect(-s*.13, -s*.13, s*.55, s*.55); c.fill();
+      c.fillStyle = "#fff"; c.beginPath(); c.arc(-s*.22, -s*.22, s*.06, 0, Math.PI*2); c.fill();
+      c.fillStyle = "#111"; c.beginPath(); c.arc(s*.22, s*.22, s*.06, 0, Math.PI*2); c.fill();
     } },
   ];
 
