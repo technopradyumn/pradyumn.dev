@@ -79,7 +79,7 @@ window.SITE_DATA = {
     { platform: "Email", url: "mailto:technopradyumn@gmail.com" },
   ],
 
-  /* Exact display order: Bloomi → Lume → Resume IQ → CopyClip → KalaFrame Studio → Adisaki Roadlines */
+  /* Exact display order: Bloomi → Lume → Resume IQ → CopyClip → KalaFrame Studio → Adisaki Roadlines → SnapyFile */
   projects: [
     {
       slug: "bloomi",
@@ -226,6 +226,29 @@ window.SITE_DATA = {
         "Live production client website at adisaktiroadlines.vercel.app serving the Jhansi · Baragaon · Parichha · Chirgaon NH-27 belt.",
       process: null,
       stack: ["TypeScript", "Next.js", "Three.js", "WebGL", "EN / Hinglish / HI", "Vercel"],
+    },
+    {
+      slug: "snapyfile",
+      featured: true,
+      theme: { accent: "#8b5cf6", ink: "#ddd6fe", bg: "#0c081c", card: "#191138" },
+      title: "SnapyFile",
+      kind: "Web App · 50+ private client-side file tools",
+      year: "2026",
+      role: "Full-Stack Developer",
+      live: "https://snapyfile.netlify.app/",
+      embed: true,
+      summary:
+        "100% private, client-side online file suite with 50+ tools — background remover, passport photo maker, 10–20KB signature compressor, PDF merger, audio cutter, and format converter.",
+      story:
+        "SnapyFile lets users convert, edit, and optimize 50+ file types strictly inside device memory with zero cloud uploads, zero registration, and zero intrusive ads.",
+      problem:
+        "Most free online converters upload sensitive photos, signatures, and PDFs to remote servers and bury simple tools behind ads and paywalls.",
+      fix:
+        "Built a fast, searchable (`Ctrl+K`) client-side suite powered by WebAssembly and Canvas APIs across Images, PDFs, Audio, Video, Docs, and Data — processing 100% locally in browser RAM.",
+      result:
+        "Live at snapyfile.netlify.app with 50+ privacy-first file conversion, compression, and editing tools.",
+      process: null,
+      stack: ["TypeScript", "JavaScript", "WebAssembly", "Canvas API", "Netlify", "Zero Cloud Uploads"],
     },
   ],
 

@@ -81,4 +81,14 @@
       <image:title>Adisakti Roadlines — Logistics &amp; Freight Transport</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://technopradyumn.vercel.app/projects/snapyfile</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://technopradyumn.vercel.app/assets/projects/snapyfile.webp</image:loc>
+      <image:title>SnapyFile — 50+ Private Client-Side File Tools</image:title>
+    </image:image>
+  </url>
 </urlset>

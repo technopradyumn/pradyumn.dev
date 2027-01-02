@@ -21,6 +21,7 @@
     { name: "Bloomi Workouts", url: "projects/bloomi", img: "assets/work/bloomi.webp" },
     { name: "KalaFrame 3D", url: "https://kalaframestudio.vercel.app", img: "assets/work/kalaframe-studio.webp" },
     { name: "Adisakti Logistics", url: "https://adisaktiroadlines.vercel.app", img: "assets/work/adisakti-roadlines.webp" },
+    { name: "SnapyFile (50+ Tools)", url: "https://snapyfile.netlify.app/", img: "assets/work/snapyfile.webp" },
     { name: "Pradyumn.dev", url: "https://technopradyumn.vercel.app", img: "assets/work/bloomi.webp" },
   ];
   const TOOLS = [

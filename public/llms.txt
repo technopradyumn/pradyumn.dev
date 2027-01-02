@@ -26,3 +26,5 @@
 - GitHub: https://github.com/technopradyumn
 - LinkedIn: https://www.linkedin.com/in/technopradyumn/
 - Sitemap: https://technopradyumn.vercel.app/sitemap.xml
+
+- [SnapyFile](https://snapyfile.netlify.app/): 100% private, client-side online file suite with 50+ tools (WebAssembly & Canvas APIs, zero cloud uploads).
