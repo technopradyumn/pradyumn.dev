@@ -99,7 +99,7 @@
   <link rel="stylesheet" href="css/sections/svc.css?v=20270101c" />
   <link rel="stylesheet" href="css/sections/stack.css?v=20270101f" />
   <link rel="stylesheet" href="css/sections/muse.css?v=20270101b" />
-  <link rel="stylesheet" href="css/sections/credentials.css?v=20270102a" />
+  <link rel="stylesheet" href="css/sections/credentials.css?v=20270102b" />
   <link rel="stylesheet" href="css/layout/foot.css?v=20270101l" />
   <link rel="stylesheet" href="css/core/blend.css?v=20270101b" />
   <link rel="stylesheet" href="css/layout/loader.css?v=20270101h" />
@@ -640,207 +640,292 @@
     </div>
   </section>
 
-  <!-- Profiles & Credentials: GitHub, LinkedIn, Kaggle badges & verified certificates -->
-  <section class="creds" id="credentials" aria-labelledby="creds-title">
-    <div class="creds__inner">
-      <header class="creds__head">
-        <div>
-          <p class="creds__eyebrow"><i aria-hidden="true"></i>10 Profiles &amp; Credentials</p>
-          <h2 class="creds__title" id="creds-title">Code, network &amp; verified certificates.</h2>
-        </div>
-        <p class="creds__sub">Direct links to my GitHub, LinkedIn, public Kaggle badge collection, Anthropic certification, and verified credentials.</p>
-      </header>
+  <!-- 10 Credentials: True 3D Orbital Monolith Vault (GitHub, LinkedIn, Kaggle, Anthropic & verified certificates) -->
+  <section class="creds" id="credentials" aria-labelledby="creds-title" tabindex="-1">
+    <div class="creds__aura" aria-hidden="true"></div>
+    <div class="creds__grid" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
-      <!-- Row 1: GitHub & LinkedIn Profile Cards -->
-      <div class="creds__profiles">
-        <a class="cred-card cred-card--dark" href="https://github.com/technopradyumn" target="_blank" rel="noopener">
-          <div>
-            <div class="cred-card__top">
-              <div class="cred-card__brand">
-                <span class="cred-card__icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-                </span>
-                <div>
-                  <span class="cred-card__label">GitHub</span>
-                  <span class="cred-card__handle">@technopradyumn</span>
-                </div>
-              </div>
-              <span class="cred-card__pill">Open Source</span>
-            </div>
-            <h3 class="cred-card__name" style="margin-top:18px;">Pradyumn Prajapati</h3>
-            <p class="cred-card__desc">Full-stack web platforms, Flutter apps (Bloomi &amp; CopyClip), 3D WebGL experiences, Rust tools, and applied AI backends.</p>
-            <div class="cred-gh-bars" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-          </div>
-          <div>
-            <div class="cred-stats">
-              <div><span class="cred-stats__val">76</span><span class="cred-stats__key">Public Repos</span></div>
-              <div><span class="cred-stats__val">7</span><span class="cred-stats__key">Shipped Work</span></div>
-              <div><span class="cred-stats__val">2021</span><span class="cred-stats__key">Since</span></div>
-            </div>
-            <span class="cred-card__cta" style="margin-top:16px;">View GitHub profile →</span>
-          </div>
-        </a>
+    <header class="creds__head">
+      <p class="creds__eyebrow"><i aria-hidden="true"></i>10 Profiles &amp; Credentials</p>
+      <h2 class="creds__title" id="creds-title">Orbit my proof.</h2>
+      <p class="creds__intro">GitHub, LinkedIn, Kaggle badges, Anthropic certification, and verified credentials — suspended in a 3D orbital vault.</p>
+      <p class="creds__hint" aria-hidden="true">Drag to orbit · click a card to focus</p>
+    </header>
 
-        <a class="cred-card cred-card--linkedin" href="https://www.linkedin.com/in/technopradyumn/" target="_blank" rel="noopener">
-          <div>
-            <div class="cred-card__top">
-              <div class="cred-card__brand">
-                <span class="cred-card__icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
-                </span>
-                <div>
-                  <span class="cred-card__label">LinkedIn</span>
-                  <span class="cred-card__handle">in/technopradyumn</span>
-                </div>
-              </div>
-              <span class="cred-card__pill">Open to connect</span>
-            </div>
-            <h3 class="cred-card__name" style="margin-top:18px;">Mobile App Developer @ AiToXr</h3>
-            <p class="cred-card__desc">B.Tech CSE graduate building production Flutter apps &amp; AI-powered features. Reduced support queries by ~30% and cut AI latency by ~60%.</p>
-          </div>
-          <div>
-            <div class="cred-stats">
-              <div><span class="cred-stats__val">1.5y+</span><span class="cred-stats__key">Shipping</span></div>
-              <div><span class="cred-stats__val">200+</span><span class="cred-stats__key">Prod Users</span></div>
-              <div><span class="cred-stats__val">2</span><span class="cred-stats__key">Play Apps</span></div>
-            </div>
-            <span class="cred-card__cta" style="margin-top:16px;">Connect on LinkedIn →</span>
-          </div>
-        </a>
-      </div>
+    <div class="creds__stage">
+      <div class="creds__camera">
+        <div class="creds__orbit-ring" aria-hidden="true"></div>
+        <div class="creds__orbit-ring creds__orbit-ring--halo" aria-hidden="true"></div>
+        <div class="creds__core" aria-hidden="true"></div>
 
-      <!-- Row 2: Kaggle Badge Collection Card -->
-      <div class="creds__kaggle">
-        <a class="cred-kaggle" href="https://www.kaggle.com/pradyumnprajapati" target="_blank" rel="noopener">
-          <div class="cred-kaggle__head">
-            <div class="cred-card__brand">
-              <span class="cred-card__icon" style="background:rgba(32,190,255,.14);color:#0087c4;" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358Z"/></svg>
-              </span>
+        <div class="creds__carousel">
+          <!-- 01 GitHub -->
+          <article class="cred3d cred3d--github is-front" data-idx="0">
+            <div class="cred3d__face cred3d__front">
               <div>
-                <span class="cred-card__label">Kaggle Badge Collection · 7 Public Badges</span>
-                <span class="cred-card__handle">@pradyumnprajapati</span>
+                <div class="cred3d__top">
+                  <span class="cred3d__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                  </span>
+                  <span class="cred3d__tag">Open Source</span>
+                </div>
+                <div class="cred3d__body">
+                  <p class="cred3d__num">01 / 08</p>
+                  <h3 class="cred3d__title">GitHub</h3>
+                  <p class="cred3d__issuer">@technopradyumn</p>
+                  <p class="cred3d__desc">Full-stack platforms, Flutter Play Store apps, 3D WebGL experiments, Rust tools &amp; AI backends.</p>
+                  <div class="cred3d__metrics">
+                    <div><b>76</b><small>Repos</small></div>
+                    <div><b>7</b><small>Shipped</small></div>
+                    <div><b>2021</b><small>Since</small></div>
+                  </div>
+                </div>
+              </div>
+              <div class="cred3d__foot">
+                <span class="cred3d__id">github.com</span>
+                <a class="cred3d__link" href="https://github.com/technopradyumn" target="_blank" rel="noopener">Open ↗</a>
               </div>
             </div>
-            <span class="cred-card__cta" style="color:#007cb5;">Explore Kaggle profile →</span>
-          </div>
-          <div class="cred-kaggle__badges">
-            <span class="cred-badge cred-badge--gold"><i aria-hidden="true"></i>5-Day AI Agents Intensive</span>
-            <span class="cred-badge"><i aria-hidden="true"></i>Python Coder</span>
-            <span class="cred-badge"><i aria-hidden="true"></i>1 Year on Kaggle</span>
-            <span class="cred-badge"><i aria-hidden="true"></i>Community Member</span>
-            <span class="cred-badge cred-badge--gold"><i aria-hidden="true"></i>7 Day Login Streak</span>
-            <span class="cred-badge"><i aria-hidden="true"></i>Learner</span>
-            <span class="cred-badge"><i aria-hidden="true"></i>Vampire</span>
-          </div>
-        </a>
-      </div>
-
-      <!-- Row 3: Verified Certificate Cards -->
-      <p class="creds__certs-label">
-        <span>Verified Certificates (05)</span>
-        <span>Click any card to verify</span>
-      </p>
-
-      <div class="creds__certs">
-        <!-- Anthropic Certificate Card -->
-        <a class="cred-card cred-card--anthropic" href="https://verify.skilljar.com/c/ath7pih2862t" target="_blank" rel="noopener">
-          <div>
-            <div class="cred-card__top">
-              <span class="cred-card__icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48Zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.52Zm1.42 4.132L6.03 13.09h3.92l-1.96-5.438Z"/></svg>
-              </span>
-              <span class="cred-card__pill">Verified</span>
+            <div class="cred3d__face cred3d__back" aria-hidden="true">
+              <span class="cred3d__back-index">01 · MONOLITH</span>
+              <span class="cred3d__back-title">GitHub</span>
+              <span class="cred3d__back-sub">@technopradyumn</span>
             </div>
-            <h3 class="cred-cert__title" style="margin-top:16px;">Anthropic AI Certification</h3>
-            <p class="cred-cert__issuer">Anthropic · Skilljar</p>
-            <p class="cred-cert__meta">AI fundamentals, prompt engineering, and production LLM system design.</p>
-          </div>
-          <div class="cred-card__foot">
-            <span class="cred-cert__id">ID: ath7pih2862t</span>
-            <span class="cred-card__cta">Verify →</span>
-          </div>
-        </a>
+          </article>
 
-        <!-- Full-Stack Generative & Agentic AI Certificate Card -->
-        <a class="cred-card" href="https://www.udemy.com/certificate/UC-ac47701c-aa47-49f5-9ee5-217e8047fa4d/" target="_blank" rel="noopener">
-          <div>
-            <div class="cred-card__top">
-              <span class="cred-card__icon" style="background:rgba(164,53,240,.1);color:#a435f0;" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 5.81 3.573v3.574l6.189-3.574 6.191 3.574V3.573L12 0Zm-6.19 9.57v5.285c0 3.413 2.752 6.145 6.19 6.145 3.437 0 6.19-2.732 6.19-6.145V9.57h-3.173v5.146c0 1.712-1.307 3.046-3.017 3.046-1.71 0-3.017-1.334-3.017-3.046V9.57H5.81Z"/></svg>
-              </span>
-              <span class="cred-card__pill">Verified</span>
+          <!-- 02 LinkedIn -->
+          <article class="cred3d cred3d--linkedin" data-idx="1">
+            <div class="cred3d__face cred3d__front">
+              <div>
+                <div class="cred3d__top">
+                  <span class="cred3d__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                  </span>
+                  <span class="cred3d__tag">Network</span>
+                </div>
+                <div class="cred3d__body">
+                  <p class="cred3d__num">02 / 08</p>
+                  <h3 class="cred3d__title">LinkedIn</h3>
+                  <p class="cred3d__issuer">in/technopradyumn</p>
+                  <p class="cred3d__desc">Mobile App Developer @ AiToXr. Built AI modules cutting support queries by ~30% &amp; latency by ~60%.</p>
+                  <div class="cred3d__metrics">
+                    <div><b>1.5y+</b><small>Exp</small></div>
+                    <div><b>200+</b><small>Users</small></div>
+                    <div><b>2</b><small>Apps</small></div>
+                  </div>
+                </div>
+              </div>
+              <div class="cred3d__foot">
+                <span class="cred3d__id">linkedin.com</span>
+                <a class="cred3d__link" href="https://www.linkedin.com/in/technopradyumn/" target="_blank" rel="noopener">Connect ↗</a>
+              </div>
             </div>
-            <h3 class="cred-cert__title" style="margin-top:16px;">Full-Stack Generative &amp; Agentic AI</h3>
-            <p class="cred-cert__issuer">Udemy</p>
-            <p class="cred-cert__meta">LangChain, LangGraph, MCP Servers, RAG, PyTorch, FastAPI &amp; Docker.</p>
-          </div>
-          <div class="cred-card__foot">
-            <span class="cred-cert__id">UC-ac47701c</span>
-            <span class="cred-card__cta">Verify →</span>
-          </div>
-        </a>
+            <div class="cred3d__face cred3d__back" aria-hidden="true">
+              <span class="cred3d__back-index">02 · MONOLITH</span>
+              <span class="cred3d__back-title">LinkedIn</span>
+              <span class="cred3d__back-sub">in/technopradyumn</span>
+            </div>
+          </article>
 
-        <!-- Google Play Academy Certificate Card -->
-        <a class="cred-card" href="https://www.credential.net/a6344f10-9c1f-40a3-be32-0d0d9e33ffb8#acc.UupjCMmZ" target="_blank" rel="noopener">
-          <div>
-            <div class="cred-card__top">
-              <span class="cred-card__icon" style="background:rgba(34,160,107,.12);color:#22a06b;" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491ZM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634Z"/></svg>
-              </span>
-              <span class="cred-card__pill">Verified</span>
+          <!-- 03 Kaggle Badges -->
+          <article class="cred3d cred3d--kaggle" data-idx="2">
+            <div class="cred3d__face cred3d__front">
+              <div>
+                <div class="cred3d__top">
+                  <span class="cred3d__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358Z"/></svg>
+                  </span>
+                  <span class="cred3d__tag">7 Badges</span>
+                </div>
+                <div class="cred3d__body">
+                  <p class="cred3d__num">03 / 08</p>
+                  <h3 class="cred3d__title">Kaggle Badges</h3>
+                  <p class="cred3d__issuer">@pradyumnprajapati</p>
+                  <div class="cred3d__pills">
+                    <span>AI Agents 5-Day</span>
+                    <span>Python Coder</span>
+                    <span>1 Year</span>
+                    <span>Community</span>
+                    <span>7-Day Streak</span>
+                    <span>Learner</span>
+                    <span>Vampire</span>
+                  </div>
+                </div>
+              </div>
+              <div class="cred3d__foot">
+                <span class="cred3d__id">7 public badges</span>
+                <a class="cred3d__link" href="https://www.kaggle.com/pradyumnprajapati" target="_blank" rel="noopener">Explore ↗</a>
+              </div>
             </div>
-            <h3 class="cred-cert__title" style="margin-top:16px;">Google Play Academy</h3>
-            <p class="cred-cert__issuer">Google · Credential.net</p>
-            <p class="cred-cert__meta">Play Console publishing, store listing optimization, and app quality standards.</p>
-          </div>
-          <div class="cred-card__foot">
-            <span class="cred-cert__id">ID: a6344f10</span>
-            <span class="cred-card__cta">Verify →</span>
-          </div>
-        </a>
+            <div class="cred3d__face cred3d__back" aria-hidden="true">
+              <span class="cred3d__back-index">03 · MONOLITH</span>
+              <span class="cred3d__back-title">Kaggle</span>
+              <span class="cred3d__back-sub">7 public badges</span>
+            </div>
+          </article>
 
-        <!-- Kaggle Python Certificate Card -->
-        <a class="cred-card" href="https://www.kaggle.com/learn/certification/pradyumnprajapati/python" target="_blank" rel="noopener">
-          <div>
-            <div class="cred-card__top">
-              <span class="cred-card__icon" style="background:rgba(32,190,255,.14);color:#0087c4;" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358Z"/></svg>
-              </span>
-              <span class="cred-card__pill" style="background:rgba(32,190,255,.14);color:#007cb5;">Verified</span>
+          <!-- 04 Anthropic AI Certification -->
+          <article class="cred3d cred3d--anthropic" data-idx="3">
+            <div class="cred3d__face cred3d__front">
+              <div>
+                <div class="cred3d__top">
+                  <span class="cred3d__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48Zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.52Zm1.42 4.132L6.03 13.09h3.92l-1.96-5.438Z"/></svg>
+                  </span>
+                  <span class="cred3d__tag">Verified</span>
+                </div>
+                <div class="cred3d__body">
+                  <p class="cred3d__num">04 / 08</p>
+                  <h3 class="cred3d__title">Anthropic AI</h3>
+                  <p class="cred3d__issuer">Anthropic · Skilljar</p>
+                  <p class="cred3d__desc">Official certification in AI fundamentals, prompt architecture, and production LLM system design.</p>
+                </div>
+              </div>
+              <div class="cred3d__foot">
+                <span class="cred3d__id">ath7pih2862t</span>
+                <a class="cred3d__link" href="https://verify.skilljar.com/c/ath7pih2862t" target="_blank" rel="noopener">Verify ↗</a>
+              </div>
             </div>
-            <h3 class="cred-cert__title" style="margin-top:16px;">Kaggle Python Certificate</h3>
-            <p class="cred-cert__issuer">Kaggle Learn</p>
-            <p class="cred-cert__meta">Core Python programming, data structures, and problem-solving fundamentals.</p>
-          </div>
-          <div class="cred-card__foot">
-            <span class="cred-cert__id">Course Certificate</span>
-            <span class="cred-card__cta" style="color:#007cb5;">Verify →</span>
-          </div>
-        </a>
+            <div class="cred3d__face cred3d__back" aria-hidden="true">
+              <span class="cred3d__back-index">04 · CERTIFICATE</span>
+              <span class="cred3d__back-title">Anthropic</span>
+              <span class="cred3d__back-sub">Verified · Skilljar</span>
+            </div>
+          </article>
 
-        <!-- Google AI Agents Intensive Card -->
-        <a class="cred-card" href="https://www.kaggle.com/pradyumnprajapati" target="_blank" rel="noopener">
-          <div>
-            <div class="cred-card__top">
-              <span class="cred-card__icon" style="background:rgba(99,102,241,.12);color:#4f46e5;" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
-              </span>
-              <span class="cred-card__pill" style="background:rgba(99,102,241,.12);color:#4f46e5;">Intensive</span>
+          <!-- 05 Full-Stack Generative & Agentic AI -->
+          <article class="cred3d cred3d--udemy" data-idx="4">
+            <div class="cred3d__face cred3d__front">
+              <div>
+                <div class="cred3d__top">
+                  <span class="cred3d__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0 5.81 3.573v3.574l6.189-3.574 6.191 3.574V3.573L12 0Zm-6.19 9.57v5.285c0 3.413 2.752 6.145 6.19 6.145 3.437 0 6.19-2.732 6.19-6.145V9.57h-3.173v5.146c0 1.712-1.307 3.046-3.017 3.046-1.71 0-3.017-1.334-3.017-3.046V9.57H5.81Z"/></svg>
+                  </span>
+                  <span class="cred3d__tag">Verified</span>
+                </div>
+                <div class="cred3d__body">
+                  <p class="cred3d__num">05 / 08</p>
+                  <h3 class="cred3d__title">Full-Stack GenAI</h3>
+                  <p class="cred3d__issuer">Udemy · Agentic AI</p>
+                  <p class="cred3d__desc">LangChain, LangGraph, MCP Servers, RAG pipelines, PyTorch, FastAPI &amp; Docker deployment.</p>
+                </div>
+              </div>
+              <div class="cred3d__foot">
+                <span class="cred3d__id">UC-ac47701c</span>
+                <a class="cred3d__link" href="https://www.udemy.com/certificate/UC-ac47701c-aa47-49f5-9ee5-217e8047fa4d/" target="_blank" rel="noopener">Verify ↗</a>
+              </div>
             </div>
-            <h3 class="cred-cert__title" style="margin-top:16px;">Google AI Agents Intensive</h3>
-            <p class="cred-cert__issuer">Google · Kaggle</p>
-            <p class="cred-cert__meta">5-Day Intensive covering autonomous AI agents, tool calling, and agentic workflows.</p>
-          </div>
-          <div class="cred-card__foot">
-            <span class="cred-cert__id">5-Day Badge</span>
-            <span class="cred-card__cta" style="color:#4f46e5;">View badge →</span>
-          </div>
-        </a>
+            <div class="cred3d__face cred3d__back" aria-hidden="true">
+              <span class="cred3d__back-index">05 · CERTIFICATE</span>
+              <span class="cred3d__back-title">GenAI</span>
+              <span class="cred3d__back-sub">Udemy Verified</span>
+            </div>
+          </article>
+
+          <!-- 06 Google Play Academy -->
+          <article class="cred3d cred3d--play" data-idx="5">
+            <div class="cred3d__face cred3d__front">
+              <div>
+                <div class="cred3d__top">
+                  <span class="cred3d__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491ZM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634Z"/></svg>
+                  </span>
+                  <span class="cred3d__tag">Verified</span>
+                </div>
+                <div class="cred3d__body">
+                  <p class="cred3d__num">06 / 08</p>
+                  <h3 class="cred3d__title">Google Play Academy</h3>
+                  <p class="cred3d__issuer">Google · Credential.net</p>
+                  <p class="cred3d__desc">App publishing lifecycle, Play Console policies, store listing ASO &amp; quality standards.</p>
+                </div>
+              </div>
+              <div class="cred3d__foot">
+                <span class="cred3d__id">a6344f10</span>
+                <a class="cred3d__link" href="https://www.credential.net/a6344f10-9c1f-40a3-be32-0d0d9e33ffb8#acc.UupjCMmZ" target="_blank" rel="noopener">Verify ↗</a>
+              </div>
+            </div>
+            <div class="cred3d__face cred3d__back" aria-hidden="true">
+              <span class="cred3d__back-index">06 · CERTIFICATE</span>
+              <span class="cred3d__back-title">Play Academy</span>
+              <span class="cred3d__back-sub">Credential.net</span>
+            </div>
+          </article>
+
+          <!-- 07 Kaggle Python Certificate -->
+          <article class="cred3d cred3d--kaggle" data-idx="6">
+            <div class="cred3d__face cred3d__front">
+              <div>
+                <div class="cred3d__top">
+                  <span class="cred3d__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.285.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.07.358Z"/></svg>
+                  </span>
+                  <span class="cred3d__tag">Verified</span>
+                </div>
+                <div class="cred3d__body">
+                  <p class="cred3d__num">07 / 08</p>
+                  <h3 class="cred3d__title">Python Certificate</h3>
+                  <p class="cred3d__issuer">Kaggle Learn</p>
+                  <p class="cred3d__desc">Core Python programming, functional patterns, data structures &amp; algorithmic problem solving.</p>
+                </div>
+              </div>
+              <div class="cred3d__foot">
+                <span class="cred3d__id">Kaggle Learn</span>
+                <a class="cred3d__link" href="https://www.kaggle.com/learn/certification/pradyumnprajapati/python" target="_blank" rel="noopener">Verify ↗</a>
+              </div>
+            </div>
+            <div class="cred3d__face cred3d__back" aria-hidden="true">
+              <span class="cred3d__back-index">07 · CERTIFICATE</span>
+              <span class="cred3d__back-title">Python</span>
+              <span class="cred3d__back-sub">Kaggle Verified</span>
+            </div>
+          </article>
+
+          <!-- 08 Google AI Agents Intensive -->
+          <article class="cred3d cred3d--agents" data-idx="7">
+            <div class="cred3d__face cred3d__front">
+              <div>
+                <div class="cred3d__top">
+                  <span class="cred3d__icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+                  </span>
+                  <span class="cred3d__tag">Intensive</span>
+                </div>
+                <div class="cred3d__body">
+                  <p class="cred3d__num">08 / 08</p>
+                  <h3 class="cred3d__title">AI Agents Intensive</h3>
+                  <p class="cred3d__issuer">Google · Kaggle</p>
+                  <p class="cred3d__desc">5-Day Intensive covering autonomous AI agents, tool calling, memory &amp; agentic orchestration.</p>
+                </div>
+              </div>
+              <div class="cred3d__foot">
+                <span class="cred3d__id">5-Day Badge</span>
+                <a class="cred3d__link" href="https://www.kaggle.com/pradyumnprajapati" target="_blank" rel="noopener">Badge ↗</a>
+              </div>
+            </div>
+            <div class="cred3d__face cred3d__back" aria-hidden="true">
+              <span class="cred3d__back-index">08 · INTENSIVE</span>
+              <span class="cred3d__back-title">AI Agents</span>
+              <span class="cred3d__back-sub">Google · Kaggle</span>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
+
+    <nav class="creds__dock" aria-label="Orbit controls">
+      <button class="creds__nav creds__nav--prev" type="button" aria-label="Previous card">‹</button>
+      <div class="creds__dots" role="tablist">
+        <button class="creds__dot is-active" type="button" role="tab" aria-selected="true">GitHub</button>
+        <button class="creds__dot" type="button" role="tab" aria-selected="false">LinkedIn</button>
+        <button class="creds__dot" type="button" role="tab" aria-selected="false">Kaggle</button>
+        <button class="creds__dot" type="button" role="tab" aria-selected="false">Anthropic</button>
+        <button class="creds__dot" type="button" role="tab" aria-selected="false">GenAI</button>
+        <button class="creds__dot" type="button" role="tab" aria-selected="false">Play</button>
+        <button class="creds__dot" type="button" role="tab" aria-selected="false">Python</button>
+        <button class="creds__dot" type="button" role="tab" aria-selected="false">Agents</button>
+      </div>
+      <button class="creds__nav creds__nav--next" type="button" aria-label="Next card">›</button>
+    </nav>
   </section>
 
   <!-- Footer: an illustrated 3D studio that reacts to the mouse (inspired by illoca.unseen.co) -->
@@ -989,7 +1074,7 @@
 
       var THREE = "assets/vendor/three.min.js";
       var MAP = [[".jungle", ["js/sections/jungle.js", "js/sections/jungle-morph.js"]], [".me", ["js/sections/wall.js", THREE, "js/sections/head.js"]], [".reel", ["js/sections/reel.js"]], [".lab", [THREE, "js/sections/lab.js"]],
-                 [".why", ["js/sections/why.js"]], [".svc", ["js/sections/services.js"]], [".stack", ["js/sections/stack.js"]], [".muse", ["js/sections/muses.js"]], [".foot", [THREE, "js/layout/foot.js"]]];
+                 [".why", ["js/sections/why.js"]], [".svc", ["js/sections/services.js"]], [".stack", ["js/sections/stack.js"]], [".muse", ["js/sections/muses.js"]], [".creds", ["js/sections/credentials.js"]], [".foot", [THREE, "js/layout/foot.js"]]];
       // without WebGL the three.js scenes can't run: skip downloading them (the sections stay as plain pages)
       if (!P.gl) MAP.forEach(function (m) { m[1] = m[1].filter(function (s) { return [THREE, "js/sections/head.js", "js/sections/lab.js", "js/layout/foot.js"].indexOf(s) < 0; }); });
       var cache = {};
