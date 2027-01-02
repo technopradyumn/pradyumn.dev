@@ -49,7 +49,7 @@
 html.theme-red .svc__top span { color: #c42a19; }
 
 /* ---------- the stage: tall enough to give each service about a screen of scroll; its pin stays put ---------- */
-.svc__stage { position: relative; height: calc(100vh + 200vh); margin-top: 4vh; }   /* half a screen of scroll per service */
+.svc__stage { position: relative; height: calc(100vh + 250vh); margin-top: 4vh; }   /* half a screen of scroll per service */
 .svc__pin {
   position: sticky;
   top: 0;
@@ -80,6 +80,38 @@ html.theme-red .svc__top span { color: #c42a19; }
 }
 .svc__roll { display: block; height: .8em; overflow: hidden; }
 .svc__roll span { display: block; height: .8em; transition: transform .9s cubic-bezier(.7, 0, .2, 1); transform: translateY(calc(var(--k, 0) * -100%)); }
+
+/* True 3D extruded typography for "3D Websites" */
+.svc__name--3d { display: inline-block; perspective: 620px; }
+.svc__3d {
+  display: inline-block;
+  transform-style: preserve-3d;
+  transform: rotateX(12deg) rotateY(-10deg) translateZ(8px);
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1), text-shadow .55s ease, color .4s ease;
+  text-shadow:
+    1px 1px 0 rgba(21, 122, 82, 0.22),
+    2px 2px 0 rgba(21, 122, 82, 0.18),
+    3px 3px 0 rgba(21, 122, 82, 0.14),
+    4px 4px 0 rgba(21, 122, 82, 0.10),
+    5px 5px 0 rgba(17, 19, 18, 0.08),
+    0 12px 24px rgba(35, 185, 127, 0.16);
+}
+.svc__names li.is-on .svc__3d,
+.svc__names button:hover .svc__3d {
+  color: var(--ink);
+  transform: rotateX(10deg) rotateY(-12deg) translateZ(14px) translateY(-2px);
+  text-shadow:
+    1px 1px 0 #157a52,
+    2px 2px 0 #1a9464,
+    3px 3px 0 #1fb077,
+    4px 4px 0 #23b97f,
+    5px 5px 0 #3ed39a,
+    6px 6px 0 #0d4b33,
+    0 16px 28px rgba(35, 185, 127, 0.34);
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc__3d { transform: none !important; }
+}
 
 /* ---------- the index ---------- */
 .svc__index { position: relative; padding-left: 26px; }
