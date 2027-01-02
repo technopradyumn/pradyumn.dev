@@ -67,7 +67,6 @@
     copyclip: '<rect x="7" y="4" width="10" height="3.5" rx="1.2"/><path d="M7 6H5.5A1.5 1.5 0 0 0 4 7.5V20a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 20V7.5A1.5 1.5 0 0 0 18.5 6H17"/>',
     "kalaframe-studio": '<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1"/><path d="m7 15 3-3 2 2 3-3 2 2"/>',
     "adisakti-roadlines": '<path d="M3 16h12V7H3zM15 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
-    "aitoxr-mobile-app": '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18h3"/>',
   };
   const icon = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[p.slug] || '<path d="M12 3c.5 6 3.5 8.5 9 9-5.5.5-8.5 3-9 9-.5-6-3.5-8.5-9-9 5.5-.5 8.5-3 9-9z"/>'}</svg>`;
 
@@ -90,7 +89,7 @@
           </dl>
           <div class="pcard__actions">
             <button type="button" class="btn btn--main" data-open="${i}" aria-haspopup="dialog">Read the story ↑</button>
-            <a class="btn btn--ghost" href="${esc(p.live)}" target="_blank" rel="noopener">${p.slug === "bloomi" ? "Google Play ↗" : "Live site ↗"}</a>
+            <a class="btn btn--ghost" href="${esc(p.live)}" target="_blank" rel="noopener">${p.live.includes("play.google.com") ? "Google Play ↗" : p.live.includes("github.com") ? "GitHub ↗" : "Live site ↗"}</a>
           </div>
         </div>
         <div class="pcard__fx" aria-hidden="true"><canvas></canvas></div>
@@ -466,7 +465,7 @@
           <p class="sheet__summary rise" style="--r:1">${esc(p.summary)}</p>
         </div>
         <div class="sheet__cta rise" style="--r:2">
-          <a class="btn btn--main" href="${esc(p.live)}" target="_blank" rel="noopener">Visit live site ↗</a>
+          <a class="btn btn--main" href="${esc(p.live)}" target="_blank" rel="noopener">${p.live.includes("play.google.com") ? "Open on Google Play ↗" : p.live.includes("github.com") ? "View on GitHub ↗" : "Visit live site ↗"}</a>
         </div>
       </div>
       <figure class="view rise" style="--r:3" data-view data-mode="shot">

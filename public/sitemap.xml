@@ -81,14 +81,4 @@
       <image:title>Adisakti Roadlines — Logistics &amp; Freight Transport</image:title>
     </image:image>
   </url>
-  <url>
-    <loc>https://technopradyumn.vercel.app/projects/aitoxr-mobile-app</loc>
-    <lastmod>2027-01-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image>
-      <image:loc>https://technopradyumn.vercel.app/assets/projects/aitoxr-mobile-app.webp</image:loc>
-      <image:title>AiToXr — Production Mobile App</image:title>
-    </image:image>
-  </url>
 </urlset>

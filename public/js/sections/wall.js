@@ -18,7 +18,6 @@
     { name: "★ CopyClip (Play Store)", url: "https://play.google.com/store/apps/details?id=com.technopradyumn.copyclip", img: "assets/work/copyclip.webp" },
     { name: "KalaFrame Studio", url: "https://kalaframestudio.vercel.app", img: "assets/work/kalaframe-studio.webp" },
     { name: "Adisakti Roadlines", url: "https://adisaktiroadlines.vercel.app", img: "assets/work/adisakti-roadlines.webp" },
-    { name: "AiToXr Mobile App", url: "projects/aitoxr-mobile-app", img: "assets/work/aitoxr-mobile-app.webp" },
     { name: "Bloomi Workouts", url: "projects/bloomi", img: "assets/work/bloomi.webp" },
     { name: "KalaFrame 3D", url: "https://kalaframestudio.vercel.app", img: "assets/work/kalaframe-studio.webp" },
     { name: "Adisakti Logistics", url: "https://adisaktiroadlines.vercel.app", img: "assets/work/adisakti-roadlines.webp" },

@@ -15,14 +15,14 @@ window.SITE_DATA = {
 
   hero: {
     greeting: "Hey, I'm Pradyumn",
-    title: "AI Engineer & Full-Stack Mobile Developer",
+    title: "Software Engineer, Full-Stack & Flutter Developer",
     subtitle:
-      "I build production-grade AI systems and high-performance mobile apps — from LangGraph agentic workflows and RAG pipelines to Flutter apps shipped on the Play Store.",
+      "I engineer full-stack web platforms, scalable backend APIs, and Flutter mobile apps shipped on the Play Store — with TypeScript, JavaScript, 3D WebGL, and a touch of AI where it actually helps.",
     description:
-      "B.Tech CSE graduate certified by Anthropic. I architect intelligent systems using LLMs, agentic orchestration, and semantic search — and ship them as polished cross-platform mobile and web experiences. Currently building AI-native products at AiToXr.",
+      "B.Tech CSE graduate & Software Engineer. I build reliable full-stack web apps, backend systems, interactive 3D experiences, and cross-platform Flutter apps — currently building production products at AiToXr.",
     ctaPrimary: "View Projects",
     ctaSecondary: "Contact Me",
-    badge: "★ Bloomi Live on Play Store · Anthropic Certified",
+    badge: "★ Bloomi & CopyClip Live on Play Store",
     roles: [
       "Full-Stack Developer",
       "TypeScript & JavaScript Engineer",
@@ -79,7 +79,7 @@ window.SITE_DATA = {
     { platform: "Email", url: "mailto:technopradyumn@gmail.com" },
   ],
 
-  /* Exact display order: Bloomi → Lume → Resume IQ → CopyClip → KalaFrame Studio → Adisakti Roadlines → AiToXr */
+  /* Exact display order: Bloomi → Lume → Resume IQ → CopyClip → KalaFrame Studio → Adisaki Roadlines */
   projects: [
     {
       slug: "bloomi",
@@ -122,8 +122,8 @@ window.SITE_DATA = {
       kind: "Backend · Node.js video streaming API",
       year: "2026",
       role: "Backend Developer",
-      live: "https://github.com/technopradyumn",
-      embed: false,
+      live: "https://lumevideo.vercel.app/",
+      embed: true,
       summary:
         "Production-ready Node.js video streaming backend with JWT auth, Cloudinary, watch history, and Mongoose aggregation pipelines.",
       story:
@@ -144,8 +144,8 @@ window.SITE_DATA = {
       kind: "AI / SaaS · Intelligent resume analyzer & ATS scorer",
       year: "2026",
       role: "Full-Stack AI Engineer",
-      live: "https://github.com/technopradyumn",
-      embed: false,
+      live: "https://resumeiq-m98f.onrender.com/",
+      embed: true,
       summary:
         "AI-powered resume analysis platform that scores ATS compatibility, matches job descriptions, and highlights actionable skill gaps.",
       story:
@@ -226,28 +226,6 @@ window.SITE_DATA = {
         "Live production client website at adisaktiroadlines.vercel.app serving the Jhansi · Baragaon · Parichha · Chirgaon NH-27 belt.",
       process: null,
       stack: ["TypeScript", "Next.js", "Three.js", "WebGL", "EN / Hinglish / HI", "Vercel"],
-    },
-    {
-      slug: "aitoxr-mobile-app",
-      theme: { accent: "#45d369", ink: "#bef4cb", bg: "#08190e", card: "#11311c" },
-      title: "AiToXr — Production Mobile App",
-      kind: "Mobile · Real-time Flutter app at AiToXr",
-      year: "2026",
-      role: "Mobile App Developer",
-      live: "https://github.com/technopradyumn",
-      embed: false,
-      summary:
-        "Cross-platform Flutter app with real-time WebSocket chat, AES encryption, Razorpay payments, AI assistant, and FCM push.",
-      story:
-        "Led full mobile development at AiToXr — a production cross-platform Android & iOS application featuring encrypted real-time chat, payment processing, push notifications, and an integrated LLM assistant using GoRouter, Bloc/Cubit, and Supabase.",
-      problem:
-        "Shipping a real-time, AI-powered, payment-enabled production app across Android and iOS with minimal latency and zero compromise on security.",
-      fix:
-        "Architected the app with Clean Architecture + Bloc, WebSockets with AES message encryption/decryption, Razorpay payments, FCM push notifications, and streaming LLM responses profiled with Flutter DevTools.",
-      result:
-        "99.9% Razorpay success rate, +20% DAU & +15% re-engagement from FCM, ~30% fewer support queries, AI replies <2s with ~60% lower perceived latency, and 40–50% fewer frame drops.",
-      process: null,
-      stack: ["Flutter", "WebSocket", "AES Encryption", "Razorpay", "FCM", "LLM API", "Supabase", "Bloc"],
     },
   ],
 
